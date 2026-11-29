@@ -1,0 +1,40 @@
+.screen { visibility: hidden; transform: translateY(100%); }
+.screen.is-active { visibility: visible; transform: translateY(0); }
+.screen.is-exiting-forward,.screen.is-exiting-back { visibility: visible; z-index: 2; }
+.screen.is-entering-forward,.screen.is-entering-back { z-index: 1; }
+.screen.is-entering-forward,.screen.is-entering-back { animation: stage-fade-in 220ms ease-out both; }
+.screen.is-exiting-forward,.screen.is-exiting-back { animation: stage-fade-out 160ms ease-in both; }
+.splash-screen .splash-content { animation: splash-cinematic 2.2s ease both; }
+.splash-screen .splash-skip { animation: splash-control-in 500ms 450ms ease both; }
+.choice-card.locked { animation: locked-glow 2.8s ease-in-out infinite; }
+@keyframes screen-fade { from { opacity: 0; transform: translateY(0.4rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes stage-fade-in { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
+@keyframes stage-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes splash-cinematic { 0% { opacity: 0; transform: scale(0.92); } 18% { opacity: 1; transform: scale(1); } 72% { opacity: 1; transform: scale(1.015); } 100% { opacity: 0; transform: scale(1.035); } }
+@keyframes splash-control-in { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes locked-glow { 0%, 100% { border-color: var(--color-border); } 50% { border-color: rgba(245, 208, 97, 0.38); } }
+@keyframes coin-toss { 0% { transform: translate(-50%, 0) scale(1); } 22% { transform: translate(-50%, 1rem) scale(0.96); } 42% { transform: translate(-50%, -220px) scale(1.4); } 58% { transform: translate(-50%, -300px) scale(1.32); } 72% { transform: translate(-50%, -220px) scale(1.08); } 88% { transform: translate(-50%, -2px) scale(0.98); } 94% { transform: translate(-50%, -14px) scale(1.02); } 100% { transform: translate(-50%, 0) scale(1); } }
+@keyframes coin-spin { 0% { transform: rotateX(-12deg) rotateY(-18deg); } 22% { transform: rotateX(360deg) rotateY(180deg); } 44% { transform: rotateX(900deg) rotateY(480deg); } 66% { transform: rotateX(1440deg) rotateY(720deg); } 84% { transform: rotateX(1440deg) rotateY(720deg); } 100% { transform: rotateX(0deg) rotateY(0deg); } }
+@keyframes coin-spin-result { 0% { transform: rotateX(0) rotateY(0); } 35% { transform: rotateX(540deg) rotateY(270deg); } 72% { transform: rotateX(1260deg) rotateY(540deg); } 100% { transform: rotateX(var(--coin-final-turn)) rotateY(720deg); } }
+@keyframes hand-flick { 0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); } 18% { transform: translateX(-50%) translateY(0.8rem) rotate(-3deg); } 34% { transform: translateX(-50%) translateY(-1rem) rotate(5deg); } 52% { transform: translateX(-50%) translateY(-0.2rem) rotate(-1deg); } 72% { transform: translateX(-50%) translateY(0) rotate(0deg); } }
+@keyframes hand-idle { 0%, 100% { filter: drop-shadow(0 0 0.35rem rgba(212,175,55,.08)); } 50% { filter: drop-shadow(0 0 0.9rem rgba(245,208,97,.24)); } }
+@keyframes toss-row { 0%,100% { transform: translateY(0) scale(1); } 14% { transform: translateY(10px) scale(.95); } 48% { transform: translateY(-90px) scale(1.12); } 82% { transform: translateY(0); } 91% { transform: translateY(-12px); } }
+@keyframes thumb-snap { 0%,100% { transform: rotate(0); } 20% { transform: rotate(28deg); } 45% { transform: rotate(-42deg); } }
+@keyframes chargeVibrate { 0%,100% { transform: translateY(5px); } 50% { transform: translate(-2px,7px); } }
+@keyframes proTossArc { 0%,100% { transform: translateY(0); } 40%,52% { transform: translateY(-90px) scale(1.12); } 80% { transform: translateY(0); } 90% { transform: translateY(-12px); } }
+@keyframes shadowFlight { 0%,100% { opacity: .8; transform: scale(1); } 50% { opacity: .2; transform: scale(.4); } }
+@keyframes apexBurst { 0% { opacity: 0; transform: scale(.3); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.3); } }
+@keyframes ringExpand { from { opacity: .9; transform: scale(.5); } to { opacity: 0; transform: scale(1.7); } }
+@keyframes heavyShake { 0%,100% { transform: translateX(0); } 25%,75% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+@keyframes armThrust { 0% { transform: translateX(-50%) translateY(0) rotate(0deg); } 25% { transform: translateX(-50%) translateY(14px) rotate(4deg); } 50% { transform: translateX(-50%) translateY(-20px) rotate(-5deg); opacity: 1; } 100% { transform: translateX(-50%) translateY(28px); opacity: 0.45; } }
+@keyframes blencongPulse { 0%,100% { opacity: 0.18; transform: scale(1); } 50% { opacity: 0.36; transform: scale(1.04); } }
+@keyframes thumbFlickUp { 0%,100% { transform: rotate(0); } 25% { transform: rotate(24deg) translate(-2px,4px); } 48% { transform: rotate(-48deg) translate(4px,-6px); } }
+@keyframes indexRecoil { 0%,100% { transform: rotate(0); } 48% { transform: rotate(-10deg); } }
+@keyframes coin-specular { 0%, 50% { transform: translateX(-130%) skewX(-18deg); } 72%, 100% { transform: translateX(130%) skewX(-18deg); } }
+@keyframes shadow-toss { 0%,100% { transform: scale(1); opacity: .75; } 50% { transform: scale(.4); opacity: .25; } }
+@keyframes table-impact { 0%,84%,100% { transform: translateX(0); } 87%,91%,95% { transform: translateX(3px); } 89%,93%,97% { transform: translateX(-3px); } }
+@keyframes spark-flash { 0%,83%,100% { text-shadow: none; } 88% { text-shadow: 0 0 12px var(--color-gold-bright), 0 0 25px var(--color-gold); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 120ms !important; animation-iteration-count: 1 !important; transition-duration: 120ms !important; }
+  .screen.is-entering-forward,.screen.is-entering-back,.screen.is-exiting-forward,.screen.is-exiting-back { animation-name: screen-fade !important; }
+}
