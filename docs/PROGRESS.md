@@ -156,3 +156,9 @@
 - **Penyederhanaan Bar Bawah Arena Koin**:
   - Memindahkan tombol Hint dari bar bawah ke pojok kanan atas header koin.
   - Bar bawah (`.arena-controls-float`) kini ramping dengan 2 tombol (`Lempar Koin` + `Audio/Mute`), membebaskan panggung koin dari resiko tumpang-tindih visual.
+
+## 2026-12-02 — Pop-up Giliran, Tombol Pembuktian, & Uji Pemahaman Floating
+
+- Giliran pemain ditampilkan sebagai modal pop-up tengah atas yang auto-hilang (1.4s), menggantikan teks statis.
+- Panel bawah dihapus pada mode belajar (clean); tombol "Lempar Koin" digantikan "Pembuktian" setelah semua lemparan selesai untuk membuka ulang modal Polya.
+- Pada uji pemahaman, tombol "Duga A/G" melayang di bar bawah bersama mute (3 kolom), tanpa panel bawah.
