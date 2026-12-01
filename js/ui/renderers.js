@@ -209,9 +209,9 @@ const renderLevelSelect = (state) => `
         </div>
       </article>
       <div class="redesign-level-locked">
-        <article><span class="redesign-kicker">Level 2 · ${state.progress.bossPassed ? 'Terbuka' : state.progress.quizCompleted.includes('sukar') ? 'Tantangan boss' : 'Terkunci'}</span><h2>Arena Dadu · 6 kemungkinan</h2>
+        <article><span class="redesign-kicker">Level 2 · ${state.progress.bossPassed ? 'Terbuka' : state.progress.quizCompleted.includes('sukar') ? 'Tantangan boss' : '🔒 Terkunci'}</span><h2>Arena Dadu · 6 kemungkinan</h2>
           ${state.progress.quizCompleted.includes('sukar') ? button(state.progress.bossPassed ? 'Masuk Level Dadu' : 'Jawab Tantangan Boss', 'select-level-2') : '<p>Selesaikan Uji Pemahaman Sukar terlebih dahulu.</p>'}</article>
-        <article><span class="redesign-kicker">Level 3 · Terkunci</span><h2>Spinner · 12 kemungkinan</h2><p>Menunggu penyelesaian Level 2.</p></article>
+        <article><span class="redesign-kicker">Level 3 · 🔒 Terkunci</span><h2>Spinner · 12 kemungkinan</h2><p>Menunggu penyelesaian Level 2.</p></article>
       </div>
     </div>
   </div>`;
