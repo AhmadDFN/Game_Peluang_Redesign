@@ -1,65 +1,28 @@
-# Probify — Roadmap Implementasi
+# Probify — Roadmap Pembelajaran Peluang
 
-Checklist ini menjaga urutan kerja dan mencegah context drift. Jangan melompati fase tanpa meninjau hasil fase sebelumnya.
+Rancangan: [spec](superpowers/specs/2026-12-01-probify-peluang-berjenjang-design.md). Rencana kerja: [plan](superpowers/plans/2026-12-01-probify-peluang-berjenjang.md).
 
-## Fase 1 — Fondasi, Tema Dark-Gold & Navigasi Layar
+## Level 1 koin
 
-- [x] Tetapkan konstanta identitas proyek di `js/core/constants.js`.
-- [x] Siapkan HTML shell dengan seluruh container layar yang dibutuhkan.
-- [x] Implementasikan variabel tema di `css/theme.css`.
-- [x] Implementasikan reset, layout responsif, komponen tombol/kartu/modal.
-- [x] Pastikan logo UNIPMA dirujuk dari `./assets/images/logo-unipma.webp` (atau versi transparan bersih `./assets/images/logo-unipma-clean.png`).
-- [x] Buat alur Splash sinematik: logo UNIPMA 2 detik → placeholder logo game 2 detik (total 4 detik penuh tanpa lewati).
-- [x] Implementasikan navigasi Menu Utama.
-- [x] Implementasikan Buku Rumus Koin dan Kredit sebagai layar informasi.
-- [x] Implementasikan Pilih Mode: Solo vs AI dan 1v1 Pass & Play.
-- [x] Implementasikan pilihan kesulitan AI: Mudah, Normal, Sulit.
-- [x] Implementasikan Pilih Level dengan Level 1 aktif.
-- [x] Tampilkan Level 2 dan 3 sebagai kartu terkunci berlabel `Coming Soon`.
-- [x] Pastikan kartu Level 2 dan 3 tidak memiliki handler gameplay.
-- [x] Siapkan `GameState` dan transisi layar dasar.
-- [x] Uji navigasi keyboard, fokus, responsivitas, dan tombol kembali.
+- [x] Splash dan Menu Utama → Pilih Level → Pilih Mode → buku sesuai level.
+- [x] Buku koin dengan ilustrasi sisi dan pohon ruang sampel; inspeksi sisi + hint sebelum lempar.
+- [x] Belajar Mandiri dan Belajar dengan Teman dengan 1–5 paket, dua lempar per paket.
+- [x] Polya setelah semua paket selesai, dijelaskan per pasangan hasil aktual.
+- [x] Kompetisi Teman dengan target AI, hasil seri, dua seri mengundi target baru, pemenang dan Coba Lagi.
+- [x] Uji Pemahaman Mudah/Normal/Sukar: dugaan, satu lempar, pertanyaan pop-up, jawaban benar/salah dan pembahasan.
 
-## Fase 2 — Engine Matematika Koin & Logika AI
+## Progres dan level berikutnya
 
-- [ ] Implementasikan pure functions pembangkit ruang sampel koin.
-- [ ] Validasi ruang sampel ronde 1–2: `n(S)=2`, `{A, G}`.
-- [ ] Validasi ruang sampel ronde 3–4: `n(S)=4`, `{AA, AG, GA, GG}`.
-- [ ] Validasi ruang sampel ronde 5: `n(S)=8`, seluruh urutan tiga koin.
-- [ ] Implementasikan pembentukan opsi tebakan per ronde.
-- [ ] Implementasikan filter titik sampel yang cocok dengan suatu kejadian.
-- [ ] Implementasikan `n(A)`, `n(S)`, penyederhanaan pecahan, dan persentase.
-- [ ] Implementasikan perhitungan skor ronde tanpa akses DOM.
-- [ ] Implementasikan validasi pilihan dua pemain harus berbeda.
-- [ ] Implementasikan AI Mudah, Normal, dan Sulit.
-- [ ] Pastikan AI hanya memilih opsi legal yang belum dipilih Pemain 1.
-- [ ] Tambahkan pengujian untuk edge case: semua/nihil titik sampel cocok, seri, dan pilihan invalid.
-- [ ] Dokumentasikan kontrak input/output engine bila ada perubahan.
+- [x] Sukar selesai meskipun salah; boss AG wajib benar untuk membuka Level 2; progres lokal.
+- [x] Buku dadu, menu mode dengan hanya Belajar Mandiri aktif, dan lempar dadu 1–6.
+- [x] Level 3 diganti Spinner 12 kemungkinan dan tetap terkunci.
+- [ ] Pembuktian Polya, uji, dan mode teman pada dadu: tunggu bimbingan dosen berikutnya.
+- [ ] Gameplay dan syarat pembuka Level 3: tunggu penyelesaian Level 2.
 
-## Fase 3 — Arena Lempar Koin, Animasi 3D Flip, Hint & Evaluasi Ronde
+## Pemeriksaan sebelum penyerahan
 
-- [ ] Bangun layout arena Level 1 dan scoreboard dua pemain.
-- [ ] Render tiga kartu opsi tebakan sesuai ronde aktif.
-- [ ] Implementasikan alur giliran Pemain 1 lalu Pemain 2/AI.
-- [ ] Kunci pilihan pertama dan cegah kartu yang sama dipilih Pemain 2.
-- [ ] Buat animasi 3D flip koin dengan label A/G.
-- [ ] Hubungkan animasi ke hasil yang sudah ditentukan engine.
-- [ ] Tambahkan efek suara prosedural Web Audio API.
-- [ ] Tambahkan tombol mute dan fallback jika AudioContext tidak tersedia.
-- [ ] Implementasikan tombol Hint.
-- [ ] Tampilkan ruang sampel lengkap dan `n(S)` untuk ronde aktif.
-- [ ] Implementasikan modal evaluasi setelah animasi selesai.
-- [ ] Tampilkan hasil, titik sampel cocok, rumus, pecahan, persentase, dan skor.
-- [ ] Terapkan bonus dan aturan skor dari GDD.
-- [ ] Implementasikan transisi ronde 1 → 5.
-- [ ] Implementasikan ringkasan selesai Level 1 dan aksi kembali ke Pilih Level.
-- [ ] Uji seluruh sesi dari splash hingga selesai ronde 5.
-- [ ] Lakukan audit aksesibilitas, reduced-motion, mobile layout, dan konsistensi Bahasa Indonesia.
-
-## Gate Review Sebelum Fase Berikutnya
-
-- [ ] Dokumentasi fase sebelumnya telah ditinjau.
-- [ ] Tidak ada scope Level 2/3 yang masuk tanpa persetujuan.
-- [ ] Tidak ada logika matematika di DOM/UI.
-- [ ] Tidak ada dependency eksternal.
-- [ ] Semua guardrail `RULES.md` tetap terpenuhi.
+- [x] Rapikan responsive: mobile 320–600px, tablet 768px, desktop 1024–1440px, dan landscape pendek.
+- [x] Tidak ada horizontal overflow; target sentuh 46px; dialog kuis/boss terukur dalam viewport.
+- [x] Semua tes Node dan pemeriksaan syntax JS selesai.
+- [ ] Uji browser mode belajar 1/2/5 paket, teman, kompetisi dua seri, kuis salah/benar, boss salah/benar, reload progres, dadu, mobile, keyboard, reduced-motion, tanpa error console.
+- [ ] Periksa dan pertahankan perubahan pengguna yang sudah ada; jangan commit/push tanpa permintaan.

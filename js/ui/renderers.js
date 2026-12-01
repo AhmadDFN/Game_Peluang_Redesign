@@ -1,4 +1,5 @@
-import { AI_DIFFICULTY, AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN } from "../core/constants.js?v=nw1";
+import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN } from "../core/constants.js?v=nw1";
+import { QUIZ_QUESTIONS } from "../core/gameFlow.js";
 import { getState, subscribe } from "../core/gameState.js?v=nw1";
 
 const button = (label, action, className = "button-secondary") =>
@@ -158,8 +159,7 @@ const renderMainMenu = () => `
         <h1 id="main-menu-title" tabindex="-1">Panggung<br><em>Peluang</em></h1>
         <p>Dari satu lemparan koin, kenali ruang sampel dan cara menghitung peluang.</p>
         <div class="redesign-home-actions">
-          ${button("Mulai Bermain", "go-mode-select", "button-primary")}
-          ${button("Buku Rumus Koin", "go-formula-book")}
+          ${button("Mulai Bermain", "go-level-select", "button-primary")}
         </div>
       </div>
       <div class="redesign-exhibit" aria-hidden="true">
@@ -174,36 +174,29 @@ const renderMainMenu = () => `
   </div>`;
 
 const renderModeSelect = (state) => {
-  const selected = state.session.mode;
-  const modes = [
-    [GAME_MODE.SOLO_AI, "Solo vs AI", "Lawan komputer", "pilih-mode-solo", "solo"],
-    [GAME_MODE.PASS_AND_PLAY, "Main Berdua", "Bergantian di perangkat ini", "pilih-mode-pass", "duo"]
-  ];
-  const difficulties = [[AI_DIFFICULTY.EASY, "Mudah"], [AI_DIFFICULTY.NORMAL, "Normal"], [AI_DIFFICULTY.HARD, "Sulit"]];
-  return `
-    <div class="redesign-flow">
-      ${screenHeader("mode-select-title", "Langkah 1 dari 2", "Pilih Mode")}
-      <div class="redesign-mode-grid" role="group" aria-label="Mode permainan">
-        ${modes.map(([mode, title, detail, action, icon]) => `
-          <button class="redesign-mode" type="button" data-action="${action}" aria-pressed="${selected === mode}">
-            <svg class="redesign-mode-icon" viewBox="0 0 24 24" aria-hidden="true">
-              ${icon === "solo" ? '<rect x="4" y="6" width="16" height="12" rx="3"/><path d="M12 6V3m-4 9h1m6 0h1"/>' : '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20v-2a6 6 0 0 1 12 0v2m2-7a6 6 0 0 1 6 5v2"/>'}
-            </svg>
-            <strong>${title}</strong><span>${detail}</span>
-          </button>`).join("")}
-      </div>
-      ${selected === GAME_MODE.SOLO_AI ? `
-        <fieldset class="redesign-difficulty">
-          <legend>Tingkat AI</legend>
-          <div>${difficulties.map(([id, label]) => `<button class="button button-secondary" type="button" data-action="pilih-ai-${id}" aria-pressed="${state.session.aiDifficulty === id}">${label}</button>`).join("")}</div>
-        </fieldset>` : ""}
-      <button class="button button-primary redesign-continue" type="button" data-action="go-level-select" ${selected ? "" : "disabled"}>Lanjut Pilih Level</button>
-    </div>`;
+  const { activeLevel, packageCount, customCount } = state.session;
+  const dice = activeLevel === 2;
+  return `<div class="redesign-flow learning-flow">
+    ${screenHeader('mode-select-title', `Level ${activeLevel || 1}`, 'Pilih Mode')}
+    <p class="learning-intro">Buka buku berilustrasi sebelum mulai bermain.</p>
+    ${button(dice ? 'Buku Teori Dadu' : 'Buku Teori Koin', 'go-formula-book', 'button-secondary')}
+    ${!dice ? `<fieldset class="redesign-difficulty learning-count"><legend>Jumlah kejadian <span>satu paket = dua lemparan</span></legend>
+      <div class="learning-count-presets">${[1, 2, 3].map((n) => `<button class="button button-secondary" type="button" data-action="set-count-${n}" aria-pressed="${!customCount && packageCount === n}">${n} kejadian</button>`).join('')}</div>
+      <label for="custom-count">Kejadian n (1–5)</label>
+      <div><input id="custom-count" data-count-input type="number" min="1" max="5" step="1" placeholder="n" value="${customCount ? packageCount : ''}">
+      ${button('Pakai n', 'set-count-custom', 'button-secondary')}</div><p data-count-error role="status"></p>
+    </fieldset>` : ''}
+    <div class="learning-mode-grid">
+      ${button('Belajar Mandiri', 'select-mode-solo', 'button-primary')}
+      ${dice ? '<button class="button button-secondary" type="button" disabled>Uji Pemahaman · Akan hadir</button>' : button('Uji Pemahaman', 'select-mode-quiz')}
+      ${dice ? '<button class="button button-secondary" type="button" disabled>Belajar dengan Teman · Akan hadir</button>' : `<div class="learning-friends"><h2>Belajar dengan Teman</h2><div class="learning-friend-actions">${button('Belajar Bergantian', 'select-mode-friends')}${button('Kompetisi Teman', 'select-mode-contest')}</div></div>`}
+    </div>
+  </div>`;
 };
 
-const renderLevelSelect = () => `
+const renderLevelSelect = (state) => `
   <div class="redesign-flow redesign-levels">
-    ${screenHeader("level-select-title", "Langkah 2 dari 2", "Pilih Level",
+    ${screenHeader("level-select-title", "Langkah 1 dari 2", "Pilih Level",
       '<button class="btn-icon" type="button" data-action="show-level-info" aria-label="Buka petunjuk level" aria-haspopup="dialog">?</button>')}
     <div class="redesign-level-grid">
       <article class="redesign-level-active">
@@ -212,25 +205,31 @@ const renderLevelSelect = () => `
           <p class="redesign-kicker">Level 1</p>
           <h2>Gerbang Koin</h2>
           <p>Kenali sisi Angka dan Gambar lewat percobaan lempar koin.</p>
-          ${button("Masuk Gerbang Koin", "go-coin-gate", "button-primary")}
+          ${button("Masuk Level Koin", "select-level-1", "button-primary")}
         </div>
       </article>
       <div class="redesign-level-locked">
-        <article><span class="redesign-kicker">Level 2 · Terkunci</span><h2>Arena Dadu</h2></article>
-        <article><span class="redesign-kicker">Level 3 · Terkunci</span><h2>Misteri Kartu</h2></article>
+        <article><span class="redesign-kicker">Level 2 · ${state.progress.bossPassed ? 'Terbuka' : state.progress.quizCompleted.includes('sukar') ? 'Tantangan boss' : 'Terkunci'}</span><h2>Arena Dadu · 6 kemungkinan</h2>
+          ${state.progress.quizCompleted.includes('sukar') ? button(state.progress.bossPassed ? 'Masuk Level Dadu' : 'Jawab Tantangan Boss', 'select-level-2') : '<p>Selesaikan Uji Pemahaman Sukar terlebih dahulu.</p>'}</article>
+        <article><span class="redesign-kicker">Level 3 · Terkunci</span><h2>Spinner · 12 kemungkinan</h2><p>Menunggu penyelesaian Level 2.</p></article>
       </div>
     </div>
   </div>`;
 
-const renderFormulaBook = () => `
-  <div class="redesign-flow redesign-book">
-    ${screenHeader("formula-book-title", "Buku Rumus Koin", "Teori Peluang")}
+const renderFormulaBook = (state) => {
+  const dice = state.session.activeLevel === 2;
+  return `<div class="redesign-flow redesign-book learning-book">
+    ${screenHeader('formula-book-title', dice ? 'Buku Level 2' : 'Buku Level 1', dice ? 'Teori Peluang Dadu' : 'Teori Peluang Koin')}
     <div class="redesign-lesson">
-      <article><h2>Ruang sampel</h2><p class="formula">n(S) = 2<sup>n</sup></p><p>n adalah banyaknya koin. Satu koin memiliki ruang sampel {A, G}.</p></article>
-      <article><h2>Peluang kejadian E</h2><p class="formula">P(E) = n(E) / n(S)</p><p>n(E) adalah banyaknya hasil yang memenuhi kejadian E, jika setiap hasil sama mungkin.</p></article>
-      <article><h2>Dua koin</h2><p class="formula">{AA, AG, GA, GG}</p><p>A berarti Angka dan G berarti Gambar. Urutan kedua koin diperhitungkan.</p></article>
+      ${dice ? `<article><h2>Enam sisi dadu</h2><div class="book-die" role="img" aria-label="Ilustrasi enam permukaan dadu bernomor satu sampai enam">${[1, 2, 3, 4, 5, 6].map((v) => `<span>${v}</span>`).join('')}</div><p>Ruang sampel S = {1, 2, 3, 4, 5, 6}; n(S) = 6.</p></article>
+        <article><h2>Peluang satu sisi</h2><p class="formula">P(E) = n(E) / n(S) = 1/6</p><p>Untuk kejadian E = muncul mata 4, hanya satu hasil yang memenuhi.</p></article>` : `
+        <article><h2>Dua sisi koin</h2><div class="book-coins" role="img" aria-label="Ilustrasi sisi Angka A dan sisi Gambar G">${coinSideSvg('front', 'book')} ${coinSideSvg('back', 'book')}</div><p>A berarti Angka dan G berarti Gambar. Satu lemparan: S = {A, G}, n(S) = 2.</p></article>
+        <article><h2>Pohon kemungkinan dua lemparan</h2><svg class="book-tree" viewBox="0 0 420 170" role="img" aria-label="Dari lemparan pertama A atau G bercabang lagi menjadi AA, AG, GA, GG"><path d="M18 84L135 40M18 84L135 130M155 40L290 18M155 40L290 64M155 130L290 108M155 130L290 152" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor" font-size="20"><text x="8" y="75">S</text><text x="135" y="35">A</text><text x="135" y="125">G</text><text x="298" y="25">AA</text><text x="298" y="70">AG</text><text x="298" y="115">GA</text><text x="298" y="160">GG</text></g></svg><p>Urutan penting: AG tidak sama dengan GA. Keempatnya tetap mungkin terjadi.</p></article>
+        <article><h2>Rumus peluang kejadian</h2><p class="formula">P(E) = n(E) / n(S)</p><p>n(E) banyaknya hasil yang cocok; n(S) banyaknya seluruh hasil mungkin. Misal E = tepat AG, n(E) = 1 dari n(S) = 4, maka P(E) = 1/4.</p></article>`}
     </div>
+    ${state.app.bookReturn === SCREEN.COIN_GATE || state.app.bookReturn === SCREEN.DICE_GATE ? button('Kembali ke permainan', 'go-back', 'button-primary') : state.session.mode ? button('Saya siap bermain', 'start-game', 'button-primary') : button('Kembali pilih mode', 'go-back', 'button-primary')}
   </div>`;
+};
 
 const renderCredits = () => `
   <div class="redesign-flow">
@@ -246,6 +245,35 @@ const audioIcon = (isMuted) => isMuted
     ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
     : `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
 
+const renderLearningPanel = (state) => {
+  const session = state.session;
+  if (session.phase === 'guess' || session.phase === 'quiz-ready' || session.phase === 'question') return `<section class="learning-panel" aria-live="polite">
+    <h2>Uji Pemahaman · ${session.quizLevel || 'Mudah'}</h2>
+    ${session.phase === 'guess' ? `<p>Duga sisi koin sebelum lempar. Dugaan tidak dinilai.</p>${button('Duga Angka (A)', 'guess-A')}${button('Duga Gambar (G)', 'guess-G')}` : `<p>Dugaan: ${session.guess === 'A' ? 'Angka' : 'Gambar'}. ${session.phase === 'question' ? 'Jawab pertanyaan pada pop-up.' : 'Lempar koin untuk melihat hasil.'}</p>${session.phase === 'question' ? button('Lihat pertanyaan', 'open-quiz-question') : ''}`}
+  </section>`;
+  if (session.friendMode === 'contest') {
+    const { target, a, b, tieCount, winner, history } = session.contest;
+    return `<section class="learning-panel" aria-live="polite"><h2>Kompetisi Teman</h2>
+      <p>Target sistem: <strong>${target || 'sedang diundi…'}</strong> · Seri berturut-turut: ${tieCount} / 2</p>
+      <div class="learning-scoreboard"><div><strong>Pemain A</strong><p>${a || '—'}</p></div><div><strong>Pemain B</strong><p>${b || '—'}</p></div></div>
+      ${history.length ? `<p>Riwayat: ${history.map((round, i) => `${i + 1}. ${round.a}-${round.b} (${round.result === 'tie' ? 'seri' : `Pemain ${round.result} menang`})`).join(' · ')}</p>` : ''}
+      ${winner ? `<p class="learning-winner">Pemain ${winner} menang · Pemain ${winner === 'A' ? 'B' : 'A'} kalah.</p>${button('Coba Lagi', 'contest-replay', 'button-primary')}` : ''}
+    </section>`;
+  }
+  const { results, explanations = [] } = session;
+  return `<section class="learning-panel" aria-live="polite"><h2>${session.phase === 'polya' ? 'Pembuktian empat langkah Polya' : `Kejadian ${Math.floor(results.length / 2) + 1} dari ${session.packageCount}`}</h2>
+    ${session.phase === 'learning' ? `<p>Giliran ${session.turn === 'A' ? 'Pemain A' : session.mode === GAME_MODE.LEARNING_SOLO ? 'AI' : 'Pemain B'}. Setiap paket terdiri dari dua lemparan.</p>` : '<p>Semua lemparan selesai. Pelajari hasil setiap paket berikut.</p>'}
+    <div class="learning-scoreboard"><div><strong>Pemain A</strong><p>${results.filter((_, i) => i % 2 === 0).join(' · ') || '—'}</p></div><div><strong>${session.mode === GAME_MODE.LEARNING_SOLO ? 'AI' : 'Pemain B'}</strong><p>${results.filter((_, i) => i % 2 === 1).join(' · ') || '—'}</p></div></div>
+    ${explanations.map((item, i) => `<article class="polya-card"><h3>Kejadian ${i + 1} · ${item.outcome}</h3>
+      <ol><li><strong>Memahami masalah:</strong> E adalah tepat urutan ${item.outcome} yang baru muncul.</li>
+      <li><strong>Menyusun rencana:</strong> S = {AA, AG, GA, GG}; cocok: {${item.matchingSamples.join(', ')}}.</li>
+      <li><strong>Melaksanakan rencana:</strong> n(E) = ${item.nE}, n(S) = ${item.nS}; P(E) = n(E)/n(S) = ${item.fraction} = ${item.percentage}%.</li>
+      <li><strong>Memeriksa kembali:</strong> ${item.outcome} satu titik sampel; urutan lain tetap mungkin, tetapi bukan E.</li></ol></article>`).join('')}
+  </section>`;
+};
+
+const canTossCoin = (session) => ['learning', 'contest-a', 'contest-b', 'quiz-ready'].includes(session.phase)
+  && !(session.phase === 'learning' && session.mode === GAME_MODE.LEARNING_SOLO && session.turn === 'B');
 const renderCoinGate = (state) => `<div class="coin-gate-shell">
   <header class="coin-gate-header">
     <div class="header-topline">
@@ -255,36 +283,37 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell">
         </svg>
       </button>
       <div class="header-titles">
-        <p class="eyebrow">Level 1 · Pratinjau</p>
+        <p class="eyebrow">Level 1 · ${state.session.friendMode === 'contest' ? 'Kompetisi Teman' : state.session.mode === GAME_MODE.QUIZ ? 'Uji Pemahaman' : 'Belajar Peluang'}</p>
         <h1 class="title" id="coin-gate-title" tabindex="-1">Gerbang Koin</h1>
       </div>
-      <button type="button" class="btn-icon btn-hint" data-action="show-preview-hint" aria-label="Bantuan Ruang Sampel" title="Hint">
+      <button class="btn-icon btn-hint" type="button" data-action="show-coin-hint" aria-label="Bantuan Ruang Sampel" aria-pressed="${Boolean(state.session.hintOpen)}" title="Hint">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1v.2h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/>
         </svg>
       </button>
     </div>
-    <div class="arena-status">
-      <div class="status-chip"><strong>1 / 5</strong><span>Ronde</span></div>
-      <div class="status-chip"><strong>0</strong><span>Skor</span></div>
-      <div class="status-chip"><strong>•</strong><span>Giliran</span></div>
-    </div>
   </header>
+
+  <div class="learning-topbar">
+    <button class="button button-secondary" type="button" data-action="inspect-coin" aria-pressed="${Boolean(state.session.inspecting)}">${state.session.inspecting ? 'Kembalikan sisi koin' : 'Lihat kedua sisi'}</button>
+    <button class="button button-secondary" type="button" data-action="go-formula-book">Buka buku teori</button>
+    ${state.session.hintOpen ? '<p class="learning-hint">Koin punya dua sisi: S = {A, G}, n(S) = 2. Jika E adalah muncul Angka, n(E) = 1. Maka P(E) = n(E)/n(S) = 1/2.</p>' : ''}
+  </div>
 
   <div class="coin-arena kelir-stage" data-coin-arena>
     ${gununganBackdrop()}
     <canvas class="fx-canvas" aria-hidden="true"></canvas>
     <div class="apex-flash"></div>
     <div class="shockwave-ring"></div>
-    <span class="arena-label">Arena Lempar Koin</span>
-    <p class="coin-result-badge" data-coin-result aria-live="polite">Siap dilempar</p>
+    <p class="coin-result-badge" data-coin-result aria-live="polite">${state.session.results.at(-1) ? `Hasil: ${state.session.results.at(-1) === 'A' ? 'Angka (A)' : 'Gambar (G)'}` : 'Siap dilempar'}</p>
+    <p class="learning-throw-label" aria-hidden="true">Ini percobaan peluang kejadian</p>
 
     <div class="pedestal"></div>
     <div class="coin-shadow"></div>
 
     <div class="coin-row" data-coin-row>
       <div class="coin-stage">
-        <div class="coin-3d coin-body" data-coin>
+        <div class="coin-3d coin-body ${state.session.inspecting ? 'is-inspecting' : ''}" data-coin>
           <div class="coin-layer layer-1"></div>
           <div class="coin-layer layer-2"></div>
           <div class="coin-layer layer-3"></div>
@@ -300,11 +329,19 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell">
     ${handIllustration()}
     <div class="arena-floor"></div>
 
-    <div class="arena-controls-float">
-      ${button("Lempar Koin", "preview-coin", "button-primary")}
+    <div class="arena-controls-float ${canTossCoin(state.session) ? '' : 'is-audio-only'}">
+      ${canTossCoin(state.session) ? button('Lempar Koin', 'toss-coin', 'button-primary') : ''}
       <button class="button button-secondary redesign-audio" type="button" data-action="toggle-mute" aria-label="Bisukan suara" aria-pressed="${state.app.isMuted}">${audioIcon(state.app.isMuted)}</button>
     </div>
   </div>
+  ${renderLearningPanel(state)}
+</div>`;
+
+const renderDiceGate = (state) => `<div class="redesign-flow learning-flow dice-flow">
+  ${screenHeader('dice-gate-title', 'Level 2 · Enam kemungkinan', 'Arena Dadu')}
+  <p>Lihat hasil dari satu lemparan dadu. Pembuktian empat langkah akan hadir pada pembaruan berikutnya.</p>
+  <div class="dice-stage" aria-live="polite"><div class="dice-face ${state.session.phase === 'dice-rolling' ? 'is-rolling' : ''}" role="img" aria-label="${state.session.phase === 'dice-rolling' ? 'Dadu sedang dilempar' : state.session.dieResult ? `Dadu menunjukkan ${state.session.dieResult}` : 'Dadu siap dilempar'}">${state.session.dieResult || '?'}</div><p>${state.session.phase === 'dice-rolling' ? 'Dadu sedang dilempar…' : state.session.dieResult ? `Hasil: ${state.session.dieResult}` : 'Siap dilempar'}</p></div>
+  <button class="button button-primary" type="button" data-action="toss-die" ${state.session.phase === 'dice-rolling' ? 'disabled' : ''}>Lempar Dadu</button> ${button('Buka Buku Dadu', 'go-formula-book')}
 </div>`;
 
 const renderedMarkup = new WeakMap();
@@ -313,18 +350,20 @@ export const renderAll = (state) => {
   const views = {
     [SCREEN.MAIN_MENU]: renderMainMenu(),
     [SCREEN.MODE_SELECT]: renderModeSelect(state),
-    [SCREEN.LEVEL_SELECT]: renderLevelSelect(),
-    [SCREEN.FORMULA_BOOK]: renderFormulaBook(),
+    [SCREEN.LEVEL_SELECT]: renderLevelSelect(state),
+    [SCREEN.FORMULA_BOOK]: renderFormulaBook(state),
     [SCREEN.CREDITS]: renderCredits(),
-    [SCREEN.COIN_GATE]: renderCoinGate(state)
+    [SCREEN.COIN_GATE]: renderCoinGate(state),
+    [SCREEN.DICE_GATE]: renderDiceGate(state)
   };
   Object.entries(views).forEach(([screen, html]) => {
     const target = document.querySelector(`[data-screen="${screen}"] [data-render]`);
     if (!target || renderedMarkup.get(target) === html) return;
     const mute = target.querySelector(".redesign-audio");
-    if (screen === SCREEN.COIN_GATE && mute) {
+    if (screen === SCREEN.COIN_GATE && mute && target.querySelector('[data-coin-arena]')?.classList.contains('is-tossing')) {
       mute.setAttribute("aria-pressed", state.app.isMuted);
       mute.innerHTML = audioIcon(state.app.isMuted);
+      return;
     } else {
       const action = target.contains(document.activeElement) && document.activeElement.dataset.action;
       target.innerHTML = html;

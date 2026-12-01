@@ -11,18 +11,11 @@ export const SCREEN = Object.freeze({
   MODE_SELECT: "mode-select",
   LEVEL_SELECT: "level-select",
   COIN_GATE: "coin-gate",
+  DICE_GATE: "dice-gate",
   FORMULA_BOOK: "formula-book",
   CREDITS: "credits"
 });
 
-export const GAME_MODE = Object.freeze({ SOLO_AI: "solo-ai", PASS_AND_PLAY: "pass-and-play" });
-export const AI_DIFFICULTY = Object.freeze({ EASY: "easy", NORMAL: "normal", HARD: "hard" });
-export const ROUND_CONFIG = Object.freeze([
-  Object.freeze({ round: 1, coinCount: 1, sampleCount: 2 }),
-  Object.freeze({ round: 2, coinCount: 1, sampleCount: 2 }),
-  Object.freeze({ round: 3, coinCount: 2, sampleCount: 4 }),
-  Object.freeze({ round: 4, coinCount: 2, sampleCount: 4 }),
-  Object.freeze({ round: 5, coinCount: 3, sampleCount: 8 })
-]);
-export const TOTAL_ROUNDS = ROUND_CONFIG.length;
+export const GAME_MODE = Object.freeze({ LEARNING_SOLO: "learning-solo", LEARNING_FRIENDS: "learning-friends", QUIZ: "quiz" });
+export const MAX_PACKAGES = 5;
 export const SPLASH_DURATION_MS = 2000;

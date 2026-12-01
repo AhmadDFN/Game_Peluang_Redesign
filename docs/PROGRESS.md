@@ -1,5 +1,13 @@
 # Probify — Catatan Progres
 
+## 2026-12-01 · Pembelajaran peluang berjenjang
+
+- Mengganti alur menjadi Menu Utama → Pilih Level → Pilih Mode → Buku berilustrasi → Percobaan. Buku koin memuat ilustrasi dua sisi dan pohon ruang sampel; buku dadu menampilkan keenam sisi.
+- Belajar mandiri dan berdua memakai 1–5 paket dua lemparan; empat langkah Polya per paket baru terlihat setelah seluruh sesi selesai. Mode berdua juga memiliki kompetisi target AI dan pengundian ulang setelah dua seri.
+- Uji Pemahaman tiga tingkat mengawali pertanyaan dengan dugaan yang tidak dinilai. Sukar selesai walaupun salah; tantangan boss AG harus benar untuk membuka Level 2. Progres disimpan lokal.
+- Level 2 baru berupa buku, menu, dan ilustrasi lempar dadu; Level 3 berubah dari kartu menjadi spinner 12 kemungkinan yang masih terkunci.
+- Rancangan dan rencana implementasi ada di `docs/superpowers/`. Perubahan ini belum di-commit dan pengujian akhir dicatat dalam TODO.
+
 ## 2026-11-29 · Panggung Peluang
 
 - Salinan desain menyatukan menu, layar pilihan, materi, dan arena dengan visual Dark & Gold bertema wayang.

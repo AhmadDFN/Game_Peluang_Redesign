@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="./css/layout.css?v=nw1" />
     <link rel="stylesheet" href="./css/components.css?v=nw1" />
     <link rel="stylesheet" href="./css/animations.css?v=nw1" />
-    <link rel="stylesheet" href="./css/redesign.css" />
+    <link rel="stylesheet" href="./css/redesign.css?v=nw7" />
   </head>
   <body class="panggung-peluang">
     <div id="app" class="app-shell">
@@ -54,6 +54,10 @@
           <div class="page-content" data-render="coin-gate"></div>
         </section>
 
+        <section id="dice-gate" class="screen page-screen" data-screen="dice-gate" aria-labelledby="dice-gate-title" hidden>
+          <div class="page-content" data-render="dice-gate"></div>
+        </section>
+
         <section id="formula-book" class="screen page-screen" data-screen="formula-book" aria-labelledby="formula-book-title" hidden>
           <div class="page-content" data-render="formula-book"></div>
         </section>
@@ -64,6 +68,29 @@
       </main>
 
       <div id="modal-root" class="modal-root" aria-live="assertive"></div>
+      <dialog id="quiz-dialog" class="level-info-dialog learning-dialog" aria-labelledby="quiz-dialog-title">
+        <form id="quiz-form">
+          <h2 id="quiz-dialog-title">Uji Pemahaman</h2>
+          <p data-question></p>
+          <label for="quiz-answer">Jawaban peluang</label>
+          <input id="quiz-answer" name="answer" type="text" inputmode="decimal" autocomplete="off" placeholder="Contoh: 1/2 atau 50%" required />
+          <p data-quiz-feedback role="status" aria-live="polite"></p>
+          <button class="button button-primary" type="submit">Periksa Jawaban</button>
+          <button class="button button-secondary" type="button" data-quiz-next data-action="quiz-next" hidden>Lanjut</button>
+        </form>
+      </dialog>
+      <dialog id="boss-dialog" class="level-info-dialog learning-dialog" aria-labelledby="boss-dialog-title">
+        <form id="boss-form">
+          <h2 id="boss-dialog-title">Tantangan Pembuka Level 2</h2>
+          <p>Pemain A melempar koin sekali, lalu AI melempar sekali. Berapa peluang hasilnya tepat AG dalam urutan itu?</p>
+          <label for="boss-answer">Jawaban peluang</label>
+          <input id="boss-answer" name="answer" type="text" inputmode="decimal" autocomplete="off" placeholder="Contoh: 1/4" required />
+          <p data-boss-feedback role="status" aria-live="polite"></p>
+          <button class="button button-primary" type="submit">Periksa Jawaban</button>
+          <button class="button button-secondary" type="button" data-boss-enter data-action="enter-level-2" hidden>Masuk Level 2</button>
+          <button class="button button-secondary" type="button" data-action="close-boss">Kembali</button>
+        </form>
+      </dialog>
       <dialog id="level-info" class="level-info-dialog" aria-labelledby="level-info-title" aria-describedby="level-info-description">
         <div class="level-info-content">
           <form method="dialog">
@@ -75,12 +102,12 @@
           </form>
           <p class="eyebrow">Petunjuk</p>
           <h2 id="level-info-title">Pilih Level</h2>
-          <p id="level-info-description">Mulai dari konsep peluang koin. Tantangan berikutnya akan hadir dalam pembaruan mendatang.</p>
+          <p id="level-info-description">Level 2 terbuka setelah Uji Pemahaman Sukar dan tantangan boss. Level 3 masih terkunci.</p>
           <form method="dialog"><button class="button button-primary">Mengerti</button></form>
         </div>
       </dialog>
     </div>
 
-    <script type="module" src="./js/core/gameController.js?v=nw1"></script>
+    <script type="module" src="./js/core/gameController.js?v=nw5"></script>
   </body>
 </html>

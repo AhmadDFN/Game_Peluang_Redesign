@@ -1,10 +1,16 @@
-import { ROUND_CONFIG, SCREEN, TOTAL_ROUNDS } from "./constants.js?v=nw1";
+import { SCREEN } from "./constants.js?v=nw1";
 
+const createSession = () => ({
+  activeLevel: null, mode: null, friendMode: null, packageCount: 1,
+  phase: "idle", results: [], turn: "A", tossIndex: 0,
+  inspecting: false, guess: null, quizLevel: null, quizFeedback: null,
+  contest: { target: null, a: null, b: null, tieCount: 0, winner: null, history: [] },
+  dieResult: null
+});
 const createInitialState = () => ({
   app: { screen: SCREEN.SPLASH_UNIPMA, splashStartedAt: Date.now(), isMuted: false },
-  session: { mode: null, aiDifficulty: null, activeLevel: null, round: 1, totalRounds: TOTAL_ROUNDS, phase: "idle", hintUsed: false },
-  round: { coinCount: ROUND_CONFIG[0].coinCount, sampleSpace: [], playerOneOptionId: null, playerTwoOptionId: null, outcome: null, evaluation: null },
-  players: { playerOne: { score: 0 }, playerTwo: { score: 0 } }
+  session: createSession(), progress: { quizCompleted: [], bossPassed: false },
+  boss: { feedback: null }
 });
 
 let state = createInitialState();
@@ -18,4 +24,4 @@ export const updateState = (updater) => {
   listeners.forEach((listener) => listener(state));
   return state;
 };
-export const resetSession = () => updateState(() => createInitialState());
+export const resetSession = () => updateState((current) => ({ ...current, session: createSession() }));

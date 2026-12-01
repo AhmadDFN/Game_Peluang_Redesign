@@ -21,7 +21,7 @@ function burst(canvas, count, yRatio) {
   requestAnimationFrame(frame);
 }
 
-export function animateCoinToss(outcomes) {
+export function animateCoinToss(outcomes, onComplete = () => {}) {
   if (!Array.isArray(outcomes) || outcomes.length < 1 || outcomes.length > 3 || outcomes.some(v => v !== "A" && v !== "G")) throw new TypeError("Hasil harus berupa array 1–3 simbol A/G.");
   const arena = document.querySelector("[data-coin-arena]");
   if (!arena || arena.classList.contains("is-tossing")) return false;
@@ -89,6 +89,7 @@ export function animateCoinToss(outcomes) {
     if (label) {
       label.textContent = `Hasil: ${outcomes.map(v => v === "A" ? "Angka (A)" : "Gambar (G)").join(" • ")}`;
     }
+    onComplete();
   });
   return true;
 }
