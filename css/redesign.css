@@ -22,6 +22,11 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   padding: var(--screen-insets);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  align-content: safe center;
 }
 
 .panggung-peluang .page-screen > .page-content {
@@ -33,6 +38,8 @@
   margin: auto;
   overflow: auto;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   scrollbar-width: thin;
   text-align: start;
 }
@@ -262,6 +269,7 @@
   }
   .redesign-level-art { width: clamp(44px, 15vw, 68px); }
   .redesign-level-locked { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .book-tree { max-height: 120px; }
 }
 
 @media (max-height: 580px) {
