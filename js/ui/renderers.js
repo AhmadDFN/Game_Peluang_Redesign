@@ -247,6 +247,7 @@ const audioIcon = (isMuted) => isMuted
 
 const renderLearningPanel = (state) => {
   const session = state.session;
+  if (session.mode === 'quiz') return '';
   if (session.mode !== 'quiz' && session.friendMode !== 'contest' && (session.phase === 'learning' || session.phase === 'polya')) return '';
   if (session.phase === 'guess' || session.phase === 'quiz-ready' || session.phase === 'question') return `<section class="learning-panel" aria-live="polite">
     <h2>Uji Pemahaman · ${session.quizLevel || 'Mudah'}</h2>
@@ -331,8 +332,8 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell">
     ${handIllustration()}
     <div class="arena-floor"></div>
 
-    <div class="arena-controls-float ${canTossCoin(state.session) || state.session.phase === 'polya' ? '' : 'is-audio-only'}">
-      ${canTossCoin(state.session) ? button('Lempar Koin', 'toss-coin', 'button-primary') : state.session.phase === 'polya' ? button('Pembuktian', 'reopen-polya', 'button-primary') : ''}
+    <div class="arena-controls-float ${canTossCoin(state.session) || state.session.phase === 'polya' || (state.session.mode === 'quiz' && (state.session.phase === 'guess' || state.session.phase === 'quiz-ready' || state.session.phase === 'question')) ? '' : 'is-audio-only'} ${state.session.mode === 'quiz' && state.session.phase === 'guess' ? 'has-guess' : ''}">
+      ${canTossCoin(state.session) ? button('Lempar Koin', 'toss-coin', 'button-primary') : state.session.phase === 'polya' ? button('Pembuktian', 'reopen-polya', 'button-primary') : state.session.mode === 'quiz' && state.session.phase === 'guess' ? `${button('Duga A', 'guess-A', 'button-primary')}${button('Duga G', 'guess-G', 'button-primary')}` : state.session.mode === 'quiz' && state.session.phase === 'question' ? button('Pertanyaan', 'open-quiz-question', 'button-primary') : ''}
       <button class="button button-secondary redesign-audio" type="button" data-action="toggle-mute" aria-label="Bisukan suara" aria-pressed="${state.app.isMuted}">${audioIcon(state.app.isMuted)}</button>
     </div>
   </div>

@@ -20,6 +20,6 @@ test('renderer tidak mengingat markup yang dilewati saat animasi masih aktif', (
     assert.equal(target.innerHTML, '<p>old</p>');
     tossing = false;
     renderAll(quiz);
-    assert.match(target.innerHTML, /Duga Angka/);
+    assert.match(target.innerHTML, /Duga A/);
   } finally { globalThis.document = prior; }
 });
