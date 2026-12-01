@@ -95,6 +95,10 @@ function playCoin(fromSystem = false) {
       const next = advanceLearning(session, outcome);
       if (next.phase === 'polya') next.explanations = Array.from({ length: next.packageCount }, (_, i) => explainOutcome(next.results.slice(i * 2, i * 2 + 2).join('')));
       updateSession(() => next);
+      if (next.phase === 'learning') {
+        updateSession((s) => ({ ...s, turnNotice: true }));
+        window.setTimeout(() => { if (getState().app.screen === SCREEN.COIN_GATE) updateSession((s) => ({ ...s, turnNotice: false })); }, 1400);
+      }
       if (next.phase === 'learning' && next.mode === GAME_MODE.LEARNING_SOLO && next.turn === 'B') {
         window.setTimeout(() => { if (getState().app.screen === SCREEN.COIN_GATE) playCoin(true); }, 360);
       }

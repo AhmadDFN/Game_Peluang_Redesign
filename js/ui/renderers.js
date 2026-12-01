@@ -247,6 +247,7 @@ const audioIcon = (isMuted) => isMuted
 
 const renderLearningPanel = (state) => {
   const session = state.session;
+  if (session.mode !== 'quiz' && session.friendMode !== 'contest' && (session.phase === 'learning' || session.phase === 'polya')) return '';
   if (session.phase === 'guess' || session.phase === 'quiz-ready' || session.phase === 'question') return `<section class="learning-panel" aria-live="polite">
     <h2>Uji Pemahaman · ${session.quizLevel || 'Mudah'}</h2>
     ${session.phase === 'guess' ? `<p>Duga sisi koin sebelum lempar. Dugaan tidak dinilai.</p>${button('Duga Angka (A)', 'guess-A')}${button('Duga Gambar (G)', 'guess-G')}` : `<p>Dugaan: ${session.guess === 'A' ? 'Angka' : 'Gambar'}. ${session.phase === 'question' ? 'Jawab pertanyaan pada pop-up.' : 'Lempar koin untuk melihat hasil.'}</p>${session.phase === 'question' ? button('Lihat pertanyaan', 'open-quiz-question') : ''}`}
@@ -336,19 +337,20 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell">
     </div>
   </div>
   ${renderLearningPanel(state)}
-  ${state.session.polyaOpen ? `<div class="polya-modal-backdrop" data-action="close-polya">
-    <div class="polya-modal" role="dialog" aria-modal="true" aria-labelledby="polya-modal-title">
-      <button class="polya-modal-close" type="button" data-action="close-polya" aria-label="Tutup pembuktian">&times;</button>
-      <h2 id="polya-modal-title">Pembuktian empat langkah Polya</h2>
-      <p>Semua lemparan selesai. Pelajari hasil setiap paket berikut.</p>
-      ${state.session.explanations?.length ? state.session.explanations.map((item, i) => `<article class="polya-card"><h3>Kejadian ${i + 1} · ${item.outcome}</h3>
-        <ol><li><strong>Memahami masalah:</strong> E adalah tepat urutan ${item.outcome} yang baru muncul.</li>
-        <li><strong>Menyusun rencana:</strong> S = {AA, AG, GA, GG}; cocok: {${item.matchingSamples.join(', ')}}.</li>
-        <li><strong>Melaksanakan rencana:</strong> n(E) = ${item.nE}, n(S) = ${item.nS}; P(E) = n(E)/n(S) = ${item.fraction} = ${item.percentage}%.</li>
-        <li><strong>Memeriksa kembali:</strong> ${item.outcome} satu titik sampel; urutan lain tetap mungkin, tetapi bukan E.</li></ol></article>`).join('') : ''}
-    </div>
-  </div>` : ''}
-</div>`;
+  ${state.session.turnNotice ? `<div class="turn-notice-modal" role="status" aria-live="polite">${state.session.turn === 'A' ? 'Giliran Pemain A' : state.session.mode === GAME_MODE.LEARNING_SOLO ? 'Giliran AI' : 'Giliran Pemain B'}</div>` : ''}
+    ${state.session.polyaOpen ? `<div class="polya-modal-backdrop" data-action="close-polya">
+      <div class="polya-modal" role="dialog" aria-modal="true" aria-labelledby="polya-modal-title">
+        <button class="polya-modal-close" type="button" data-action="close-polya" aria-label="Tutup pembuktian">&times;</button>
+        <h2 id="polya-modal-title">Pembuktian empat langkah Polya</h2>
+        <p>Semua lemparan selesai. Pelajari hasil setiap paket berikut.</p>
+        ${state.session.explanations?.length ? state.session.explanations.map((item, i) => `<article class="polya-card"><h3>Kejadian ${i + 1} · ${item.outcome}</h3>
+          <ol><li><strong>Memahami masalah:</strong> E adalah tepat urutan ${item.outcome} yang baru muncul.</li>
+          <li><strong>Menyusun rencana:</strong> S = {AA, AG, GA, GG}; cocok: {${item.matchingSamples.join(', ')}}.</li>
+          <li><strong>Melaksanakan rencana:</strong> n(E) = ${item.nE}, n(S) = ${item.nS}; P(E) = n(E)/n(S) = ${item.fraction} = ${item.percentage}%.</li>
+          <li><strong>Memeriksa kembali:</strong> ${item.outcome} satu titik sampel; urutan lain tetap mungkin, tetapi bukan E.</li></ol></article>`).join('') : ''}
+      </div>
+    </div>` : ''}
+  </div>`;
 
 const renderDiceGate = (state) => `<div class="redesign-flow learning-flow dice-flow">
   ${screenHeader('dice-gate-title', 'Level 2 · Enam kemungkinan', 'Arena Dadu')}
