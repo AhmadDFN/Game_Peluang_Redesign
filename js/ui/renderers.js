@@ -295,7 +295,7 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell">
   </header>
 
   <div class="learning-topbar">
-    <button class="button button-secondary" type="button" data-action="inspect-coin" aria-pressed="${Boolean(state.session.inspecting)}">${state.session.inspecting ? 'Kembalikan sisi koin' : 'Lihat kedua sisi'}</button>
+    <button class="button button-secondary" type="button" data-action="inspect-coin" aria-pressed="false">Lihat kedua sisi</button>
     <button class="button button-secondary" type="button" data-action="go-formula-book">Buka buku teori</button>
     ${state.session.hintOpen ? '<p class="learning-hint">Koin punya dua sisi: S = {A, G}, n(S) = 2. Jika E adalah muncul Angka, n(E) = 1. Maka P(E) = n(E)/n(S) = 1/2.</p>' : ''}
   </div>
@@ -313,7 +313,7 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell">
 
     <div class="coin-row" data-coin-row>
       <div class="coin-stage">
-        <div class="coin-3d coin-body ${state.session.inspecting ? 'is-inspecting' : ''}" data-coin>
+        <div class="coin-3d coin-body" data-coin>
           <div class="coin-layer layer-1"></div>
           <div class="coin-layer layer-2"></div>
           <div class="coin-layer layer-3"></div>

@@ -79,7 +79,12 @@ function playCoin(fromSystem = false) {
   const current = getState().session;
   if (busy || getState().app.screen !== SCREEN.COIN_GATE || !['learning', 'target', 'contest-a', 'contest-b', 'quiz-ready'].includes(current.phase)) return;
   if (!fromSystem && (current.phase === 'target' || (current.phase === 'learning' && current.mode === GAME_MODE.LEARNING_SOLO && current.turn === 'B'))) return;
-  if (current.inspecting) updateSession((session) => ({ ...session, inspecting: false }));
+  const coin = document.querySelector('[data-coin]');
+  if (coin?.classList.contains('is-inspecting')) {
+    coin.classList.remove('is-inspecting');
+    const btn = document.querySelector('[data-action="inspect-coin"]');
+    if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Lihat kedua sisi'; }
+  }
   busy = true;
   const outcome = drawCoin();
   const started = animateCoinToss([outcome], () => {
@@ -173,7 +178,17 @@ const handleAction = (action) => {
   if (action === 'select-mode-friends') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_FRIENDS, friendMode: 'learn' })); return openBook(); }
   if (action === 'select-mode-contest') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_FRIENDS, friendMode: 'contest' })); return openBook(); }
   if (action === 'select-mode-quiz') { updateSession((s) => ({ ...s, mode: GAME_MODE.QUIZ, friendMode: null })); return openBook(); }
-  if (action === 'inspect-coin') { if (!busy) return updateSession((s) => ({ ...s, inspecting: !s.inspecting })); return; }
+  if (action === 'inspect-coin') {
+    if (busy) return;
+    const coin = document.querySelector('[data-coin]');
+    const btn = document.querySelector('[data-action="inspect-coin"]');
+    const inspecting = coin?.classList.toggle('is-inspecting');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(inspecting));
+      btn.textContent = inspecting ? 'Kembalikan sisi koin' : 'Lihat kedua sisi';
+    }
+    return;
+  }
   if (action === 'show-coin-hint') return updateSession((s) => ({ ...s, hintOpen: !s.hintOpen }));
   if (action === 'guess-A' || action === 'guess-G') return updateSession((s) => s.phase === 'guess' ? { ...s, guess: action.at(-1), phase: 'quiz-ready' } : s);
   if (action === 'toss-coin') return playCoin();

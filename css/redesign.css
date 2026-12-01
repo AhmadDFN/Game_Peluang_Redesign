@@ -357,19 +357,21 @@
 
 .panggung-peluang #coin-gate > .page-content { max-width: 760px; }
 .panggung-peluang #coin-gate .coin-gate-shell { grid-template-rows: auto auto minmax(255px, 1fr) auto; height: auto; min-height: 100%; }
-.learning-topbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.learning-topbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; position: relative; }
 .learning-topbar > .button { min-width: 0; }
-.learning-hint { flex-basis: 100%; margin: 0; padding: 12px; border: 1px solid var(--color-gold); border-radius: var(--radius-sm); background: var(--color-surface); text-align: start; }
+.learning-topbar [data-action="inspect-coin"] { font-size: .78rem; padding-inline: .55rem; }
+.learning-hint { position: absolute; top: calc(100% + 6px); right: 0; max-width: min(320px, 92vw); z-index: 20; padding: 12px; border: 1px solid var(--color-gold); border-radius: var(--radius-sm); background: var(--color-surface); text-align: start; box-shadow: var(--redesign-shadow); }
 .learning-throw-label { position: absolute; z-index: 4; inset-block-start: .5rem; inset-inline-start: .7rem; margin: 0; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-gold-bright); font-size: .72rem; white-space: normal; pointer-events: none; }
-.coin-arena:not(.is-tossing) .coin-body.is-inspecting { transform: rotateX(180deg); transition: transform .6s ease; }
-.learning-panel { display: grid; gap: 10px; min-width: 0; padding: 16px; border: 1px solid var(--redesign-line); border-radius: var(--radius-md); background: var(--redesign-surface); text-align: start; }
+.coin-arena:not(.is-tossing) .coin-body { transition: transform .6s ease; }
+.coin-arena:not(.is-tossing) .coin-body.is-inspecting { transform: rotateX(180deg); }
+.learning-panel { display: grid; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--redesign-line); border-radius: var(--radius-md); background: var(--redesign-surface); text-align: start; }
 .learning-panel h2, .learning-panel p { margin: 0; }
 .learning-panel h2 { color: var(--color-gold-bright); font: 400 1.35rem var(--font-display); }
 .learning-panel .button { justify-self: start; }
 .learning-scoreboard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .learning-scoreboard > div { min-width: 0; padding: 10px; border: 1px solid var(--redesign-line); border-radius: var(--radius-sm); overflow-wrap: anywhere; }
 .learning-scoreboard strong, .learning-winner { color: var(--color-gold-bright); }
-.polya-card { min-width: 0; padding-top: 12px; border-top: 1px solid var(--redesign-line); }
+.polya-card { min-width: 0; padding-top: 8px; border-top: 1px solid var(--redesign-line); }
 .polya-card h3 { margin: 0 0 8px; overflow-wrap: anywhere; }
 .polya-card ol { margin: 0; padding-left: 1.5rem; line-height: 1.5; }
 .polya-card li + li { margin-top: 6px; }

@@ -23,6 +23,7 @@ Rancangan: [spec](superpowers/specs/2026-12-01-probify-peluang-berjenjang-design
 
 - [x] Rapikan responsive: mobile 320–600px, tablet 768px, desktop 1024–1440px, dan landscape pendek.
 - [x] Perbaiki scroll sentuh: html/body tidak lagi mengunci scroll; .screen dan .page-content mendukung -webkit-overflow-scrolling; safe center mencegah konten terpotong.
+- [x] Perbaiki animasi "Lihat kedua sisi": flip koin beranimasi; tombol teks diperkecil; hint jadi pop-up absolut agar tidak menggeser arena; bagian bawah diperkecil.
 - [x] Tidak ada horizontal overflow; target sentuh 46px; dialog kuis/boss terukur dalam viewport.
 - [x] Semua tes Node dan pemeriksaan syntax JS selesai.
 - [ ] Uji browser mode belajar 1/2/5 paket, teman, kompetisi dua seri, kuis salah/benar, boss salah/benar, reload progres, dadu, mobile, keyboard, reduced-motion, tanpa error console.
