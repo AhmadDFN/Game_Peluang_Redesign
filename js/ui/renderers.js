@@ -264,11 +264,7 @@ const renderLearningPanel = (state) => {
   return `<section class="learning-panel" aria-live="polite"><h2>${session.phase === 'polya' ? 'Pembuktian empat langkah Polya' : `Kejadian ${Math.floor(results.length / 2) + 1} dari ${session.packageCount}`}</h2>
     ${session.phase === 'learning' ? `<p>Giliran ${session.turn === 'A' ? 'Pemain A' : session.mode === GAME_MODE.LEARNING_SOLO ? 'AI' : 'Pemain B'}. Setiap paket terdiri dari dua lemparan.</p>` : '<p>Semua lemparan selesai. Pelajari hasil setiap paket berikut.</p>'}
     <div class="learning-scoreboard"><div><strong>Pemain A</strong><p>${results.filter((_, i) => i % 2 === 0).join(' · ') || '—'}</p></div><div><strong>${session.mode === GAME_MODE.LEARNING_SOLO ? 'AI' : 'Pemain B'}</strong><p>${results.filter((_, i) => i % 2 === 1).join(' · ') || '—'}</p></div></div>
-    ${explanations.map((item, i) => `<article class="polya-card"><h3>Kejadian ${i + 1} · ${item.outcome}</h3>
-      <ol><li><strong>Memahami masalah:</strong> E adalah tepat urutan ${item.outcome} yang baru muncul.</li>
-      <li><strong>Menyusun rencana:</strong> S = {AA, AG, GA, GG}; cocok: {${item.matchingSamples.join(', ')}}.</li>
-      <li><strong>Melaksanakan rencana:</strong> n(E) = ${item.nE}, n(S) = ${item.nS}; P(E) = n(E)/n(S) = ${item.fraction} = ${item.percentage}%.</li>
-      <li><strong>Memeriksa kembali:</strong> ${item.outcome} satu titik sampel; urutan lain tetap mungkin, tetapi bukan E.</li></ol></article>`).join('')}
+    ${explanations.length ? '' : ''}
   </section>`;
 };
 
@@ -295,8 +291,13 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell">
   </header>
 
   <div class="learning-topbar">
-    <button class="button button-secondary" type="button" data-action="inspect-coin" aria-pressed="false">Lihat kedua sisi</button>
-    <button class="button button-secondary" type="button" data-action="go-formula-book">Buka buku teori</button>
+    ${state.session.phase === 'learning' ? `<span class="learning-throw-progress">Kejadian ${Math.floor(state.session.results.length / 2) + 1} dari ${state.session.packageCount}</span>` : ''}
+    <button class="button button-secondary button-icon-only" type="button" data-action="inspect-coin" aria-pressed="false" aria-label="Lihat kedua sisi" title="Lihat kedua sisi">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+    <button class="button button-secondary button-icon-only" type="button" data-action="go-formula-book" aria-label="Buka buku teori" title="Buka buku teori">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    </button>
     ${state.session.hintOpen ? '<p class="learning-hint">Koin punya dua sisi: S = {A, G}, n(S) = 2. Jika E adalah muncul Angka, n(E) = 1. Maka P(E) = n(E)/n(S) = 1/2.</p>' : ''}
   </div>
 
@@ -335,6 +336,18 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell">
     </div>
   </div>
   ${renderLearningPanel(state)}
+  ${state.session.polyaOpen ? `<div class="polya-modal-backdrop" data-action="close-polya">
+    <div class="polya-modal" role="dialog" aria-modal="true" aria-labelledby="polya-modal-title">
+      <button class="polya-modal-close" type="button" data-action="close-polya" aria-label="Tutup pembuktian">&times;</button>
+      <h2 id="polya-modal-title">Pembuktian empat langkah Polya</h2>
+      <p>Semua lemparan selesai. Pelajari hasil setiap paket berikut.</p>
+      ${state.session.explanations?.length ? state.session.explanations.map((item, i) => `<article class="polya-card"><h3>Kejadian ${i + 1} · ${item.outcome}</h3>
+        <ol><li><strong>Memahami masalah:</strong> E adalah tepat urutan ${item.outcome} yang baru muncul.</li>
+        <li><strong>Menyusun rencana:</strong> S = {AA, AG, GA, GG}; cocok: {${item.matchingSamples.join(', ')}}.</li>
+        <li><strong>Melaksanakan rencana:</strong> n(E) = ${item.nE}, n(S) = ${item.nS}; P(E) = n(E)/n(S) = ${item.fraction} = ${item.percentage}%.</li>
+        <li><strong>Memeriksa kembali:</strong> ${item.outcome} satu titik sampel; urutan lain tetap mungkin, tetapi bukan E.</li></ol></article>`).join('') : ''}
+    </div>
+  </div>` : ''}
 </div>`;
 
 const renderDiceGate = (state) => `<div class="redesign-flow learning-flow dice-flow">

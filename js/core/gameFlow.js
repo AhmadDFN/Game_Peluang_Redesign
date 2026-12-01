@@ -13,7 +13,7 @@ export function advanceLearning(session, outcome) {
   if (session.phase !== 'learning' || !coin(outcome)) throw new TypeError('Lemparan tidak sah.');
   const results = [...session.results, outcome];
   const tossIndex = results.length;
-  return { ...session, results, tossIndex, turn: tossIndex % 2 ? 'B' : 'A', phase: tossIndex === session.packageCount * 2 ? 'polya' : 'learning' };
+  return { ...session, results, tossIndex, turn: tossIndex % 2 ? 'B' : 'A', phase: tossIndex === session.packageCount * 2 ? 'polya' : 'learning', polyaOpen: tossIndex === session.packageCount * 2 };
 }
 
 export function startContest() {

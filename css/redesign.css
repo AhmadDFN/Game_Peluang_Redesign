@@ -355,7 +355,7 @@
 .book-die { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(100%, 220px); }
 .book-die span { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid var(--color-gold); border-radius: var(--radius-sm); background: var(--color-surface-raised); color: var(--color-gold-bright); font-size: 1.5rem; }
 
-.panggung-peluang #coin-gate > .page-content { max-width: 760px; }
+.panggung-peluang #coin-gate > .page-content { max-width: 880px; }
 .panggung-peluang #coin-gate .coin-gate-shell { grid-template-rows: auto auto minmax(255px, 1fr) auto; height: auto; min-height: 100%; }
 .learning-topbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; position: relative; }
 .learning-topbar > .button { min-width: 0; }
@@ -371,6 +371,13 @@
 .learning-scoreboard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .learning-scoreboard > div { min-width: 0; padding: 10px; border: 1px solid var(--redesign-line); border-radius: var(--radius-sm); overflow-wrap: anywhere; }
 .learning-scoreboard strong, .learning-winner { color: var(--color-gold-bright); }
+.button-icon-only { width: 44px; min-width: 44px; padding: 0; display: inline-grid; place-items: center; }
+.learning-throw-progress { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-gold-bright); font-size: .78rem; font-weight: 600; }
+.learning-throw-label { inset-block-start: .5rem; inset-inline-start: 50%; transform: translateX(-50%); z-index: 10; white-space: nowrap; }
+.polya-modal-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1rem; background: rgba(0, 0, 0, .6); backdrop-filter: blur(2px); }
+.polya-modal { position: relative; width: min(640px, 96vw); max-height: 85dvh; overflow: auto; padding: 20px; border: 1px solid var(--redesign-line); border-radius: var(--radius-md); background: var(--redesign-surface); text-align: start; box-shadow: var(--redesign-shadow); }
+.polya-modal h2 { margin: 0 0 8px; color: var(--color-gold-bright); font: 400 1.35rem var(--font-display); }
+.polya-modal-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 1px solid var(--redesign-line); border-radius: 8px; background: var(--color-surface); color: var(--redesign-ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
 .polya-card { min-width: 0; padding-top: 8px; border-top: 1px solid var(--redesign-line); }
 .polya-card h3 { margin: 0 0 8px; overflow-wrap: anywhere; }
 .polya-card ol { margin: 0; padding-left: 1.5rem; line-height: 1.5; }

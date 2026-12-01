@@ -183,13 +183,11 @@ const handleAction = (action) => {
     const coin = document.querySelector('[data-coin]');
     const btn = document.querySelector('[data-action="inspect-coin"]');
     const inspecting = coin?.classList.toggle('is-inspecting');
-    if (btn) {
-      btn.setAttribute('aria-pressed', String(inspecting));
-      btn.textContent = inspecting ? 'Kembalikan sisi koin' : 'Lihat kedua sisi';
-    }
+    if (btn) btn.setAttribute('aria-pressed', String(inspecting));
     return;
   }
   if (action === 'show-coin-hint') return updateSession((s) => ({ ...s, hintOpen: !s.hintOpen }));
+  if (action === 'close-polya') return updateSession((s) => ({ ...s, polyaOpen: false }));
   if (action === 'guess-A' || action === 'guess-G') return updateSession((s) => s.phase === 'guess' ? { ...s, guess: action.at(-1), phase: 'quiz-ready' } : s);
   if (action === 'toss-coin') return playCoin();
   if (action === 'open-quiz-question' && getState().session.phase === 'question') return showQuizQuestion();
