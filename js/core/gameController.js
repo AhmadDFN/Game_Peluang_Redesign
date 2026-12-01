@@ -192,6 +192,7 @@ const handleAction = (action) => {
   }
   if (action === 'show-coin-hint') return updateSession((s) => ({ ...s, hintOpen: !s.hintOpen }));
   if (action === 'close-polya') return updateSession((s) => ({ ...s, polyaOpen: false }));
+  if (action === 'reopen-polya') return updateSession((s) => ({ ...s, polyaOpen: true }));
   if (action === 'guess-A' || action === 'guess-G') return updateSession((s) => s.phase === 'guess' ? { ...s, guess: action.at(-1), phase: 'quiz-ready' } : s);
   if (action === 'toss-coin') return playCoin();
   if (action === 'open-quiz-question' && getState().session.phase === 'question') return showQuizQuestion();

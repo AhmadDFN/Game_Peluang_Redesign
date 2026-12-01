@@ -332,7 +332,7 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell">
     <div class="arena-floor"></div>
 
     <div class="arena-controls-float ${canTossCoin(state.session) ? '' : 'is-audio-only'}">
-      ${canTossCoin(state.session) ? button('Lempar Koin', 'toss-coin', 'button-primary') : ''}
+      ${canTossCoin(state.session) ? button('Lempar Koin', 'toss-coin', 'button-primary') : state.session.phase === 'polya' ? button('Buka Pembuktian', 'reopen-polya', 'button-primary') : ''}
       <button class="button button-secondary redesign-audio" type="button" data-action="toggle-mute" aria-label="Bisukan suara" aria-pressed="${state.app.isMuted}">${audioIcon(state.app.isMuted)}</button>
     </div>
   </div>

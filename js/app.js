@@ -1,1 +1,1 @@
-export * from "./core/gameController.js?v=nw8";
+export * from "./core/gameController.js?v=nw9";
