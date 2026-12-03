@@ -253,7 +253,13 @@ const audioIcon = (isMuted) => isMuted
 const renderLearningPanel = (state) => {
   const session = state.session;
   if (session.mode === 'quiz') return '';
-  if (session.mode !== 'quiz' && session.friendMode !== 'contest' && (session.phase === 'learning' || session.phase === 'polya')) return '';
+  if (session.mode !== 'quiz' && session.friendMode !== 'contest' && (session.phase === 'learning' || session.phase === 'polya')) {
+    const { results } = session;
+    return `<div class="learning-history-float" aria-label="Riwayat hasil lemparan">
+      <aside class="learning-panel learning-history-card"><h2>Pemain A</h2><p>${results.filter((_, i) => i % 2 === 0).join(' · ') || '—'}</p></aside>
+      <aside class="learning-panel learning-history-card"><h2>${session.mode === GAME_MODE.LEARNING_SOLO ? 'AI' : 'Pemain B'}</h2><p>${results.filter((_, i) => i % 2 === 1).join(' · ') || '—'}</p></aside>
+    </div>`;
+  }
   if (session.phase === 'guess' || session.phase === 'quiz-ready' || session.phase === 'question') return `<section class="learning-panel" aria-live="polite">
     <h2>Uji Pemahaman · ${session.quizLevel || 'Mudah'}</h2>
     ${session.phase === 'guess' ? `<p>Duga sisi koin sebelum lempar. Dugaan tidak dinilai.</p>${button('Duga Angka (A)', 'guess-A')}${button('Duga Gambar (G)', 'guess-G')}` : `<p>Dugaan: ${session.guess === 'A' ? 'Angka' : 'Gambar'}. ${session.phase === 'question' ? 'Jawab pertanyaan pada pop-up.' : 'Lempar koin untuk melihat hasil.'}</p>${session.phase === 'question' ? button('Lihat pertanyaan', 'open-quiz-question') : ''}`}

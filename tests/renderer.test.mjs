@@ -30,6 +30,28 @@ test('screen manager menerima transisi dari instance state yang dipakai controll
   }
 });
 
+test('panel belajar menampilkan hasil lemparan kedua pemain saat fase learning', () => {
+  const target = { innerHTML: '', querySelector() { return null; }, contains() { return false; } };
+  const prior = globalThis.document;
+  globalThis.document = {
+    querySelector: (selector) => selector === '[data-screen="coin-gate"] [data-render]' ? target : null,
+    activeElement: null
+  };
+  try {
+    const state = getState();
+    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session,
+      mode: 'learning-solo', phase: 'learning', packageCount: 2, turn: 'A', results: ['A', 'G']
+    } });
+    assert.match(target.innerHTML, /learning-history-float/);
+    assert.match(target.innerHTML, /learning-history-card/);
+    assert.equal((target.innerHTML.match(/class="learning-panel learning-history-card"/g) || []).length, 2);
+    assert.match(target.innerHTML, /Pemain A/);
+    assert.match(target.innerHTML, /AI/);
+    assert.match(target.innerHTML, /A/);
+    assert.match(target.innerHTML, /G/);
+  } finally { globalThis.document = prior; }
+});
+
 test('renderer tidak mengingat markup yang dilewati saat animasi masih aktif', () => {
   let tossing = true;
   const mute = { setAttribute() {}, set innerHTML(_value) {} };

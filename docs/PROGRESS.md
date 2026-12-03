@@ -1,5 +1,12 @@
 # Probify — Catatan Progres
 
+## 2026-12-03 · Kembali ke game dan riwayat lemparan
+
+- Buku yang dibuka dari arena kembali ke gerbang permainan yang sama tanpa reset sesi atau hasil lemparan.
+- Riwayat hasil belajar tampil sebagai dua kartu kecil mengambang di kiri dan kanan arena untuk Pemain A dan AI/Pemain B; diringkas pada layar sempit.
+- Regression test memastikan riwayat tampil selama fase learning.
+- Verifikasi browser lokal: lempar koin → buka buku → kembali; layar tetap `coin-gate` dan hasil lemparan tetap terlihat. Tes: 18/18 lulus.
+
 ## 2026-12-03 · Perbaikan splash dan alur buku wajib
 
 - Disamakan versi modul `gameState.js` pada controller, renderer, dan screen manager. Perbedaan query cache-buster membuat browser menjalankan dua singleton state terpisah, sehingga transisi splash dan layar macet.
@@ -15,7 +22,7 @@
 - Mode multiplayer/berdua memakai panel bersih yang sama dengan belajar mandiri (`learning-panel`); sistem peluang tidak berubah.
 - Keyboard uji pemahaman dan jawaban kini teks biasa yang menerima "/", "%", dan "." (bukan keypad kalkulator).
 
-## 2026-12-02 · Pembelajaran peluang berjenjang
+## 2026-12-01 · Pembelajaran peluang berjenjang
 
 - Mengganti alur menjadi Menu Utama → Pilih Level → Pilih Mode → Buku berilustrasi → Percobaan. Buku koin memuat ilustrasi dua sisi dan pohon ruang sampel; buku dadu menampilkan keenam sisi.
 - Belajar mandiri dan berdua memakai 1–5 paket dua lemparan; empat langkah Polya per paket baru terlihat setelah seluruh sesi selesai. Mode berdua juga memiliki kompetisi target AI dan pengundian ulang setelah dua seri.

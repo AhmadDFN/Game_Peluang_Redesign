@@ -364,6 +364,33 @@
 .coin-arena:not(.is-tossing) .coin-body.is-inspecting { transform: rotateX(180deg); }
 .learning-panel { display: grid; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--redesign-line); border-radius: var(--radius-md); background: var(--redesign-surface); text-align: start; }
 .learning-panel h2, .learning-panel p { margin: 0; }
+.panggung-peluang #coin-gate .coin-gate-shell { position: relative; }
+.panggung-peluang .learning-history-float {
+  position: absolute;
+  z-index: 6;
+  inset-block-start: 50%;
+  inset-inline: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.panggung-peluang .learning-history-card {
+  width: min(142px, 20%);
+  min-height: 52px;
+  padding: 7px 9px;
+  background: color-mix(in srgb, var(--redesign-surface) 92%, transparent);
+  box-shadow: var(--redesign-shadow);
+}
+.panggung-peluang .learning-history-card h2 { font-size: .88rem; }
+.panggung-peluang .learning-history-card p { overflow-wrap: anywhere; font-size: .75rem; }
+@media (max-width: 640px) {
+  .panggung-peluang .learning-history-float { inset-inline: 4px; }
+  .panggung-peluang .learning-history-card { width: 72px; min-height: 44px; padding: 5px; }
+  .panggung-peluang .learning-history-card h2 { font-size: .7rem; }
+  .panggung-peluang .learning-history-card p { font-size: .64rem; }
+}
 .learning-panel h2 { color: var(--color-gold-bright); font: 400 1.35rem var(--font-display); }
 .learning-panel .button { justify-self: start; }
 .learning-scoreboard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

@@ -5,7 +5,7 @@ import { getState, resetSession, updateState } from './gameState.js?v=nw2';
 import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, submitQuizAnswer, submitBossAnswer } from './gameFlow.js';
 import { drawCoin, drawDie, explainOutcome } from './mathEngine.js';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw1';
-import { initRenderers } from '../ui/renderers.js?v=nw8';
+import { initRenderers } from '../ui/renderers.js?v=nw10';
 import { initScreenManager } from '../ui/screenManager.js?v=nw2';
 import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw1';
 
@@ -176,7 +176,7 @@ const handleAction = (action) => {
   if (action === 'go-back' || action === 'go-main-menu') {
     if (getState().app.screen === SCREEN.FORMULA_BOOK) {
       if (bookCountdownActive()) return;
-      return enterModeSelect();
+      return bookReturn === SCREEN.MODE_SELECT ? enterModeSelect() : goTo(bookReturn, 'back');
     }
     return goBack();
   }
@@ -201,7 +201,7 @@ const handleAction = (action) => {
   if (action === 'start-game') {
     if (getState().app.screen === SCREEN.FORMULA_BOOK) {
       if (bookCountdownActive()) return;
-      return enterModeSelect();
+      return bookReturn === SCREEN.MODE_SELECT ? enterModeSelect() : goTo(bookReturn, 'back');
     }
     return startGame();
   }
