@@ -1,11 +1,12 @@
 # Probify — Catatan Progres
 
-## 2026-12-03 · Perbaikan transisi splash dan layar
+## 2026-12-03 · Perbaikan splash dan alur buku wajib
 
-- Disamakan versi modul `gameState.js` pada controller, renderer, dan screen manager. Perbedaan query cache-buster membuat browser menjalankan dua singleton state terpisah, sehingga timer splash mengubah state yang tidak didengar screen manager.
-- Versi entry script diperbarui agar browser mengambil controller terbaru.
+- Disamakan versi modul `gameState.js` pada controller, renderer, dan screen manager. Perbedaan query cache-buster membuat browser menjalankan dua singleton state terpisah, sehingga transisi splash dan layar macet.
+- Alur diperbaiki: pilih level membuka buku teori; buku wajib terbuka minimal 5 detik dan tidak otomatis menutup; tombol lanjut menuju pilihan mode. Pilihan mode langsung memulai game tanpa membuka buku lagi.
+- Versi entry script dan renderer diperbarui agar browser mengambil perubahan terbaru.
 - Regression test memastikan perubahan state dari controller mengaktifkan layar yang benar.
-- Verifikasi browser lokal: splash UNIPMA → splash Probify → menu; countdown buku → layar game. Tes: 17/17 lulus.
+- Verifikasi browser lokal: splash UNIPMA → splash Probify → menu → level → buku wajib → pilihan mode → gerbang koin. Tes: 17/17 lulus.
 
 ## 2026-12-02 · Pembenahan menu, buku, dan keyboard
 
