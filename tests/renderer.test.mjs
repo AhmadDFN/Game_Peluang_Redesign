@@ -1,7 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getState } from '../js/core/gameState.js';
+import * as controllerState from '../js/core/gameState.js?v=nw2';
+import { initScreenManager } from '../js/ui/screenManager.js';
 import { renderAll } from '../js/ui/renderers.js';
+
+test('screen manager menerima transisi dari instance state yang dipakai controller', () => {
+  const screens = ['splash-unipma', 'splash-game'].map((id) => ({
+    dataset: { screen: id }, hidden: id !== 'splash-unipma', inert: id !== 'splash-unipma',
+    classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, querySelector() { return null; }
+  }));
+  const prior = globalThis.document;
+  const priorWindow = globalThis.window;
+  globalThis.window = { matchMedia: () => ({ matches: true }), setTimeout: (fn) => { fn(); return 0; }, clearTimeout() {} };
+  globalThis.document = {
+    querySelector: (selector) => screens.find((screen) => selector === `[data-screen="${screen.dataset.screen}"]`) || null,
+    querySelectorAll: () => screens
+  };
+  try {
+    controllerState.updateState((state) => ({ ...state, app: { ...state.app, screen: 'splash-unipma' } }));
+    initScreenManager();
+    controllerState.updateState((state) => ({ ...state, app: { ...state.app, screen: 'splash-game' } }));
+    assert.equal(screens.find((screen) => screen.dataset.screen === 'splash-game').hidden, false);
+    assert.equal(screens.find((screen) => screen.dataset.screen === 'splash-unipma').inert, true);
+  } finally {
+    globalThis.document = prior;
+    if (priorWindow === undefined) delete globalThis.window;
+    else globalThis.window = priorWindow;
+  }
+});
 
 test('renderer tidak mengingat markup yang dilewati saat animasi masih aktif', () => {
   let tossing = true;

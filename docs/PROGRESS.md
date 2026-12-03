@@ -1,5 +1,12 @@
 # Probify — Catatan Progres
 
+## 2026-12-03 · Perbaikan transisi splash dan layar
+
+- Disamakan versi modul `gameState.js` pada controller, renderer, dan screen manager. Perbedaan query cache-buster membuat browser menjalankan dua singleton state terpisah, sehingga timer splash mengubah state yang tidak didengar screen manager.
+- Versi entry script diperbarui agar browser mengambil controller terbaru.
+- Regression test memastikan perubahan state dari controller mengaktifkan layar yang benar.
+- Verifikasi browser lokal: splash UNIPMA → splash Probify → menu; countdown buku → layar game. Tes: 17/17 lulus.
+
 ## 2026-12-02 · Pembenahan menu, buku, dan keyboard
 
 - Pilih level kini tiga kartu (Level 1 koin, Level 2 dadu, Level 3 spinner) tumpuk vertikal berjajar ke bawah dengan tinggi dan ketebalan kartu sama.
@@ -7,7 +14,7 @@
 - Mode multiplayer/berdua memakai panel bersih yang sama dengan belajar mandiri (`learning-panel`); sistem peluang tidak berubah.
 - Keyboard uji pemahaman dan jawaban kini teks biasa yang menerima "/", "%", dan "." (bukan keypad kalkulator).
 
-## 2026-12-01 · Pembelajaran peluang berjenjang
+## 2026-12-02 · Pembelajaran peluang berjenjang
 
 - Mengganti alur menjadi Menu Utama → Pilih Level → Pilih Mode → Buku berilustrasi → Percobaan. Buku koin memuat ilustrasi dua sisi dan pohon ruang sampel; buku dadu menampilkan keenam sisi.
 - Belajar mandiri dan berdua memakai 1–5 paket dua lemparan; empat langkah Polya per paket baru terlihat setelah seluruh sesi selesai. Mode berdua juga memiliki kompetisi target AI dan pengundian ulang setelah dua seri.

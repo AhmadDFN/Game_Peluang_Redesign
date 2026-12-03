@@ -6,7 +6,7 @@ import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUES
 import { drawCoin, drawDie, explainOutcome } from './mathEngine.js';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw1';
 import { initRenderers } from '../ui/renderers.js?v=nw6';
-import { initScreenManager } from '../ui/screenManager.js?v=nw1';
+import { initScreenManager } from '../ui/screenManager.js?v=nw2';
 import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw1';
 
 let busy = false;
