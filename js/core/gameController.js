@@ -15,6 +15,8 @@ const BOOK_AUTO_OPEN_COUNTDOWN_MS = 5000;
 let bookCountdownTimer = null;
 
 const goTo = (screen, direction = 'forward') => {
+  const state = getState();
+  if (screen === SCREEN.DICE_GATE && (state.session.activeLevel !== 2 || !state.progress.bossPassed)) return;
   if (getState().app.screen === screen) return;
   updateState((state) => ({ ...state, app: { ...state.app, screen, transitionDirection: direction } }));
 };
@@ -76,9 +78,11 @@ const startGame = () => {
   const { activeLevel, mode, friendMode, packageCount } = getState().session;
   if (!mode) return;
   if (activeLevel === 2) {
+    if (!getState().progress.bossPassed) return;
     updateSession((session) => ({ ...session, phase: 'dice', dieResult: null }));
     return goTo(SCREEN.DICE_GATE);
   }
+  if (activeLevel === 3) return;
   if (mode === GAME_MODE.QUIZ) {
     const next = Object.keys(QUIZ_QUESTIONS).find((level) => !getState().progress.quizCompleted.includes(level));
     updateSession((session) => ({ ...session, phase: 'guess', guess: null, quizLevel: next || 'sukar', quizFeedback: null }));
@@ -185,9 +189,12 @@ const handleAction = (action) => {
   if (action === 'show-level-info') return document.getElementById('level-info')?.showModal();
   if (action === 'select-level-1') return enterLevel(1);
   if (action === 'select-level-2') {
+    return enterLevel(2);
+  }
+  if (action === 'select-level-3') return enterLevel(3);
+  if (action === 'challenge-level-2') {
     const progress = getState().progress;
-    if (progress.bossPassed) return enterLevel(2);
-    if (!progress.quizCompleted.includes('sukar')) return;
+    if (progress.bossPassed || !progress.quizCompleted.includes('sukar')) return;
     const dialog = document.getElementById('boss-dialog');
     dialog.querySelector('input').value = '';
     dialog.querySelector('[data-boss-feedback]').textContent = '';
@@ -244,14 +251,15 @@ const handleAction = (action) => {
   }
   if (action === 'contest-replay') { updateSession((s) => ({ ...s, ...startContest() })); return window.setTimeout(() => playCoin(true), 120); }
   if (action === 'toss-die') {
-    if (getState().session.phase !== 'dice') return;
+    const state = getState();
+    if (state.session.activeLevel !== 2 || !state.progress.bossPassed || state.session.phase !== 'dice') return;
     const result = drawDie();
-    updateSession((s) => ({ ...s, phase: 'dice-rolling', dieResult: null }));
+    updateSession((s) => ({ ...s, phase: 'dice-rolling', dieResult: null, dieTarget: result }));
     return window.setTimeout(() => {
       if (getState().app.screen === SCREEN.DICE_GATE && getState().session.phase === 'dice-rolling') {
-        updateSession((s) => ({ ...s, phase: 'dice', dieResult: result }));
+        updateSession((s) => ({ ...s, phase: 'dice', dieResult: result, dieTarget: null }));
       }
-    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : 680);
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : 720);
   }
 };
 

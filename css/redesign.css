@@ -423,9 +423,29 @@
 
 .dice-flow { justify-items: start; }
 .dice-stage { display: grid; width: 100%; min-height: 260px; justify-items: center; align-content: center; gap: 18px; border: 1px solid var(--redesign-line); border-radius: var(--radius-md); background: var(--redesign-surface); }
-.dice-face { display: grid; place-items: center; width: clamp(96px, 24vw, 150px); aspect-ratio: 1; border: 4px solid var(--color-gold); border-radius: 24px; background: var(--color-surface-raised); color: var(--color-gold-bright); font: 700 clamp(3.5rem, 12vw, 5rem) var(--font-display); box-shadow: var(--shadow-card); }
-.dice-face.is-rolling { animation: dice-roll .68s ease-in-out; }
-@keyframes dice-roll { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(160deg) scale(.85); } 100% { transform: rotate(360deg) scale(1); } }
+.dice-cube-scene { --dice-size: clamp(92px, 22vw, 132px); --dice-depth: calc(var(--dice-size) / 2); display: grid; place-items: center; width: var(--dice-size); aspect-ratio: 1; perspective: 700px; }
+.dice-cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-22deg) rotateY(-28deg); }
+.dice-cube-face { position: absolute; inset: 0; display: grid; place-items: center; border: 3px solid var(--color-gold-bright); border-radius: 18px; background: linear-gradient(145deg, #29344a, #111827 72%); color: var(--color-gold-bright); font: 700 clamp(2.7rem, 10vw, 4rem) var(--font-display); box-shadow: inset 0 0 24px rgba(245, 208, 97, .13), 0 8px 22px rgba(0, 0, 0, .35); backface-visibility: hidden; }
+.dice-face-front { transform: translateZ(var(--dice-depth)); }
+.dice-face-back { transform: rotateY(180deg) translateZ(var(--dice-depth)); }
+.dice-face-right { transform: rotateY(90deg) translateZ(var(--dice-depth)); }
+.dice-face-left { transform: rotateY(-90deg) translateZ(var(--dice-depth)); }
+.dice-face-top { transform: rotateX(90deg) translateZ(var(--dice-depth)); }
+.dice-face-bottom { transform: rotateX(-90deg) translateZ(var(--dice-depth)); }
+.dice-cube-scene.show-1 { --dice-roll-x: -22deg; --dice-roll-y: -28deg; }
+.dice-cube-scene.show-2 { --dice-roll-x: -90deg; --dice-roll-y: 0deg; }
+.dice-cube-scene.show-3 { --dice-roll-x: 0deg; --dice-roll-y: -90deg; }
+.dice-cube-scene.show-4 { --dice-roll-x: 0deg; --dice-roll-y: 90deg; }
+.dice-cube-scene.show-5 { --dice-roll-x: 90deg; --dice-roll-y: 0deg; }
+.dice-cube-scene.show-6 { --dice-roll-x: 0deg; --dice-roll-y: 180deg; }
+.dice-cube-scene.show-1 .dice-cube { transform: rotateX(-22deg) rotateY(-28deg); }
+.dice-cube-scene.show-2 .dice-cube { transform: rotateX(-90deg) rotateY(0deg); }
+.dice-cube-scene.show-3 .dice-cube { transform: rotateX(0deg) rotateY(-90deg); }
+.dice-cube-scene.show-4 .dice-cube { transform: rotateX(0deg) rotateY(90deg); }
+.dice-cube-scene.show-5 .dice-cube { transform: rotateX(90deg) rotateY(0deg); }
+.dice-cube-scene.show-6 .dice-cube { transform: rotateX(0deg) rotateY(180deg); }
+.dice-cube-scene.is-rolling .dice-cube { animation: dice-tumble .72s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes dice-tumble { 0% { transform: rotateX(-22deg) rotateY(-28deg) translateY(-18px) rotateZ(0); } 45% { transform: rotateX(410deg) rotateY(300deg) translateY(-34px) rotateZ(12deg); } 75% { transform: rotateX(690deg) rotateY(520deg) translateY(4px) rotateZ(-8deg); } 100% { transform: rotateX(calc(var(--dice-roll-x) + 720deg)) rotateY(calc(var(--dice-roll-y) + 720deg)) translateY(0) rotateZ(0); } }
 
 @media (max-width: 650px) {
   .panggung-peluang { --gutter: max(12px, env(safe-area-inset-left)); --stage-gap: 12px; }
@@ -464,5 +484,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .coin-arena:not(.is-tossing) .coin-body.is-inspecting, .dice-face.is-rolling { transition: none; animation: none; }
+  .coin-arena:not(.is-tossing) .coin-body.is-inspecting, .dice-cube-scene.is-rolling .dice-cube { transition: none; animation: none; }
+  .dice-cube-scene.is-rolling.show-1 .dice-cube { transform: rotateX(-22deg) rotateY(-28deg); }
+  .dice-cube-scene.is-rolling.show-2 .dice-cube { transform: rotateX(-90deg) rotateY(0deg); }
+  .dice-cube-scene.is-rolling.show-3 .dice-cube { transform: rotateX(0deg) rotateY(-90deg); }
+  .dice-cube-scene.is-rolling.show-4 .dice-cube { transform: rotateX(0deg) rotateY(90deg); }
+  .dice-cube-scene.is-rolling.show-5 .dice-cube { transform: rotateX(90deg) rotateY(0deg); }
+  .dice-cube-scene.is-rolling.show-6 .dice-cube { transform: rotateX(0deg) rotateY(180deg); }
 }

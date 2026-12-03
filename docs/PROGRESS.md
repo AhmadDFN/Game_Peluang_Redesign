@@ -1,5 +1,13 @@
 # Probify — Catatan Progres
 
+## 2026-12-03 · Room Level 2/3 dan animasi dadu
+
+- Level 1 tetap memakai alur Sukar lalu boss. Room Level 2 dapat dibuka untuk membaca buku; setelah Sukar tersedia tombol Tantang Soal Boss, dan permainan dadu terkunci sampai boss benar.
+- Room dan buku teori spinner Level 3 dapat dibuka, tetapi tidak ada aksi permainan.
+- Level 2 dibatasi pada satu lemparan. Kubus CSS 3D enam sisi berputar dan menghadap hasil acak; reduced-motion tetap langsung menampilkan sisi hasil.
+- Tes otomatis: 21/21 lulus. Orientasi keenam hasil diperiksa lewat deklarasi CSS; browser visual belum diverifikasi.
+- Rancangan dan rencana: `docs/superpowers/specs/2026-12-03-level-rooms-dice-animation-design.md` dan `docs/superpowers/plans/2026-12-03-level-rooms-dice-animation.md`.
+
 ## 2026-12-03 · Layout Kompetisi Teman
 
 - Arena kompetisi memakai ruang penuh seperti Belajar Mandiri; hasil Pemain A/B tampil pada kartu kecil kiri/kanan, sementara target dan jumlah seri tetap dalam panel ringkas.

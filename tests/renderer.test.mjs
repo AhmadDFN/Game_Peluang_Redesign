@@ -81,6 +81,47 @@ test('kompetisi menampilkan hasil A/B dalam kartu samping dan mempertahankan sta
   } finally { globalThis.document = prior; }
 });
 
+test('room level 2 dan 3 membuka buku tanpa membuka gameplay terkunci', () => {
+  const targets = new Map(['mode-select', 'formula-book'].map((screen) => [screen, { innerHTML: '', querySelector() { return null; }, contains() { return false; } }]));
+  const prior = globalThis.document;
+  globalThis.document = {
+    querySelector: (selector) => [...targets].find(([screen]) => selector === `[data-screen="${screen}"] [data-render]`)?.[1] || null,
+    activeElement: null
+  };
+  try {
+    const state = getState();
+    renderAll({ ...state, app: { ...state.app, screen: 'mode-select' }, session: { ...state.session, activeLevel: 2, mode: null }, progress: { quizCompleted: [], bossPassed: false } });
+    assert.match(targets.get('mode-select').innerHTML, /Buku Teori Dadu/);
+    assert.match(targets.get('mode-select').innerHTML, /Selesaikan Uji Pemahaman Sukar, lalu tantang soal boss/);
+    assert.match(targets.get('mode-select').innerHTML, /disabled/);
+    renderAll({ ...state, app: { ...state.app, screen: 'mode-select' }, session: { ...state.session, activeLevel: 2, mode: null }, progress: { quizCompleted: ['mudah', 'normal', 'sukar'], bossPassed: true } });
+    assert.match(targets.get('mode-select').innerHTML, /Mainkan Lempar Dadu/);
+    renderAll({ ...state, app: { ...state.app, screen: 'mode-select' }, session: { ...state.session, activeLevel: 3, mode: null }, progress: { quizCompleted: [], bossPassed: false } });
+    assert.match(targets.get('mode-select').innerHTML, /Buku Teori Spinner/);
+    assert.match(targets.get('mode-select').innerHTML, /Level 3 belum dapat dimainkan/);
+    assert.doesNotMatch(targets.get('mode-select').innerHTML, /data-action="select-mode-solo"/);
+    renderAll({ ...state, app: { ...state.app, screen: 'formula-book' }, session: { ...state.session, activeLevel: 2 } });
+    targets.get('formula-book').innerHTML = '';
+    const bookState = { ...state, app: { ...state.app, screen: 'formula-book' }, session: { ...state.session, activeLevel: 3 } };
+    renderAll(bookState);
+    assert.match(targets.get('formula-book').innerHTML, /Teori Peluang Spinner/);
+    assert.match(targets.get('formula-book').innerHTML, /12 sektor/);
+  } finally { globalThis.document = prior; }
+});
+
+test('animasi dadu merender kubus enam sisi dengan orientasi hasil akhir', () => {
+  const target = { innerHTML: '', querySelector() { return null; }, contains() { return false; } };
+  const prior = globalThis.document;
+  globalThis.document = { querySelector: (selector) => selector === '[data-screen="dice-gate"] [data-render]' ? target : null, activeElement: null };
+  try {
+    const state = getState();
+    renderAll({ ...state, app: { ...state.app, screen: 'dice-gate' }, session: { ...state.session, activeLevel: 2, phase: 'dice', dieResult: 5 } });
+    assert.equal((target.innerHTML.match(/class="dice-cube-face dice-face-/g) || []).length, 6);
+    assert.match(target.innerHTML, /data-dice-result="5"/);
+    assert.match(target.innerHTML, /class="dice-cube-scene\s+show-5" data-dice-result="5"/);
+  } finally { globalThis.document = prior; }
+});
+
 test('renderer tidak mengingat markup yang dilewati saat animasi masih aktif', () => {
   let tossing = true;
   const mute = { setAttribute() {}, set innerHTML(_value) {} };

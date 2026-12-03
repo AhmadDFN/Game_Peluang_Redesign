@@ -9,8 +9,8 @@ Splash UNIPMA → Splash Probify → Menu Utama (Mulai Bermain/Kredit; tanpa buk
 ## Level
 
 1. Koin: dua hasil `A` (Angka) dan `G` (Gambar). Tiga pilihan mode: Belajar Mandiri, Belajar dengan Teman (Belajar atau Kompetisi), dan Uji Pemahaman. Buku menampilkan dua sisi koin, pohon peluang, notasi, dan rumus.
-2. Dadu: enam hasil `1` sampai `6`. Syarat akses: Uji Pemahaman Sukar diselesaikan, kemudian jawaban tantangan boss **tepat AG** benar. Buku dadu dan menu mode sudah tampil, tetapi hanya Belajar Mandiri aktif; game baru berupa ilustrasi lempar dadu, tanpa Polya.
-3. Spinner: 12 kemungkinan. Kartu level tetap terkunci; belum ada gameplay atau jalur membuka Level 3.
+2. Dadu: room dan buku dapat dibuka kapan saja. Permainan satu lempar dadu (hasil `1` sampai `6`) baru terbuka setelah Uji Pemahaman Sukar selesai dan jawaban tantangan boss **tepat AG** benar; tidak ada aktivitas tambahan setelah animasi dadu.
+3. Spinner: room dan buku teori 12 kemungkinan dapat dibuka, tetapi Level 3 tidak memiliki gameplay atau jalur membuka permainan.
 
 ## Belajar koin
 
