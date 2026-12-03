@@ -266,9 +266,12 @@ const renderLearningPanel = (state) => {
   </section>`;
   if (session.friendMode === 'contest') {
     const { target, a, b, tieCount, winner, history } = session.contest;
-    return `<section class="learning-panel" aria-live="polite"><h2>Kompetisi Teman</h2>
+    return `<div class="learning-history-float" aria-label="Hasil kompetisi">
+      <aside class="learning-panel learning-history-card"><h2>Pemain A</h2><p>${a || '—'}</p></aside>
+      <aside class="learning-panel learning-history-card"><h2>Pemain B</h2><p>${b || '—'}</p></aside>
+    </div>
+    <section class="learning-panel contest-status-panel" aria-live="polite"><h2>Kompetisi Teman</h2>
       <p>Target sistem: <strong>${target || 'sedang diundi…'}</strong> · Seri berturut-turut: ${tieCount} / 2</p>
-      <div class="learning-scoreboard"><div><strong>Pemain A</strong><p>${a || '—'}</p></div><div><strong>Pemain B</strong><p>${b || '—'}</p></div></div>
       ${history.length ? `<p>Riwayat: ${history.map((round, i) => `${i + 1}. ${round.a}-${round.b} (${round.result === 'tie' ? 'seri' : `Pemain ${round.result} menang`})`).join(' · ')}</p>` : ''}
       ${winner ? `<p class="learning-winner">Pemain ${winner} menang · Pemain ${winner === 'A' ? 'B' : 'A'} kalah.</p>${button('Coba Lagi', 'contest-replay', 'button-primary')}` : ''}
     </section>`;

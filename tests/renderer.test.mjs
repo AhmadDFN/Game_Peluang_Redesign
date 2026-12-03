@@ -52,6 +52,35 @@ test('panel belajar menampilkan hasil lemparan kedua pemain saat fase learning',
   } finally { globalThis.document = prior; }
 });
 
+test('kompetisi menampilkan hasil A/B dalam kartu samping dan mempertahankan status permainan', () => {
+  const target = { innerHTML: '', querySelector() { return null; }, contains() { return false; } };
+  const prior = globalThis.document;
+  globalThis.document = {
+    querySelector: (selector) => selector === '[data-screen="coin-gate"] [data-render]' ? target : null,
+    activeElement: null
+  };
+  try {
+    const state = getState();
+    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session,
+      mode: 'learning-friends', friendMode: 'contest', phase: 'contest-b',
+      contest: { target: 'AG', a: 'AG', b: 'GA', tieCount: 1, winner: null, history: [] }
+    } });
+    assert.equal((target.innerHTML.match(/class="learning-panel learning-history-card"/g) || []).length, 2);
+    assert.match(target.innerHTML, /Pemain A/);
+    assert.match(target.innerHTML, /Pemain B/);
+    assert.match(target.innerHTML, /AG/);
+    assert.match(target.innerHTML, /GA/);
+    assert.match(target.innerHTML, /Target sistem/);
+    assert.match(target.innerHTML, /Seri berturut-turut: 1 \/ 2/);
+    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session,
+      mode: 'learning-friends', friendMode: 'contest', phase: 'contest-result',
+      contest: { target: 'AG', a: 'AG', b: 'GA', tieCount: 0, winner: 'A', history: [{ a: 'AG', b: 'GA', result: 'A' }] }
+    } });
+    assert.match(target.innerHTML, /Pemain A menang/);
+    assert.match(target.innerHTML, /Coba Lagi/);
+  } finally { globalThis.document = prior; }
+});
+
 test('renderer tidak mengingat markup yang dilewati saat animasi masih aktif', () => {
   let tossing = true;
   const mute = { setAttribute() {}, set innerHTML(_value) {} };

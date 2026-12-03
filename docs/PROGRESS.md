@@ -1,5 +1,12 @@
 # Probify — Catatan Progres
 
+## 2026-12-03 · Layout Kompetisi Teman
+
+- Arena kompetisi memakai ruang penuh seperti Belajar Mandiri; hasil Pemain A/B tampil pada kartu kecil kiri/kanan, sementara target dan jumlah seri tetap dalam panel ringkas.
+- Layout responsif diverifikasi pada browser preview desktop (762×428), ponsel (390×844), dan landscape (844×390); tidak ditemukan overflow horizontal.
+- Target, jumlah seri, pemenang, riwayat dan tombol Coba Lagi tetap dirender; aturan permainan tidak diubah. Tes: 19/19 lulus.
+- Desain dan rencana: `docs/superpowers/specs/2026-12-03-kompetisi-teman-layout-design.md` dan `docs/superpowers/plans/2026-12-03-kompetisi-teman-layout.md`.
+
 ## 2026-12-03 · Kembali ke game dan riwayat lemparan
 
 - Buku yang dibuka dari arena kembali ke gerbang permainan yang sama tanpa reset sesi atau hasil lemparan.
