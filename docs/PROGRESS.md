@@ -1,5 +1,12 @@
 # Probify — Catatan Progres
 
+## 2026-12-02 · Pembenahan menu, buku, dan keyboard
+
+- Pilih level kini tiga kartu (Level 1 koin, Level 2 dadu, Level 3 spinner) tumpuk vertikal berjajar ke bawah dengan tinggi dan ketebalan kartu sama.
+- Buku otomatis terbuka dari pemilihan mode; countdown 5 detik sebelum tutup atau masuk; setelah countdown game masuk langsung tanpa buku lagi.
+- Mode multiplayer/berdua memakai panel bersih yang sama dengan belajar mandiri (`learning-panel`); sistem peluang tidak berubah.
+- Keyboard uji pemahaman dan jawaban kini teks biasa yang menerima "/", "%", dan "." (bukan keypad kalkulator).
+
 ## 2026-12-01 · Pembelajaran peluang berjenjang
 
 - Mengganti alur menjadi Menu Utama → Pilih Level → Pilih Mode → Buku berilustrasi → Percobaan. Buku koin memuat ilustrasi dua sisi dan pohon ruang sampel; buku dadu menampilkan keenam sisi.

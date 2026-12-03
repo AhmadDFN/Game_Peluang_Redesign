@@ -1,16 +1,18 @@
 import { GAME_MODE, MAX_PACKAGES, SCREEN, SPLASH_DURATION_MS } from './constants.js?v=nw1';
 import { loadPreferences, loadProgress, savePreferences, saveProgress } from './storage.js?v=nw1';
 import { setMuted } from './audioEngine.js?v=nw1';
-import { getState, resetSession, updateState } from './gameState.js?v=nw1';
+import { getState, resetSession, updateState } from './gameState.js?v=nw2';
 import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, submitQuizAnswer, submitBossAnswer } from './gameFlow.js';
 import { drawCoin, drawDie, explainOutcome } from './mathEngine.js';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw1';
-import { initRenderers } from '../ui/renderers.js?v=nw5';
+import { initRenderers } from '../ui/renderers.js?v=nw6';
 import { initScreenManager } from '../ui/screenManager.js?v=nw1';
 import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw1';
 
 let busy = false;
 let bookReturn = SCREEN.MODE_SELECT;
+const BOOK_AUTO_OPEN_COUNTDOWN_MS = 5000;
+let bookCountdownTimer = null;
 
 const goTo = (screen, direction = 'forward') => {
   if (getState().app.screen === screen) return;
@@ -36,6 +38,26 @@ const openBook = () => {
   bookReturn = getState().app.screen;
   updateState((state) => ({ ...state, app: { ...state.app, bookReturn } }));
   goTo(SCREEN.FORMULA_BOOK);
+};
+
+const bookCountdownActive = () => {
+  const until = getState().session.bookCountdownUntil;
+  return Boolean(until) && Date.now() < until;
+};
+
+const finishBookCountdown = () => {
+  bookCountdownTimer = null;
+  updateSession((session) => ({ ...session, bookCountdownUntil: null }));
+  if (getState().app.screen === SCREEN.FORMULA_BOOK) startGame();
+};
+
+const startModeFlow = () => {
+  updateSession((session) => ({ ...session, bookCountdownUntil: Date.now() + BOOK_AUTO_OPEN_COUNTDOWN_MS }));
+  bookReturn = getState().app.screen;
+  updateState((state) => ({ ...state, app: { ...state.app, bookReturn } }));
+  goTo(SCREEN.FORMULA_BOOK);
+  if (bookCountdownTimer) window.clearTimeout(bookCountdownTimer);
+  bookCountdownTimer = window.setTimeout(finishBookCountdown, BOOK_AUTO_OPEN_COUNTDOWN_MS);
 };
 
 const enterLevel = (level) => {
@@ -145,7 +167,10 @@ const submitBoss = () => {
 };
 
 const handleAction = (action) => {
-  if (action === 'go-back' || action === 'go-main-menu') return goBack();
+  if (action === 'go-back' || action === 'go-main-menu') {
+    if (getState().app.screen === SCREEN.FORMULA_BOOK && bookCountdownActive()) return;
+    return goBack();
+  }
   if (action === 'go-level-select') return goTo(SCREEN.LEVEL_SELECT);
   if (action === 'go-credits') return goTo(SCREEN.CREDITS);
   if (action === 'show-level-info') return document.getElementById('level-info')?.showModal();
@@ -164,7 +189,7 @@ const handleAction = (action) => {
   if (action === 'enter-level-2') { document.getElementById('boss-dialog').close(); return enterLevel(2); }
   if (action === 'close-boss') { document.getElementById('boss-dialog').close(); return; }
   if (action === 'go-formula-book') { if (!busy) return openBook(); return; }
-  if (action === 'start-game') return startGame();
+  if (action === 'start-game') { if (getState().app.screen === SCREEN.FORMULA_BOOK && bookCountdownActive()) return; return startGame(); }
   if (action === 'toggle-mute') {
     const isMuted = !getState().app.isMuted;
     setMuted(isMuted); savePreferences({ isMuted });
@@ -178,10 +203,10 @@ const handleAction = (action) => {
     }
     return updateSession((session) => ({ ...session, packageCount: value, customCount: action === 'set-count-custom' }));
   }
-  if (action === 'select-mode-solo') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_SOLO, friendMode: null })); return openBook(); }
-  if (action === 'select-mode-friends') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_FRIENDS, friendMode: 'learn' })); return openBook(); }
-  if (action === 'select-mode-contest') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_FRIENDS, friendMode: 'contest' })); return openBook(); }
-  if (action === 'select-mode-quiz') { updateSession((s) => ({ ...s, mode: GAME_MODE.QUIZ, friendMode: null })); return openBook(); }
+  if (action === 'select-mode-solo') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_SOLO, friendMode: null })); return startModeFlow(); }
+  if (action === 'select-mode-friends') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_FRIENDS, friendMode: 'learn' })); return startModeFlow(); }
+  if (action === 'select-mode-contest') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_FRIENDS, friendMode: 'contest' })); return startModeFlow(); }
+  if (action === 'select-mode-quiz') { updateSession((s) => ({ ...s, mode: GAME_MODE.QUIZ, friendMode: null })); return startModeFlow(); }
   if (action === 'inspect-coin') {
     if (busy) return;
     const coin = document.querySelector('[data-coin]');

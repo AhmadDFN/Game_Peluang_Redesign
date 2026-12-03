@@ -174,31 +174,29 @@
   letter-spacing: -.04em;
 }
 .panggung-peluang .redesign-header .screen-back { position: static; }
-.redesign-level-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.redesign-level-active,
-.redesign-level-locked article,
+.redesign-level-grid.redesign-level-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.redesign-level-card,
 .redesign-lesson article,
 .redesign-credits {
   border: 1px solid var(--redesign-line);
   border-radius: 14px;
   background: var(--redesign-surface);
 }
-.redesign-level-active p:not(.redesign-kicker),
+.redesign-level-card { display: grid; gap: 12px; padding: clamp(16px, 4vw, 28px); min-height: clamp(170px, 32vh, 250px); }
+.redesign-level-card p:not(.redesign-kicker),
 .redesign-lesson article > p:last-child { color: var(--redesign-muted); }
 .redesign-difficulty { min-inline-size: 0; margin: 0; padding: 8px; border: 1px solid var(--redesign-line); border-radius: 10px; }
 .redesign-difficulty legend { padding-inline: 8px; color: var(--redesign-muted); font-size: .85rem; }
 .redesign-difficulty div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .redesign-difficulty .button { padding-inline: 4px; }
 
-.redesign-level-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
-.redesign-level-active { display: grid; gap: 12px; padding: clamp(16px, 4vw, 28px); }
-.redesign-level-active h2 { font-size: clamp(1.65rem, 5vw, 2.45rem); }
-.redesign-level-active p { margin: 0 0 8px; }
+.redesign-level-card.redesign-level-active h2 { font-size: clamp(1.65rem, 5vw, 2.45rem); }
+.redesign-level-card.redesign-level-active p { margin: 0 0 8px; }
 .redesign-level-art { width: 78px; }
-.redesign-level-locked { display: grid; gap: 8px; }
-.redesign-level-locked article { padding: 12px; align-content: center; }
-.redesign-level-locked h2 { margin: 4px 0 0; font-size: 1rem; }
-.redesign-level-locked .redesign-kicker { color: var(--redesign-muted); letter-spacing: .07em; }
+.redesign-level-card.redesign-level-locked { display: grid; gap: 8px; }
+.redesign-level-card.redesign-level-locked h2 { margin: 4px 0 0; font-size: 1rem; }
+.redesign-level-card.redesign-level-locked .redesign-kicker { color: var(--redesign-muted); letter-spacing: .07em; }
+.book-countdown { margin: 0; color: var(--redesign-muted); font-size: .9rem; text-align: center; }
 
 .redesign-lesson { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .redesign-lesson article { padding: 16px; }
@@ -261,14 +259,14 @@
   .redesign-medal { width: min(34%, 130px); }
   .redesign-medal-a { left: 24%; top: 25%; }
   .redesign-medal-g { left: 49%; top: 15%; }
-  .redesign-level-grid, .redesign-lesson { grid-template-columns: minmax(0, 1fr); }
-  .redesign-level-active { grid-template-columns: auto minmax(0, 1fr); }
-  .redesign-level-active .button {
+  .redesign-lesson { grid-template-columns: minmax(0, 1fr); }
+  .redesign-level-card.redesign-level-active { grid-template-columns: auto minmax(0, 1fr); }
+  .redesign-level-card.redesign-level-active .button {
     width: 100%;
     padding-inline: .625rem;
   }
   .redesign-level-art { width: clamp(44px, 15vw, 68px); }
-  .redesign-level-locked { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .redesign-level-card.redesign-level-locked { grid-template-columns: minmax(0, 1fr); }
   .book-tree { max-height: 120px; }
 }
 

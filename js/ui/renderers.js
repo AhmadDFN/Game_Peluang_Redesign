@@ -1,6 +1,6 @@
 import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN } from "../core/constants.js?v=nw1";
 import { QUIZ_QUESTIONS } from "../core/gameFlow.js";
-import { getState, subscribe } from "../core/gameState.js?v=nw1";
+import { getState, subscribe } from "../core/gameState.js?v=nw2";
 
 const button = (label, action, className = "button-secondary") =>
   `<button class="button ${className}" type="button" data-action="${action}">${label}</button>`;
@@ -198,8 +198,8 @@ const renderLevelSelect = (state) => `
   <div class="redesign-flow redesign-levels">
     ${screenHeader("level-select-title", "Langkah 1 dari 2", "Pilih Level",
       '<button class="btn-icon" type="button" data-action="show-level-info" aria-label="Buka petunjuk level" aria-haspopup="dialog">?</button>')}
-    <div class="redesign-level-grid">
-      <article class="redesign-level-active">
+    <div class="redesign-level-grid redesign-level-stack">
+      <article class="redesign-level-card redesign-level-active">
         <div class="redesign-level-art" aria-hidden="true">${coinSideSvg("front", "level")}</div>
         <div>
           <p class="redesign-kicker">Level 1</p>
@@ -208,11 +208,16 @@ const renderLevelSelect = (state) => `
           ${button("Masuk Level Koin", "select-level-1", "button-primary")}
         </div>
       </article>
-      <div class="redesign-level-locked">
-        <article><span class="redesign-kicker">Level 2 · ${state.progress.bossPassed ? 'Terbuka' : state.progress.quizCompleted.includes('sukar') ? 'Tantangan boss' : '🔒 Terkunci'}</span><h2>Arena Dadu · 6 kemungkinan</h2>
-          ${state.progress.quizCompleted.includes('sukar') ? button(state.progress.bossPassed ? 'Masuk Level Dadu' : 'Jawab Tantangan Boss', 'select-level-2') : '<p>Selesaikan Uji Pemahaman Sukar terlebih dahulu.</p>'}</article>
-        <article><span class="redesign-kicker">Level 3 · 🔒 Terkunci</span><h2>Spinner · 12 kemungkinan</h2><p>Menunggu penyelesaian Level 2.</p></article>
-      </div>
+      <article class="redesign-level-card redesign-level-locked">
+        <span class="redesign-kicker">Level 2 · ${state.progress.bossPassed ? 'Terbuka' : state.progress.quizCompleted.includes('sukar') ? 'Tantangan boss' : '🔒 Terkunci'}</span>
+        <h2>Arena Dadu · 6 kemungkinan</h2>
+        ${state.progress.quizCompleted.includes('sukar') ? button(state.progress.bossPassed ? 'Masuk Level Dadu' : 'Jawab Tantangan Boss', 'select-level-2') : '<p>Selesaikan Uji Pemahaman Sukar terlebih dahulu.</p>'}
+      </article>
+      <article class="redesign-level-card redesign-level-locked">
+        <span class="redesign-kicker">Level 3 · 🔒 Terkunci</span>
+        <h2>Spinner · 12 kemungkinan</h2>
+        <p>Menunggu penyelesaian Level 2.</p>
+      </article>
     </div>
   </div>`;
 
@@ -227,7 +232,8 @@ const renderFormulaBook = (state) => {
         <article><h2>Pohon kemungkinan dua lemparan</h2><svg class="book-tree" viewBox="0 0 420 170" role="img" aria-label="Dari lemparan pertama A atau G bercabang lagi menjadi AA, AG, GA, GG"><path d="M18 84L135 40M18 84L135 130M155 40L290 18M155 40L290 64M155 130L290 108M155 130L290 152" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor" font-size="20"><text x="8" y="75">S</text><text x="135" y="35">A</text><text x="135" y="125">G</text><text x="298" y="25">AA</text><text x="298" y="70">AG</text><text x="298" y="115">GA</text><text x="298" y="160">GG</text></g></svg><p>Urutan penting: AG tidak sama dengan GA. Keempatnya tetap mungkin terjadi.</p></article>
         <article><h2>Rumus peluang kejadian</h2><p class="formula">P(E) = n(E) / n(S)</p><p>n(E) banyaknya hasil yang cocok; n(S) banyaknya seluruh hasil mungkin. Misal E = tepat AG, n(E) = 1 dari n(S) = 4, maka P(E) = 1/4.</p></article>`}
     </div>
-    ${state.app.bookReturn === SCREEN.COIN_GATE || state.app.bookReturn === SCREEN.DICE_GATE ? button('Kembali ke permainan', 'go-back', 'button-primary') : state.session.mode ? button('Saya siap bermain', 'start-game', 'button-primary') : button('Kembali pilih mode', 'go-back', 'button-primary')}
+    ${state.session.bookCountdownUntil && Date.now() < state.session.bookCountdownUntil ? `<p class="book-countdown" role="status">Otomatis masuk dalam ${Math.max(1, Math.ceil((state.session.bookCountdownUntil - Date.now()) / 1000))} detik…</p>` : ''}
+    ${state.session.bookCountdownUntil && Date.now() < state.session.bookCountdownUntil ? `<button class="button button-primary" type="button" disabled data-action="start-game">Otomatis masuk dalam ${Math.max(1, Math.ceil((state.session.bookCountdownUntil - Date.now()) / 1000))} detik…</button>` : state.app.bookReturn === SCREEN.COIN_GATE || state.app.bookReturn === SCREEN.DICE_GATE ? button('Kembali ke permainan', 'go-back', 'button-primary') : state.session.mode ? button('Saya siap bermain', 'start-game', 'button-primary') : button('Kembali pilih mode', 'go-back', 'button-secondary')}
   </div>`;
 };
 
