@@ -478,6 +478,13 @@
   .learning-book .redesign-lesson { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+#main-menu.is-active .redesign-orbit { animation: home-orbit 28s linear infinite; }
+#main-menu.is-active .redesign-medal-a { animation: home-coin-a 4.8s ease-in-out infinite; }
+#main-menu.is-active .redesign-medal-g { animation: home-coin-g 5.6s ease-in-out -2.2s infinite; }
+@keyframes home-orbit { to { rotate: 342deg; } }
+@keyframes home-coin-a { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes home-coin-g { 0%, 100% { translate: 0 0; } 50% { translate: 0 7px; } }
+
 @media (max-height: 560px) and (orientation: landscape) {
   .panggung-peluang .page-screen > .page-content { max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px); }
   #formula-book.page-screen > .page-content { height: 100%; min-height: 0; }
@@ -493,6 +500,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #main-menu.is-active .redesign-orbit,
+  #main-menu.is-active .redesign-medal-a,
+  #main-menu.is-active .redesign-medal-g { animation: none; }
   .coin-arena:not(.is-tossing) .coin-body.is-inspecting, .dice-cube-scene.is-rolling .dice-cube { transition: none; animation: none; }
   .dice-cube-scene.is-rolling.show-1 .dice-cube { transform: rotateX(-22deg) rotateY(-28deg); }
   .dice-cube-scene.is-rolling.show-2 .dice-cube { transform: rotateX(-90deg) rotateY(0deg); }
