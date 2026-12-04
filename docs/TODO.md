@@ -1,6 +1,6 @@
-# Probify — Roadmap Pembelajaran Peluang
+# Probify — Daftar Fitur dan Tindak Lanjut
 
-Rancangan: [spec](superpowers/specs/2026-12-01-probify-peluang-berjenjang-design.md). Rencana kerja: [plan](superpowers/plans/2026-12-01-probify-peluang-berjenjang.md).
+Roadmap dan keputusan tertunda ada di [ROADMAP.md](ROADMAP.md); progres terverifikasi di [PROGRESS.md](PROGRESS.md); audit mobile di [mobile-audit-001.md](mobile-audit-001.md).
 
 ## Level 1 koin
 
@@ -15,16 +15,15 @@ Rancangan: [spec](superpowers/specs/2026-12-01-probify-peluang-berjenjang-design
 
 - [x] Sukar selesai meskipun salah; boss AG wajib benar untuk membuka Level 2; progres lokal.
 - [x] Buku dadu, menu mode dengan hanya Belajar Mandiri aktif, dan lempar dadu 1–6.
-- [x] Level 3 diganti Spinner 12 kemungkinan dan tetap terkunci.
+- [x] Level 3 memiliki room dan buku teori spinner; tidak ada gameplay atau jalur unlock.
 - [ ] Pembuktian Polya, uji, dan mode teman pada dadu: tunggu bimbingan dosen berikutnya.
-- [ ] Gameplay dan syarat pembuka Level 3: tunggu penyelesaian Level 2.
+- [ ] Arah gameplay Level 3: tunggu keputusan bimbingan; jangan implementasikan sebelum disetujui.
 
 ## Pemeriksaan sebelum penyerahan
 
-- [x] Rapikan responsive: mobile 320–600px, tablet 768px, desktop 1024–1440px, dan landscape pendek.
-- [x] Perbaiki scroll sentuh: html/body tidak lagi mengunci scroll; .screen dan .page-content mendukung -webkit-overflow-scrolling; safe center mencegah konten terpotong.
-- [x] Perbaiki animasi "Lihat kedua sisi": flip koin beranimasi; tombol teks diperkecil; hint jadi pop-up absolut agar tidak menggeser arena; bagian bawah diperkecil.
-- [x] Tidak ada horizontal overflow; target sentuh 46px; dialog kuis/boss terukur dalam viewport.
+- [x] Perbaikan responsif sebelumnya dan target sentuh/dialog dicatat pada progres historis.
+- [x] Perbaiki temuan audit mobile: tombol buku tetap tampak dan materi dapat discroll; tombol Level 3 kembali secara eksplisit ke Room Spinner.
+- [ ] Lengkapi audit pada perangkat fisik dan alur browser yang belum diuji; lihat batasan di [mobile-audit-001.md](mobile-audit-001.md).
 - [x] Semua tes Node dan pemeriksaan syntax JS selesai.
-- [ ] Uji browser mode belajar 1/2/5 paket, teman, kompetisi dua seri, kuis salah/benar, boss salah/benar, reload progres, dadu, mobile, keyboard, reduced-motion, tanpa error console.
-- [ ] Periksa dan pertahankan perubahan pengguna yang sudah ada; jangan commit/push tanpa permintaan.
+- [ ] Lengkapi uji browser mode belajar 1/2/5 paket, teman, kompetisi, kuis dan boss benar/salah, reload progres, dadu, Level 3, keyboard, reduced-motion, dan konsol; audit Chromium emulasi belum mencakup semua alur/perangkat.
+- [ ] Verifikasi URL produksi dan deployment; push saja belum membuktikan situs live terbarui.

@@ -102,10 +102,12 @@ test('room level 2 dan 3 membuka buku tanpa membuka gameplay terkunci', () => {
     assert.doesNotMatch(targets.get('mode-select').innerHTML, /data-action="select-mode-solo"/);
     renderAll({ ...state, app: { ...state.app, screen: 'formula-book' }, session: { ...state.session, activeLevel: 2 } });
     targets.get('formula-book').innerHTML = '';
-    const bookState = { ...state, app: { ...state.app, screen: 'formula-book' }, session: { ...state.session, activeLevel: 3 } };
+    const bookState = { ...state, app: { ...state.app, screen: 'formula-book', bookReturn: 'mode-select' }, session: { ...state.session, activeLevel: 3 } };
     renderAll(bookState);
     assert.match(targets.get('formula-book').innerHTML, /Teori Peluang Spinner/);
     assert.match(targets.get('formula-book').innerHTML, /12 sektor/);
+    assert.match(targets.get('formula-book').innerHTML, /Kembali ke Room Spinner/);
+    assert.doesNotMatch(targets.get('formula-book').innerHTML, />Pilih Mode</);
   } finally { globalThis.document = prior; }
 });
 

@@ -1,6 +1,18 @@
 # Probify — Catatan Progres
 
-Roadmap lintas fase dan keputusan tertunda: [`ROADMAP.md`](ROADMAP.md). Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap berisi rencana/usulan, bukan fitur yang sudah disetujui.
+Ringkasan: Level 1 sudah berjalan; Level 2 dibatasi pada satu lemparan dadu setelah boss; Level 3 hanya room/buku. Untuk pekerjaan terbuka lihat [`TODO.md`](TODO.md), untuk arah dan keputusan bimbingan lihat [`ROADMAP.md`](ROADMAP.md), dan untuk hasil audit mobile lihat [`mobile-audit-001.md`](mobile-audit-001.md).
+
+Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap berisi rencana/usulan, bukan fitur yang sudah disetujui.
+
+## 2026-12-04 · Audit responsif mobile
+
+- Audit Chromium emulasi pada 390×844, 320×740, 740×360, dan 844×390.
+- Tidak ditemukan horizontal overflow atau error JavaScript pada alur yang diperiksa.
+- Temuan yang dikonfirmasi: tombol lanjut buku Level 1 melewati viewport portrait; label lanjut buku Level 3 memberi kesan membuka mode permainan.
+- Perbaikan: buku mobile memakai area teori yang scroll mandiri sehingga header dan tombol tindakan tetap tampak; buku Level 3 menawarkan kembali ke Room Spinner.
+- Verifikasi ulang: tombol buku tampak penuh pada 390×844 dan 320×740; pada landscape pendek 740×360 header/kembali tampak, tanpa horizontal overflow. Semua 21 tes Node lulus.
+- Batas: belum diuji perangkat fisik atau semua alur interaktif. Detail audit dan batas pengujian: [`mobile-audit-001.md`](mobile-audit-001.md).
+- Audit belum mencakup perangkat fisik, seluruh alur browser, dan dialog boss.
 
 ## 2026-12-03 · Room Level 2/3 dan animasi dadu
 
