@@ -261,7 +261,7 @@ const renderLearningPanel = (state) => {
     const { results } = session;
     return `<div class="learning-history-float" aria-label="Riwayat hasil lemparan">
       <aside class="learning-panel learning-history-card"><h2>Pemain A</h2><p>${results.filter((_, i) => i % 2 === 0).join(' · ') || '—'}</p></aside>
-      <aside class="learning-panel learning-history-card"><h2>${session.mode === GAME_MODE.LEARNING_SOLO ? 'AI' : 'Pemain B'}</h2><p>${results.filter((_, i) => i % 2 === 1).join(' · ') || '—'}</p></aside>
+      <aside class="learning-panel learning-history-card"><h2>${session.mode === GAME_MODE.LEARNING_SOLO ? 'Komputer' : 'Pemain B'}</h2><p>${results.filter((_, i) => i % 2 === 1).join(' · ') || '—'}</p></aside>
     </div>`;
   }
   if (session.phase === 'guess' || session.phase === 'quiz-ready' || session.phase === 'question') return `<section class="learning-panel" aria-live="polite">
@@ -282,8 +282,8 @@ const renderLearningPanel = (state) => {
   }
   const { results, explanations = [] } = session;
   return `<section class="learning-panel" aria-live="polite"><h2>${session.phase === 'polya' ? 'Pembuktian empat langkah Polya' : `Kejadian ${Math.floor(results.length / 2) + 1} dari ${session.packageCount}`}</h2>
-    ${session.phase === 'learning' ? `<p>Giliran ${session.turn === 'A' ? 'Pemain A' : session.mode === GAME_MODE.LEARNING_SOLO ? 'AI' : 'Pemain B'}. Setiap paket terdiri dari dua lemparan.</p>` : '<p>Semua lemparan selesai. Pelajari hasil setiap paket berikut.</p>'}
-    <div class="learning-scoreboard"><div><strong>Pemain A</strong><p>${results.filter((_, i) => i % 2 === 0).join(' · ') || '—'}</p></div><div><strong>${session.mode === GAME_MODE.LEARNING_SOLO ? 'AI' : 'Pemain B'}</strong><p>${results.filter((_, i) => i % 2 === 1).join(' · ') || '—'}</p></div></div>
+    ${session.phase === 'learning' ? `<p>Giliran ${session.turn === 'A' ? 'Pemain A' : session.mode === GAME_MODE.LEARNING_SOLO ? 'Komputer' : 'Pemain B'}. Setiap paket terdiri dari dua lemparan.</p>` : '<p>Semua lemparan selesai. Pelajari hasil setiap paket berikut.</p>'}
+    <div class="learning-scoreboard"><div><strong>Pemain A</strong><p>${results.filter((_, i) => i % 2 === 0).join(' · ') || '—'}</p></div><div><strong>${session.mode === GAME_MODE.LEARNING_SOLO ? 'Komputer' : 'Pemain B'}</strong><p>${results.filter((_, i) => i % 2 === 1).join(' · ') || '—'}</p></div></div>
     ${explanations.length ? '' : ''}
   </section>`;
 };
@@ -356,7 +356,7 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell">
     </div>
   </div>
   ${renderLearningPanel(state)}
-  ${state.session.turnNotice ? `<div class="turn-notice-modal" role="status" aria-live="polite">${state.session.turn === 'A' ? 'Giliran Pemain A' : state.session.mode === GAME_MODE.LEARNING_SOLO ? 'Giliran AI' : 'Giliran Pemain B'}</div>` : ''}
+  ${state.session.turnNotice ? `<div class="turn-notice-modal" role="status" aria-live="polite">${state.session.turn === 'A' ? 'Giliran Pemain A' : state.session.mode === GAME_MODE.LEARNING_SOLO ? 'Giliran Komputer' : 'Giliran Pemain B'}</div>` : ''}
     ${state.session.polyaOpen ? `<div class="polya-modal-backdrop" data-action="close-polya">
       <div class="polya-modal" role="dialog" aria-modal="true" aria-labelledby="polya-modal-title">
         <button class="polya-modal-close" type="button" data-action="close-polya" aria-label="Tutup pembuktian">&times;</button>

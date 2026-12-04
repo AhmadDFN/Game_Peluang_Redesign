@@ -2,13 +2,15 @@
 
 Roadmap dan keputusan tertunda ada di [ROADMAP.md](ROADMAP.md); progres terverifikasi di [PROGRESS.md](PROGRESS.md); audit mobile di [mobile-audit-001.md](mobile-audit-001.md).
 
+- [x] Istilah UI untuk lawan otomatis: gunakan “Komputer”, bukan label teknis lama.
+
 ## Level 1 koin
 
 - [x] Splash dan Menu Utama → Pilih Level → Pilih Mode → buku sesuai level.
 - [x] Buku koin dengan ilustrasi sisi dan pohon ruang sampel; inspeksi sisi + hint sebelum lempar.
 - [x] Belajar Mandiri dan Belajar dengan Teman dengan 1–5 paket, dua lempar per paket.
 - [x] Polya setelah semua paket selesai, dijelaskan per pasangan hasil aktual.
-- [x] Kompetisi Teman dengan target AI, hasil seri, dua seri mengundi target baru, pemenang dan Coba Lagi.
+- [x] Kompetisi Teman dengan target Komputer, hasil seri, dua seri mengundi target baru, pemenang dan Coba Lagi.
 - [x] Uji Pemahaman Mudah/Normal/Sukar: dugaan, satu lempar, pertanyaan pop-up, jawaban benar/salah dan pembahasan.
 
 ## Progres dan level berikutnya

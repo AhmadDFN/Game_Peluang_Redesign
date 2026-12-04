@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { getState, updateState, resetSession } from '../js/core/gameState.js';
 import { GAME_MODE, MAX_PACKAGES, SCREEN } from '../js/core/constants.js';
 
-test('sesi awal tidak memuat duel AI dan membatasi jumlah paket', () => {
+test('sesi awal tidak memuat duel Komputer dan membatasi jumlah paket', () => {
   const state = getState();
   assert.equal(MAX_PACKAGES, 5);
   assert.equal(GAME_MODE.LEARNING_SOLO, 'learning-solo');

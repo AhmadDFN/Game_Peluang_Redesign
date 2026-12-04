@@ -13,17 +13,17 @@ Eksperimen desain terpisah dari Probify di commit `69f171d`. Tujuannya adalah me
 Opsi yang dipertimbangkan adalah mempertahankan komposisi lama sambil menyegarkan warna, atau menyusun ulang layar dengan panggung wayang sebagai ciri visual. Versi ini memilih susunan baru dengan aset yang sudah dimiliki proyek. Judul serif, permukaan gelap, aksen emas, dan ornamen gunungan menyatukan menu, pilihan level, dan arena.
 
 - Menu memberi prioritas pada Mulai Bermain. Buku Rumus dan Kredit tetap mudah ditemukan.
-- Pilih Mode memakai dua kartu yang seluruhnya dapat ditekan. Tanda centang menunjukkan mode terpilih. Tingkat AI berada dalam satu baris.
+- Pilih Mode memakai dua kartu yang seluruhnya dapat ditekan. Tanda centang menunjukkan mode terpilih. Tingkat kesulitan berada dalam satu baris.
 - Pilih Level membedakan Gerbang Koin yang aktif dari dua level yang masih terkunci. Petunjuk dapat dibuka melalui tombol `?`.
 - Arena menampilkan label **Pratinjau · 1 koin** dan status lemparan. Pada desktop, panggung dibuat lebih ringkas dan dipusatkan agar koin dan kontrol berdekatan. Bantuan dan kontrol suara memiliki label untuk pembaca layar.
-- Pada ponsel tegak, header dan kartu mode dimulai dekat bagian atas dengan inset perangkat. Tombol **Lanjut Pilih Level** berada dekat area aman bawah dan tetap mudah dicapai saat tingkat AI muncul. Dalam orientasi mendatar dengan ruang vertikal terbatas, kontrol AI dan tombol lanjut berada di samping kartu mode.
+- Pada ponsel tegak, header dan kartu mode dimulai dekat bagian atas dengan inset perangkat. Tombol **Lanjut Pilih Level** berada dekat area aman bawah dan tetap mudah dicapai saat tingkat kesulitan muncul. Dalam orientasi mendatar dengan ruang vertikal terbatas, kontrol kesulitan dan tombol lanjut berada di samping kartu mode.
 - Layar pendek dan teks yang diperbesar dapat digulir di dalam layar. Tombol mempertahankan target sentuh minimal 44 piksel CSS.
 
 ## Penerapan dan pemeriksaan
 
 Fokus pengembangan dikunci pada desain Fase 1 dan pratinjau lempar satu koin. Engine matematika dan gameplay ronde menunggu keputusan untuk membuka fase berikutnya.
 
-Menu diperiksa di browser desktop dan pada 360 × 800. Di ukuran HP tersebut, pilihan Solo vs AI dan Main Berdua membuka Pilih Level, kontrol Sulit dapat dipilih lewat keyboard, dan tombol Lanjut Pilih Level terlihat tanpa gulir. Kedua hasil A dan G muncul selama uji lempar. Tombol bisu mempertahankan hasil yang sudah muncul. Escape menutup dialog dan dapat mengembalikan pemain dari arena ke pemilihan level.
+Menu diperiksa di browser desktop dan pada 360 × 800. Di ukuran HP tersebut, pilihan Belajar Mandiri dan Main Berdua membuka Pilih Level, kontrol Sulit dapat dipilih lewat keyboard, dan tombol Lanjut Pilih Level terlihat tanpa gulir. Kedua hasil A dan G muncul selama uji lempar. Tombol bisu mempertahankan hasil yang sudah muncul. Escape menutup dialog dan dapat mengembalikan pemain dari arena ke pemilihan level.
 
 ## Membuka versi ini
 

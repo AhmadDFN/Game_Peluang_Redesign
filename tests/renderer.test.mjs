@@ -46,7 +46,7 @@ test('panel belajar menampilkan hasil lemparan kedua pemain saat fase learning',
     assert.match(target.innerHTML, /learning-history-card/);
     assert.equal((target.innerHTML.match(/class="learning-panel learning-history-card"/g) || []).length, 2);
     assert.match(target.innerHTML, /Pemain A/);
-    assert.match(target.innerHTML, /AI/);
+    assert.match(target.innerHTML, /Komputer/);
     assert.match(target.innerHTML, /A/);
     assert.match(target.innerHTML, /G/);
   } finally { globalThis.document = prior; }

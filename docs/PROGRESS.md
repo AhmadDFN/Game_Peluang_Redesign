@@ -8,6 +8,7 @@ Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap ber
 
 - Audit Chromium emulasi pada 390×844, 320×740, 740×360, dan 844×390.
 - Tidak ditemukan horizontal overflow atau error JavaScript pada alur yang diperiksa.
+- Perubahan istilah dari client: label pada UI dan dokumentasi aktif memakai Komputer; catatan spesifikasi lama tetap menjadi arsip historis.
 - Temuan yang dikonfirmasi: tombol lanjut buku Level 1 melewati viewport portrait; label lanjut buku Level 3 memberi kesan membuka mode permainan.
 - Perbaikan: buku mobile memakai area teori yang scroll mandiri sehingga header dan tombol tindakan tetap tampak; buku Level 3 menawarkan kembali ke Room Spinner.
 - Verifikasi ulang: tombol buku tampak penuh pada 390×844 dan 320×740; pada landscape pendek 740×360 header/kembali tampak, tanpa horizontal overflow. Semua 21 tes Node lulus.
@@ -32,7 +33,7 @@ Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap ber
 ## 2026-12-03 · Kembali ke game dan riwayat lemparan
 
 - Buku yang dibuka dari arena kembali ke gerbang permainan yang sama tanpa reset sesi atau hasil lemparan.
-- Riwayat hasil belajar tampil sebagai dua kartu kecil mengambang di kiri dan kanan arena untuk Pemain A dan AI/Pemain B; diringkas pada layar sempit.
+- Riwayat hasil belajar tampil sebagai dua kartu kecil mengambang di kiri dan kanan arena untuk Pemain A dan Komputer/Pemain B; diringkas pada layar sempit.
 - Regression test memastikan riwayat tampil selama fase learning.
 - Verifikasi browser lokal: lempar koin → buka buku → kembali; layar tetap `coin-gate` dan hasil lemparan tetap terlihat. Tes: 18/18 lulus.
 
@@ -54,7 +55,7 @@ Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap ber
 ## 2026-12-01 · Pembelajaran peluang berjenjang
 
 - Mengganti alur menjadi Menu Utama → Pilih Level → Pilih Mode → Buku berilustrasi → Percobaan. Buku koin memuat ilustrasi dua sisi dan pohon ruang sampel; buku dadu menampilkan keenam sisi.
-- Belajar mandiri dan berdua memakai 1–5 paket dua lemparan; empat langkah Polya per paket baru terlihat setelah seluruh sesi selesai. Mode berdua juga memiliki kompetisi target AI dan pengundian ulang setelah dua seri.
+- Belajar mandiri dan berdua memakai 1–5 paket dua lemparan; empat langkah Polya per paket baru terlihat setelah seluruh sesi selesai. Mode berdua juga memiliki kompetisi target Komputer dan pengundian ulang setelah dua seri.
 - Uji Pemahaman tiga tingkat mengawali pertanyaan dengan dugaan yang tidak dinilai. Sukar selesai walaupun salah; tantangan boss AG harus benar untuk membuka Level 2. Progres disimpan lokal.
 - Level 2 baru berupa buku, menu, dan ilustrasi lempar dadu; Level 3 berubah dari kartu menjadi spinner 12 kemungkinan yang masih terkunci.
 - Rancangan dan rencana implementasi ada di `docs/superpowers/`. Perubahan ini belum di-commit dan pengujian akhir dicatat dalam TODO.
@@ -62,7 +63,7 @@ Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap ber
 ## 2026-11-29 · Panggung Peluang
 
 - Salinan desain menyatukan menu, layar pilihan, materi, dan arena dengan visual Dark & Gold bertema wayang.
-- Pilihan mode dan tingkat AI memakai tombol berlabel dan status terpilih. Arena mempertahankan hasil lempar saat suara diubah.
+- Pilihan mode dan tingkat kesulitan memakai tombol berlabel dan status terpilih. Arena mempertahankan hasil lempar saat suara diubah.
 - Keputusan desain dan cara menjalankan salinan ini tercatat di [REDESIGN.md](REDESIGN.md).
 
 ## Area aman arena
@@ -118,18 +119,18 @@ Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap ber
 ## Responsivitas ponsel — Pilih Mode
 
 - Menambahkan tata letak ponsel berdasarkan lebar layar, termasuk viewport tinggi yang sebelumnya luput dari aturan tinggi 720px.
-- Menempatkan dua kartu mode berdampingan dan tiga tingkat AI dalam satu baris, dengan tombol minimal 44px.
+- Menempatkan dua kartu mode berdampingan dan tiga tingkat kesulitan dalam satu baris, dengan tombol minimal 44px.
 - Menambahkan penyesuaian layar pendek, area aman perangkat, dan fallback gulir konten bila ruang sangat terbatas atau teks diperbesar.
 
 ## Perbaikan live test — Pilih Mode
 
 - Menghapus tombol Kembali duplikat di bagian bawah layar Pilih Mode.
-- Memadatkan kartu mode dan panel tingkat AI pada viewport dengan tinggi terbatas.
+- Memadatkan kartu mode dan panel tingkat kesulitan pada viewport dengan tinggi terbatas.
 - Menjaga Back di posisi atas dan aksi lanjut sebagai satu kontrol bawah.
 
 ## 2026-11-27 — Navigasi ringkas dan kontrol arena
 
-- Menyederhanakan pergantian stage menjadi fade singkat agar alur pilih mode/AI/level terasa langsung.
+- Menyederhanakan pergantian stage menjadi fade singkat agar alur pilih mode/Komputer/level terasa langsung.
 - Memusatkan kontrol Lempar Koin, Hint, dan audio sebagai panel mengambang di bawah arena/tangan.
 - Menambahkan gerak idle halus pada tangan serta pesan preview Hint.
 - Back tetap konsisten melalui tombol arena dan Escape.
@@ -177,7 +178,7 @@ Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap ber
 
 ## 2026-11-27 — Perbaikan Bug Pemilihan Mode (Normalisasi Versi Modul ES)
 
-- **Masalah**: Layar *Pilih Mode* tidak merespons klik pemain saat memilih *Solo vs AI* atau *1v1 Pass & Play*.
+- **Masalah**: Layar *Pilih Mode* tidak merespons klik pemain saat memilih *Belajar Mandiri* atau *1v1 Pass & Play*.
 - **Penyebab (Root Cause)**: Perbedaan query string versi cache-buster antara file (`renderers.js` mengimpor dengan `?v=nw-wayang-1` sedangkan file core lainnya mengimpor dengan `?v=11803ac`). Browser memperlakukan file yang sama dengan parameter versi berbeda sebagai instance ES Module yang terpisah. Akibatnya, `gameState` yang di-*subscribe* oleh renderer berbeda dengan `gameState` yang diubah oleh controller.
 - **Solusi**: Menyeragamkan seluruh parameter query string import di semua file JavaScript dan link tag di `index.html` ke satu versi standar `?v=nw1`. Seluruh sistem state dan UI renderer kini tersambung 100% pada satu instance terpusat.
 
@@ -189,7 +190,7 @@ Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap ber
 - Memusatkan ilustrasi tangan di bawah koin dengan gerakan flick/toss.
 - Menambahkan status ronde, skor, giliran, tombol lempar, mute, dan kembali pada arena.
 - Memindahkan dokumentasi fondasi ke folder `docs/`.
-- Gameplay ronde, engine peluang, AI, Hint, dan evaluasi tetap ditunda sesuai batas Fase 1.
+- Gameplay ronde, engine peluang, lawan Komputer, Hint, dan evaluasi tetap ditunda sesuai batas Fase 1.
 
 ## 2026-11-28 — Standardisasi Header, Tombol Back, Hint Level Select, dan Close Pop-up Neo-Wayang
 
