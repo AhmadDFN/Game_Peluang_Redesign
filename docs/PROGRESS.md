@@ -1,5 +1,7 @@
 # Probify — Catatan Progres
 
+Roadmap lintas fase dan keputusan tertunda: [`ROADMAP.md`](ROADMAP.md). Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap berisi rencana/usulan, bukan fitur yang sudah disetujui.
+
 ## 2026-12-03 · Room Level 2/3 dan animasi dadu
 
 - Level 1 tetap memakai alur Sukar lalu boss. Room Level 2 dapat dibuka untuk membaca buku; setelah Sukar tersedia tombol Tantang Soal Boss, dan permainan dadu terkunci sampai boss benar.
