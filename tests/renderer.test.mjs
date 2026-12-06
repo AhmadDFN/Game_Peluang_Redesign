@@ -52,6 +52,23 @@ test('panel belajar menampilkan hasil lemparan kedua pemain saat fase learning',
   } finally { globalThis.document = prior; }
 });
 
+test('kredit menampilkan identitas programmer dan owner dengan data yang diberikan', () => {
+  const target = { innerHTML: '', querySelector() { return null; }, contains() { return false; } };
+  const prior = globalThis.document;
+  globalThis.document = {
+    querySelector: (selector) => selector === '[data-screen="credits"] [data-render]' ? target : null,
+    activeElement: null
+  };
+  try {
+    const state = getState();
+    renderAll({ ...state, app: { ...state.app, screen: 'credits' } });
+    assert.ok(target.innerHTML.indexOf('Owner') < target.innerHTML.indexOf('Programmer'));
+    for (const value of ['Ahmad Dany Fathin Nawwaf', '2605101063L', 'Teknik Informatika', 'Programmer', 'Alfina Pristya Rahmawati', '2302110027', 'Pendidikan Matematika', 'Owner']) {
+      assert.ok(target.innerHTML.includes(value), `missing credit: ${value}`);
+    }
+  } finally { globalThis.document = prior; }
+});
+
 test('kompetisi menampilkan hasil A/B dalam kartu samping dan mempertahankan status permainan', () => {
   const target = { innerHTML: '', querySelector() { return null; }, contains() { return false; } };
   const prior = globalThis.document;

@@ -203,11 +203,13 @@
 .redesign-lesson h2 { font-size: 1rem; }
 .redesign-lesson .formula { font-size: clamp(1.05rem, 2.4vw, 1.45rem); }
 .redesign-lesson p:last-child { margin-bottom: 0; }
-.redesign-credits { margin: 0; padding: 4px 16px; }
-.redesign-credits div { padding-block: 12px; }
-.redesign-credits div + div { border-top: 1px solid var(--redesign-line); }
-.redesign-credits dt { color: var(--color-gold-bright); font-weight: 700; }
-.redesign-credits dd { margin: 4px 0 0; }
+.redesign-credits { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; background: transparent; }
+.redesign-credits div { padding: clamp(16px, 4vw, 24px); border: 1px solid var(--redesign-line); border-radius: 14px; background: var(--redesign-surface); }
+.redesign-credits .redesign-credit-owner { border-color: var(--color-gold-bright); background: linear-gradient(135deg, var(--redesign-surface), var(--redesign-stage-light)); }
+.redesign-credits dt { color: var(--color-gold-bright); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.redesign-credits .redesign-credit-name { margin: 8px 0 0; font: 400 clamp(1.25rem, 4vw, 1.8rem)/1.2 var(--font-display); overflow-wrap: anywhere; }
+.redesign-credits .redesign-credit-nim { margin: 8px 0 0; color: var(--color-gold-bright); font-weight: 700; }
+.redesign-credits .redesign-credit-study { margin: 4px 0 0; color: var(--redesign-muted); }
 
 .panggung-peluang #coin-gate > .page-content { max-width: 680px; height: 100%; }
 .panggung-peluang #coin-gate .coin-gate-shell {
