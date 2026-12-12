@@ -196,29 +196,52 @@ const renderModeSelect = (state) => {
   </div>`;
 };
 
+const dieLevelSvg = () => `<svg viewBox="0 0 100 100" role="img" aria-label="Ilustrasi dadu dengan lima mata"><rect x="10" y="10" width="80" height="80" rx="16" fill="#131A2A" stroke="#D4AF37" stroke-width="4"/><g fill="#F5D061"><circle cx="31" cy="31" r="7"/><circle cx="69" cy="31" r="7"/><circle cx="50" cy="50" r="7"/><circle cx="31" cy="69" r="7"/><circle cx="69" cy="69" r="7"/></g></svg>`;
+
+const spinnerLevelSvg = () => {
+  const wedge = (index) => {
+    const start = ((index * 30 - 90) * Math.PI) / 180;
+    const end = (((index + 1) * 30 - 90) * Math.PI) / 180;
+    const x0 = 50 + 40 * Math.cos(start);
+    const y0 = 50 + 40 * Math.sin(start);
+    const x1 = 50 + 40 * Math.cos(end);
+    const y1 = 50 + 40 * Math.sin(end);
+    return `<path d="M50 50 L${x0.toFixed(1)} ${y0.toFixed(1)} A40 40 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${index % 2 ? '#2B3346' : '#F5D061'}"/>`;
+  };
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="Ilustrasi spinner dua belas sektor">${Array.from({ length: 12 }, (_, index) => wedge(index)).join('')}<circle cx="50" cy="50" r="9" fill="#131A2A" stroke="#F5D061" stroke-width="3"/><path d="M50 4 L44 16 L56 16 Z" fill="#F5D061"/></svg>`;
+};
+
 const renderLevelSelect = (state) => `
   <div class="redesign-flow redesign-levels">
     ${screenHeader("level-select-title", "Langkah 1 dari 2", "Pilih Level",
       '<button class="btn-icon" type="button" data-action="show-level-info" aria-label="Buka petunjuk level" aria-haspopup="dialog">?</button>')}
     <div class="redesign-level-grid redesign-level-stack">
-      <article class="redesign-level-card redesign-level-active">
+      <article class="redesign-level-card">
         <div class="redesign-level-art" aria-hidden="true">${coinSideSvg("front", "level")}</div>
         <div>
-          <p class="redesign-kicker">Level 1</p>
+          <p class="redesign-kicker">Level 1 · Permainan terbuka</p>
           <h2>Gerbang Koin</h2>
           <p>Kenali sisi Angka dan Gambar lewat percobaan lempar koin.</p>
-          ${button("Masuk Level Koin", "select-level-1", "button-primary")}
+          ${button("Masuk Level Koin", "select-level-1", "button-secondary")}
         </div>
       </article>
       <article class="redesign-level-card">
-        <span class="redesign-kicker">Level 2 · Permainan terbuka</span>
-        <h2>Arena Dadu · 6 kemungkinan</h2>
-        ${button('Masuk Room Dadu', 'select-level-2', 'button-secondary')}
+        <div class="redesign-level-art" aria-hidden="true">${dieLevelSvg()}</div>
+        <div>
+          <p class="redesign-kicker">Level 2 · Permainan terbuka</p>
+          <h2>Arena Dadu</h2>
+          <p>Satu lemparan dadu dengan enam kemungkinan hasil.</p>
+          ${button("Masuk Room Dadu", "select-level-2", "button-secondary")}
+        </div>
       </article>
       <article class="redesign-level-card">
-        <span class="redesign-kicker">Level 3 · Permainan terbuka</span>
-        <h2>Spinner · 12 wayang</h2>
-        ${button('Masuk Room Spinner', 'select-level-3', 'button-secondary')}
+        <div class="redesign-level-art" aria-hidden="true">${spinnerLevelSvg()}</div>
+        <div>
+          <p class="redesign-kicker">Level 3 · Permainan terbuka</p>
+          <h2>Arena Spinner</h2>
+          <p>Tebak wayang lalu putar; peluang satu dari dua belas.</p>
+          ${button("Masuk Room Spinner", "select-level-3", "button-secondary")}
+        </div>
       </article>
     </div>
   </div>`;
@@ -390,9 +413,11 @@ const renderSpinnerGate = (state) => {
     <span class="spinner-hub" aria-hidden="true"></span>
   </div><p data-spinner-status>${phase === 'spinner-guess' ? (spinnerGuess === null ? 'Pilih wayang tebakanmu' : `Tebakan: ${SPINNER_WAYANG[spinnerGuess].name}`) : spinnerSpinning ? 'Spinner sedang berputar…' : spinnerResult !== null ? `Hasil: ${SPINNER_WAYANG[spinnerResult].name}` : 'Spinner siap diputar'}</p></div>
   <p class="spinner-feedback" data-spinner-feedback aria-live="polite">${phase === 'spinner-result' && !spinnerSpinning && spinnerGuess !== null ? `${spinnerGuess === spinnerResult ? 'Tebakanmu tepat!' : `Tebakanmu ${SPINNER_WAYANG[spinnerGuess].name}, hasil ${SPINNER_WAYANG[spinnerResult].name}.`} P(muncul satu wayang) = 1/12 ≈ 8,33%.` : ''}</p>
-  <div class="spinner-guess-grid" role="group" aria-label="Pilih wayang tebakan">
-    ${SPINNER_WAYANG.map((wayang, index) => `<button class="spinner-guess-option ${spinnerGuess === index ? 'is-selected' : ''}" type="button" data-action="guess-spinner-${index}" aria-pressed="${spinnerGuess === index}" ${guessable ? '' : 'disabled'}>${wayang.name}</button>`).join('')}
-  </div>
+  <label class="spinner-guess-label" for="spinner-guess-select">Wayang tebakanmu</label>
+  <select id="spinner-guess-select" class="spinner-guess-select" data-guess-select ${guessable ? '' : 'disabled'} aria-label="Pilih wayang tebakan">
+    <option value="" ${spinnerGuess === null ? 'selected' : ''} disabled>Pilih wayang…</option>
+    ${SPINNER_WAYANG.map((wayang, index) => `<option value="${index}" ${spinnerGuess === index ? 'selected' : ''}>${wayang.name}</option>`).join('')}
+  </select>
   <button class="button button-primary" type="button" data-action="spin-spinner" ${guessable && spinnerGuess !== null ? '' : 'disabled'}>Putar Spinner</button>
   ${phase === 'spinner-result' && !spinnerSpinning ? button('Coba Lagi', 'toss-spinner-again', 'button-secondary') : ''}
 </div>`;

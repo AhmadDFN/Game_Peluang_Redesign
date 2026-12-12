@@ -129,7 +129,9 @@ test('semua level dapat dimainkan langsung; kuis tetap opsional dan spinner solo
     assert.doesNotMatch(targets.get('formula-book').innerHTML, />Pilih Mode</);
     renderAll({ ...state, app: { ...state.app, screen: 'spinner-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'spinner-guess', spinnerGuess: null, spinnerResult: null, spinnerSpinning: false } });
     assert.match(targets.get('spinner-gate').innerHTML, /Pilih wayang tebakanmu/);
-    assert.equal((targets.get('spinner-gate').innerHTML.match(/data-action="guess-spinner-/g) || []).length, 12);
+    assert.equal((targets.get('spinner-gate').innerHTML.match(/<option value="\d+"/g) || []).length, 12);
+    assert.match(targets.get('spinner-gate').innerHTML, /data-guess-select/);
+    assert.match(targets.get('spinner-gate').innerHTML, /Wayang tebakanmu/);
     renderAll({ ...state, app: { ...state.app, screen: 'spinner-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'spinner-result', spinnerGuess: 3, spinnerResult: 3, spinnerSpinning: false } });
     assert.match(targets.get('spinner-gate').innerHTML, /Hasil: Wayang 04/);
     assert.match(targets.get('spinner-gate').innerHTML, /Tebakanmu tepat!/);

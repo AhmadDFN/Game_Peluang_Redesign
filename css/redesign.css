@@ -167,12 +167,16 @@
 
 .redesign-flow { width: min(100%, 740px); margin-inline: auto; display: grid; gap: var(--stage-gap); }
 .redesign-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
-.redesign-header h1,
-.redesign-level-active h2 {
+.redesign-header h1 {
+  display: inline-block;
   margin: .15em 0 0;
   font: 400 clamp(1.8rem, 6vw, 3.4rem)/1.05 var(--font-display);
   letter-spacing: -.04em;
+  outline-offset: 6px;
+  border-radius: 8px;
 }
+.redesign-level-card h2 { margin: 4px 0 0; font: 700 1.15rem/1.2 var(--font-display); }
+.redesign-level-grid { padding-bottom: 12px; }
 .panggung-peluang .redesign-header .screen-back { position: static; }
 .redesign-level-grid.redesign-level-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: stretch; }
 .redesign-level-card,
@@ -190,8 +194,6 @@
 .redesign-difficulty div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .redesign-difficulty .button { padding-inline: 4px; }
 
-.redesign-level-card.redesign-level-active h2 { font-size: clamp(1.65rem, 5vw, 2.45rem); }
-.redesign-level-card.redesign-level-active p { margin: 0 0 8px; }
 .redesign-level-art { width: 78px; }
 .redesign-level-card.redesign-level-locked { display: grid; gap: 8px; }
 .redesign-level-card.redesign-level-locked h2 { margin: 4px 0 0; font-size: 1rem; }
@@ -360,6 +362,8 @@
 .book-tree { width: 100%; height: auto; max-height: 170px; color: var(--color-gold-bright); }
 .book-die { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(100%, 220px); }
 .book-die span { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid var(--color-gold); border-radius: var(--radius-sm); background: var(--color-surface-raised); color: var(--color-gold-bright); font-size: 1.5rem; }
+.book-spinner { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; width: min(100%, 260px); }
+.book-spinner span { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid var(--color-gold); border-radius: var(--radius-sm); background: var(--color-surface-raised); color: var(--color-gold-bright); font-size: .8rem; }
 
 .panggung-peluang #coin-gate > .page-content { max-width: 880px; }
 .panggung-peluang #coin-gate .coin-gate-shell { grid-template-rows: auto auto minmax(255px, 1fr) auto; height: auto; min-height: 100%; }
@@ -475,14 +479,12 @@
 .spinner-sector::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(245, 208, 97, .16), transparent 44%); transform: rotate(calc(var(--sector) * 30deg)); }
 .spinner-hub { position: absolute; inset: 42%; border-radius: 50%; background: radial-gradient(circle, #ffe680, #7a5608); box-shadow: 0 0 18px rgba(245, 208, 97, .45); z-index: 2; }
 .spinner-pointer { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); z-index: 4; color: var(--color-gold-bright); font-size: 1.25rem; line-height: 1; text-shadow: 0 2px 6px rgba(0, 0, 0, .65); }
+.spinner-guess-label { display: block; margin: 10px 0 6px; color: var(--redesign-muted); font-size: .85rem; text-align: center; }
+.spinner-guess-select { width: 100%; min-height: 44px; margin-bottom: 10px; padding: 8px 12px; border: 1px solid var(--redesign-line); border-radius: 10px; background: var(--redesign-surface); color: var(--redesign-ink); font-size: 1rem; cursor: pointer; }
+.spinner-guess-select:disabled { opacity: .55; cursor: not-allowed; }
 .spinner-feedback { min-height: 1.4em; color: var(--redesign-muted); text-align: center; }
-.spinner-guess-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
-.spinner-guess-option { min-height: 44px; padding: 8px 6px; border: 1px solid var(--redesign-line); border-radius: 10px; background: var(--redesign-surface); color: var(--redesign-ink); font-size: .82rem; }
-.spinner-guess-option.is-selected { border-color: var(--color-gold-bright); background: linear-gradient(135deg, var(--redesign-surface), var(--redesign-stage-light)); color: var(--color-gold-bright); }
-.spinner-guess-option:disabled { opacity: .55; }
 @media (max-width: 650px) {
   .spinner-stage { min-height: 240px; }
-  .spinner-guess-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .spinner-wheel.is-spinning { animation: none; }

@@ -6,7 +6,7 @@ import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUES
 import { drawCoin, drawDie, explainOutcome } from './mathEngine.js';
 import { drawSpinner } from './spinner.js';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw1';
-import { initRenderers } from '../ui/renderers.js?v=nw10';
+import { initRenderers } from '../ui/renderers.js?v=nw11';
 import { initScreenManager } from '../ui/screenManager.js?v=nw2';
 import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw1';
 
@@ -270,6 +270,11 @@ const init = () => {
   setMuted(preferences.isMuted);
   updateState((state) => ({ ...state, progress: loadProgress(), app: { ...state.app, isMuted: preferences.isMuted } }));
   initScreenManager(); initRenderers(); initInputHandlers(handleAction); initCoinTilt();
+  document.addEventListener('change', (event) => {
+    const select = event.target.closest('[data-guess-select]');
+    if (!select || !select.value) return;
+    handleAction(`guess-spinner-${select.value}`);
+  });
   const quizDialog = document.getElementById('quiz-dialog');
   quizDialog.addEventListener('cancel', (event) => {
   event.preventDefault();
