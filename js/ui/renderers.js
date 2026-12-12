@@ -407,19 +407,22 @@ const renderSpinnerGate = (state) => {
   const guessable = phase === 'spinner-guess' && !spinnerSpinning;
   return `<div class="redesign-flow learning-flow spinner-flow">
   ${screenHeader('spinner-gate-title', 'Level 3 · Dua belas wayang', 'Arena Spinner')}
-  <p>Pilih satu wayang, lalu putar. Peluang tepat satu wayang: P(E) = 1/12.</p>
-  <div class="dice-stage spinner-stage" aria-live="polite"><span class="spinner-pointer" aria-hidden="true">▼</span><div class="spinner-wheel ${spinnerSpinning ? 'is-spinning' : ''} ${spinnerResult !== null ? `show-${spinnerResult}` : ''}" role="img" aria-label="${spinnerResult !== null ? `Spinner berhenti di ${SPINNER_WAYANG[spinnerResult].name}` : 'Spinner siap diputar'}">
-    ${SPINNER_WAYANG.map((wayang, index) => `<span class="spinner-sector" style="--sector:${index}" data-sector="${index}">${wayang.label}</span>`).join('')}
+  <div class="spinner-stage" aria-live="polite"><div class="spinner-arena"><span class="spinner-pointer" aria-hidden="true">▼</span><div class="spinner-wheel ${spinnerSpinning ? 'is-spinning' : ''} ${spinnerResult !== null ? `show-${spinnerResult}` : ''}" role="img" aria-label="${spinnerResult !== null ? `Spinner berhenti di ${SPINNER_WAYANG[spinnerResult].name}` : 'Spinner siap diputar'}">
+    ${SPINNER_WAYANG.map((wayang, index) => {
+      const angle = (index * 30 * Math.PI) / 180;
+      const x = 50 + 34 * Math.sin(angle);
+      const y = 50 - 34 * Math.cos(angle);
+      return `<span class="spinner-sector" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" data-sector="${index}" aria-hidden="true">${wayang.label}</span>`;
+    }).join('')}
     <span class="spinner-hub" aria-hidden="true"></span>
-  </div><p data-spinner-status>${phase === 'spinner-guess' ? (spinnerGuess === null ? 'Pilih wayang tebakanmu' : `Tebakan: ${SPINNER_WAYANG[spinnerGuess].name}`) : spinnerSpinning ? 'Spinner sedang berputar…' : spinnerResult !== null ? `Hasil: ${SPINNER_WAYANG[spinnerResult].name}` : 'Spinner siap diputar'}</p></div>
+  </div></div><p data-spinner-status>${phase === 'spinner-guess' ? (spinnerGuess === null ? 'Pilih wayang tebakanmu' : `Tebakan: ${SPINNER_WAYANG[spinnerGuess].name}`) : spinnerSpinning ? 'Spinner sedang berputar…' : spinnerResult !== null ? `Hasil: ${SPINNER_WAYANG[spinnerResult].name}` : 'Spinner siap diputar'}</p></div>
   <p class="spinner-feedback" data-spinner-feedback aria-live="polite">${phase === 'spinner-result' && !spinnerSpinning && spinnerGuess !== null ? `${spinnerGuess === spinnerResult ? 'Tebakanmu tepat!' : `Tebakanmu ${SPINNER_WAYANG[spinnerGuess].name}, hasil ${SPINNER_WAYANG[spinnerResult].name}.`} P(muncul satu wayang) = 1/12 ≈ 8,33%.` : ''}</p>
   <label class="spinner-guess-label" for="spinner-guess-select">Wayang tebakanmu</label>
   <select id="spinner-guess-select" class="spinner-guess-select" data-guess-select ${guessable ? '' : 'disabled'} aria-label="Pilih wayang tebakan">
     <option value="" ${spinnerGuess === null ? 'selected' : ''} disabled>Pilih wayang…</option>
     ${SPINNER_WAYANG.map((wayang, index) => `<option value="${index}" ${spinnerGuess === index ? 'selected' : ''}>${wayang.name}</option>`).join('')}
   </select>
-  <button class="button button-primary" type="button" data-action="spin-spinner" ${guessable && spinnerGuess !== null ? '' : 'disabled'}>Putar Spinner</button>
-  ${phase === 'spinner-result' && !spinnerSpinning ? button('Coba Lagi', 'toss-spinner-again', 'button-secondary') : ''}
+  <div class="spinner-actions">${phase === 'spinner-result' && !spinnerSpinning ? button('Coba Lagi', 'toss-spinner-again', 'button-secondary') : ''}<button class="button button-primary" type="button" data-action="spin-spinner" ${guessable && spinnerGuess !== null ? '' : 'disabled'}>Putar Spinner</button></div>
 </div>`;
 };
 
