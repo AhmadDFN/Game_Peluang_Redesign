@@ -2,8 +2,9 @@ import { GAME_MODE, MAX_PACKAGES, SCREEN, SPLASH_DURATION_MS } from './constants
 import { loadPreferences, loadProgress, savePreferences, saveProgress } from './storage.js?v=nw1';
 import { setMuted } from './audioEngine.js?v=nw1';
 import { getState, resetSession, updateState } from './gameState.js?v=nw2';
-import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, submitQuizAnswer, submitBossAnswer } from './gameFlow.js';
+import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, submitQuizAnswer } from './gameFlow.js';
 import { drawCoin, drawDie, explainOutcome } from './mathEngine.js';
+import { drawSpinner } from './spinner.js';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw1';
 import { initRenderers } from '../ui/renderers.js?v=nw10';
 import { initScreenManager } from '../ui/screenManager.js?v=nw2';
@@ -16,14 +17,17 @@ let bookCountdownTimer = null;
 
 const goTo = (screen, direction = 'forward') => {
   const state = getState();
-  if (screen === SCREEN.DICE_GATE && (state.session.activeLevel !== 2 || !state.progress.bossPassed)) return;
+  if (screen === SCREEN.DICE_GATE && state.session.activeLevel !== 2) return;
+  if (screen === SCREEN.SPINNER_GATE && state.session.activeLevel !== 3) return;
   if (getState().app.screen === screen) return;
+  const quizDialog = document.getElementById('quiz-dialog');
+  if (quizDialog?.open && screen !== SCREEN.COIN_GATE) quizDialog.close();
   updateState((state) => ({ ...state, app: { ...state.app, screen, transitionDirection: direction } }));
 };
 const updateSession = (updater) => updateState((state) => ({ ...state, session: updater(state.session) }));
 const goBack = () => {
   const screen = getState().app.screen;
-  if (screen === SCREEN.COIN_GATE || screen === SCREEN.DICE_GATE) {
+  if (screen === SCREEN.COIN_GATE || screen === SCREEN.DICE_GATE || screen === SCREEN.SPINNER_GATE) {
     busy = false;
     const level = getState().session.activeLevel;
     resetSession();
@@ -78,11 +82,13 @@ const startGame = () => {
   const { activeLevel, mode, friendMode, packageCount } = getState().session;
   if (!mode) return;
   if (activeLevel === 2) {
-    if (!getState().progress.bossPassed) return;
     updateSession((session) => ({ ...session, phase: 'dice', dieResult: null }));
     return goTo(SCREEN.DICE_GATE);
   }
-  if (activeLevel === 3) return;
+  if (activeLevel === 3) {
+    updateSession((session) => ({ ...session, mode: GAME_MODE.LEARNING_SOLO, phase: 'spinner-guess', spinnerGuess: null, spinnerResult: null, spinnerSpinning: false }));
+    return goTo(SCREEN.SPINNER_GATE);
+  }
   if (mode === GAME_MODE.QUIZ) {
     const next = Object.keys(QUIZ_QUESTIONS).find((level) => !getState().progress.quizCompleted.includes(level));
     updateSession((session) => ({ ...session, phase: 'guess', guess: null, quizLevel: next || 'sukar', quizFeedback: null }));
@@ -159,23 +165,6 @@ const submitQuiz = () => {
   dialog.querySelector('[data-quiz-next]').focus();
 };
 
-const submitBoss = () => {
-  const dialog = document.getElementById('boss-dialog');
-  if (!dialog.open) return;
-  const answer = dialog.querySelector('input').value;
-  if (!answer.trim()) { dialog.querySelector('[data-boss-feedback]').textContent = 'Isi jawaban terlebih dahulu.'; return; }
-  const result = submitBossAnswer(getState().progress, answer);
-  dialog.querySelector('[data-boss-feedback]').textContent = result.correct
-    ? 'Benar! Dari {AA, AG, GA, GG}, hanya AG yang sesuai. Level 2 terbuka.'
-    : 'Belum tepat. GA berbeda dari AG; hanya satu dari empat urutan yang sesuai. Coba lagi.';
-  if (result.correct) {
-    saveProgress(result.progress);
-    updateState((state) => ({ ...state, progress: result.progress }));
-    dialog.querySelector('[data-boss-enter]').hidden = false;
-    dialog.querySelector('[data-boss-enter]').focus();
-  } else dialog.querySelector('input').select();
-};
-
 const handleAction = (action) => {
   if (action === 'go-back' || action === 'go-main-menu') {
     if (getState().app.screen === SCREEN.FORMULA_BOOK) {
@@ -192,18 +181,25 @@ const handleAction = (action) => {
     return enterLevel(2);
   }
   if (action === 'select-level-3') return enterLevel(3);
-  if (action === 'challenge-level-2') {
-    const progress = getState().progress;
-    if (progress.bossPassed || !progress.quizCompleted.includes('sukar')) return;
-    const dialog = document.getElementById('boss-dialog');
-    dialog.querySelector('input').value = '';
-    dialog.querySelector('[data-boss-feedback]').textContent = '';
-    dialog.querySelector('[data-boss-enter]').hidden = true;
-    dialog.showModal();
-    return dialog.querySelector('input').focus();
+  if (action.startsWith('guess-spinner-')) {
+    const guess = Number(action.slice('guess-spinner-'.length));
+    if (getState().session.phase !== 'spinner-guess' || !Number.isInteger(guess) || guess < 0 || guess > 11) return;
+    return updateSession((session) => ({ ...session, spinnerGuess: guess }));
   }
-  if (action === 'enter-level-2') { document.getElementById('boss-dialog').close(); return enterLevel(2); }
-  if (action === 'close-boss') { document.getElementById('boss-dialog').close(); return; }
+  if (action === 'spin-spinner') {
+    const session = getState().session;
+    if (session.activeLevel !== 3 || session.phase !== 'spinner-guess' || session.spinnerGuess === null || session.spinnerSpinning || session.spinnerResult !== null) return;
+    const result = drawSpinner();
+    updateSession((current) => ({ ...current, phase: 'spinner-result', spinnerSpinning: true, spinnerResult: result }));
+    return window.setTimeout(() => {
+      if (getState().app.screen === SCREEN.SPINNER_GATE) updateSession((current) => ({ ...current, spinnerSpinning: false }));
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1000);
+  }
+  if (action === 'toss-spinner-again') {
+    if (getState().session.phase !== 'spinner-result') return;
+    return updateSession((session) => ({ ...session, phase: 'spinner-guess', spinnerGuess: null, spinnerResult: null, spinnerSpinning: false }));
+  }
+  if (action === 'toss-spinner') return handleAction('spin-spinner');
   if (action === 'go-formula-book') { if (!busy) return openBook(); return; }
   if (action === 'start-game') {
     if (getState().app.screen === SCREEN.FORMULA_BOOK) {
@@ -252,7 +248,7 @@ const handleAction = (action) => {
   if (action === 'contest-replay') { updateSession((s) => ({ ...s, ...startContest() })); return window.setTimeout(() => playCoin(true), 120); }
   if (action === 'toss-die') {
     const state = getState();
-    if (state.session.activeLevel !== 2 || !state.progress.bossPassed || state.session.phase !== 'dice') return;
+    if (state.session.activeLevel !== 2 || state.session.phase !== 'dice') return;
     const result = drawDie();
     updateSession((s) => ({ ...s, phase: 'dice-rolling', dieResult: null, dieTarget: result }));
     return window.setTimeout(() => {
@@ -274,8 +270,14 @@ const init = () => {
   setMuted(preferences.isMuted);
   updateState((state) => ({ ...state, progress: loadProgress(), app: { ...state.app, isMuted: preferences.isMuted } }));
   initScreenManager(); initRenderers(); initInputHandlers(handleAction); initCoinTilt();
-  document.getElementById('quiz-form').addEventListener('submit', (event) => { event.preventDefault(); submitQuiz(); });
-  document.getElementById('boss-form').addEventListener('submit', (event) => { event.preventDefault(); submitBoss(); });
+  const quizDialog = document.getElementById('quiz-dialog');
+  quizDialog.addEventListener('cancel', (event) => {
+  event.preventDefault();
+  quizDialog.close();
+  const session = getState().session;
+  if (getState().app.screen === SCREEN.COIN_GATE && session.phase === 'question' && !session.quizFeedback) goBack();
+});
+document.getElementById('quiz-form').addEventListener('submit', (event) => { event.preventDefault(); submitQuiz(); });
   window.addEventListener('beforeunload', () => savePreferences({ isMuted: getState().app.isMuted }));
   startSplash();
 };

@@ -14,10 +14,16 @@ Urutan acuan jika ada perbedaan: keputusan terbaru yang disetujui pengguna/pembi
 
 ## Status ringkas
 
-- Selesai sampai fase saat ini: fondasi permainan Level 1, kuis bertingkat dan syarat boss, room/buku Level 2 dan Level 3, lemparan dadu Level 2 yang dibatasi satu hasil, dan perbaikan layout Kompetisi Teman. Rincian tanggal dan bukti tes ada di [`PROGRESS.md`](PROGRESS.md) serta riwayat Git.
-- Level 2: room dan buku dapat dibuka; permainan tetap terkunci sampai Uji Sukar selesai dan jawaban boss benar; lingkup permainan berhenti setelah satu animasi lempar dadu.
-- Level 3: room dan buku teori dapat dibuka, tetapi tidak mempunyai gameplay atau jalur unlock.
-- Phase 3 dan penyelesaian penuh game: belum disepakati dan belum dikerjakan. Gunakan daftar fase di bawah sebagai kerangka diskusi, bukan komitmen fitur.
+- Sebelum keputusan bimbingan terbaru, Level 1 sudah berjalan, Level 2 dadu satu lemparan terkunci boss, dan Level 3 hanya buku teori. Status baru setelah perubahan ini dicatat di TODO dan PROGRESS.
+- Arah sekarang: semua level tanpa prasyarat; Uji Pemahaman Level 1 tetap opsional; boss AG dihapus; Level 3 menjadi spinner satu putaran 12 wayang dengan tebak lalu putar.
+- Penyelesaian penuh game tetap memerlukan validasi alur, materi, dan rilis; lihat daftar pemeriksaan dan keputusan terbuka.
+
+## Keputusan bimbingan 2026-12-12 (implementasi dan verifikasi lokal berlangsung)
+
+- Semua level langsung dapat dimainkan tanpa prasyarat; fungsi "selesaikan soal agar level terbuka" dihapus.
+- Soal boss AG dihapus dari permainan. Mode Uji Pemahaman tetap ada sebagai latihan opsional; pertanyaan tidak pernah wajib.
+- Gameplay spinner Level 3: satu putaran dengan 12 wayang, mode Belajar Mandiri saja, alurnya menebak wayang sebelum diputar lalu melihat hasil dan P(E) = 1/12. Karakter/gambar wayang masih placeholder; isi awal dipilih agar mudah diganti (satu sumber data, bukan teks yang ditanam di markup).
+- Batas: mode Uji Pemahaman/Belajar dengan Teman untuk spinner menunggu keputusan lanjutan dan tidak dikerjakan sekarang.
 
 ## Draft fase berikutnya
 
@@ -55,7 +61,8 @@ Isi hanya setelah mendapat jawaban. Jangan menebak atau menganggap usulan sebaga
 | Topik | Status | Keputusan / catatan bimbingan |
 |---|---|---|
 | Tujuan dan lingkup Phase 3 | Belum dibahas | |
-| Apakah dan kapan Level 3 akan memiliki gameplay | Ditahan; tidak boleh dimainkan pada lingkup sekarang | |
+| Apakah dan kapan Level 3 akan memiliki gameplay | Diputuskan 2026-12-12: satu putaran spinner 12 wayang, Belajar Mandiri, tebak lalu putar | Implementasi menyusul setelah spesifikasi disetujui |
+| Penghapusan prasyarat antarlevel | Diputuskan 2026-12-12: semua level langsung dimainkan; soal boss AG dihapus; Uji Pemahaman tetap ada tetapi opsional dan tidak membuka level | |
 | Materi teori Level 3: cakupan, kedalaman, dan kesesuaian kurikulum | Perlu arahan | |
 | Kriteria “game selesai” dan level/mode yang masuk rilis | Belum ditetapkan | |
 | Alamat situs, alur auto-deploy, dan siapa yang memverifikasi rilis | Belum dikonfirmasi | |

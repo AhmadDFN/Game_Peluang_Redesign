@@ -1,5 +1,6 @@
 import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN } from "../core/constants.js?v=nw1";
 import { QUIZ_QUESTIONS } from "../core/gameFlow.js";
+import { SPINNER_WAYANG } from "../core/spinner.js";
 import { getState, subscribe } from "../core/gameState.js?v=nw2";
 
 const button = (label, action, className = "button-secondary") =>
@@ -177,12 +178,11 @@ const renderModeSelect = (state) => {
   const { activeLevel, packageCount, customCount } = state.session;
   const dice = activeLevel === 2;
   const spinner = activeLevel === 3;
-  const diceUnlocked = state.progress.bossPassed;
   return `<div class="redesign-flow learning-flow">
     ${screenHeader('mode-select-title', `Level ${activeLevel || 1}`, spinner ? 'Room Spinner' : dice ? 'Room Dadu' : 'Pilih Mode')}
-    <p class="learning-intro">${spinner ? 'Pelajari teori spinner. Permainan level ini belum tersedia.' : dice ? 'Pelajari teori dadu. Permainan terbuka setelah tantangan boss Level 1.' : 'Buka buku berilustrasi sebelum mulai bermain.'}</p>
+    <p class="learning-intro">${spinner ? 'Pilih satu wayang, tebak sebelum diputar, lalu lihat hasil dan peluangnya.' : dice ? 'Putar dadu sekali untuk melihat satu dari enam hasil.' : 'Buka buku berilustrasi sebelum mulai bermain.'}</p>
     ${button(spinner ? 'Buku Teori Spinner' : dice ? 'Buku Teori Dadu' : 'Buku Teori Koin', 'go-formula-book', 'button-secondary')}
-    ${spinner ? '<p class="learning-locked-note">Level 3 belum dapat dimainkan.</p>' : dice ? `<section class="learning-level-room"><h2>Arena Dadu · 6 kemungkinan</h2>${diceUnlocked ? button('Mainkan Lempar Dadu', 'select-mode-solo', 'button-primary') : `<p>${state.progress.quizCompleted.includes('sukar') ? 'Jawaban Sukar sudah selesai. Tantang soal boss untuk membuka permainan Level 2.' : 'Selesaikan Uji Pemahaman Sukar, lalu tantang soal boss untuk membuka permainan Level 2.'}</p>${state.progress.quizCompleted.includes('sukar') ? button('Tantang Soal Boss', 'challenge-level-2', 'button-secondary') : '<button class="button button-secondary" type="button" disabled>Permainan terkunci · selesaikan Sukar dahulu</button>'}`}</section>` : `<fieldset class="redesign-difficulty learning-count"><legend>Jumlah kejadian <span>satu paket = dua lemparan</span></legend>
+    ${spinner ? button('Belajar Mandiri · Spinner', 'select-mode-solo', 'button-primary') : dice ? `<section class="learning-level-room"><h2>Arena Dadu · 6 kemungkinan</h2>${button('Mainkan Lempar Dadu', 'select-mode-solo', 'button-primary')}</section>` : `<fieldset class="redesign-difficulty learning-count"><legend>Jumlah kejadian <span>satu paket = dua lemparan</span></legend>
       <div class="learning-count-presets">${[1, 2, 3].map((n) => `<button class="button button-secondary" type="button" data-action="set-count-${n}" aria-pressed="${!customCount && packageCount === n}">${n} kejadian</button>`).join('')}</div>
       <label for="custom-count">Kejadian n (1–5)</label>
       <div><input id="custom-count" data-count-input type="number" min="1" max="5" step="1" placeholder="n" value="${customCount ? packageCount : ''}">
@@ -210,14 +210,14 @@ const renderLevelSelect = (state) => `
           ${button("Masuk Level Koin", "select-level-1", "button-primary")}
         </div>
       </article>
-      <article class="redesign-level-card redesign-level-locked">
-        <span class="redesign-kicker">Level 2 · ${state.progress.bossPassed ? 'Permainan terbuka' : state.progress.quizCompleted.includes('sukar') ? 'Boss diperlukan untuk bermain' : 'Room terbuka · permainan terkunci'}</span>
+      <article class="redesign-level-card">
+        <span class="redesign-kicker">Level 2 · Permainan terbuka</span>
         <h2>Arena Dadu · 6 kemungkinan</h2>
         ${button('Masuk Room Dadu', 'select-level-2', 'button-secondary')}
       </article>
-      <article class="redesign-level-card redesign-level-locked">
-        <span class="redesign-kicker">Level 3 · Room teori saja</span>
-        <h2>Spinner · 12 kemungkinan</h2>
+      <article class="redesign-level-card">
+        <span class="redesign-kicker">Level 3 · Permainan terbuka</span>
+        <h2>Spinner · 12 wayang</h2>
         ${button('Masuk Room Spinner', 'select-level-3', 'button-secondary')}
       </article>
     </div>
@@ -229,7 +229,7 @@ const renderFormulaBook = (state) => {
   return `<div class="redesign-flow redesign-book learning-book">
     ${screenHeader('formula-book-title', spinner ? 'Buku Level 3' : dice ? 'Buku Level 2' : 'Buku Level 1', spinner ? 'Teori Peluang Spinner' : dice ? 'Teori Peluang Dadu' : 'Teori Peluang Koin')}
     <div class="redesign-lesson">
-      ${spinner ? `<article><h2>Spinner dengan 12 sektor</h2><div class="book-spinner" role="img" aria-label="Spinner berisi 12 sektor yang sama besar">${Array.from({ length: 12 }, (_, i) => `<span style="--sector:${i}">${i + 1}</span>`).join('')}</div><p>Spinner memiliki dua belas sektor sama besar. Ruang sampel S = {1, 2, …, 12}; n(S) = 12.</p></article>
+      ${spinner ? `<article><h2>Spinner dengan 12 sektor</h2><div class="book-spinner" role="img" aria-label="Spinner berisi 12 sektor yang sama besar">${SPINNER_WAYANG.map((wayang, i) => `<span style="--sector:${i}" aria-label="${wayang.name}">${wayang.label}</span>`).join('')}</div><p>Spinner memiliki dua belas sektor sama besar. Ruang sampel S = {1, 2, …, 12}; n(S) = 12.</p></article>
         <article><h2>Peluang satu sektor</h2><p class="formula">P(E) = n(E) / n(S) = 1/12</p><p>Jika E adalah satu nomor tertentu, hanya satu sektor yang memenuhi dari dua belas kemungkinan.</p></article>` : dice ? `<article><h2>Enam sisi dadu</h2><div class="book-die" role="img" aria-label="Ilustrasi enam permukaan dadu bernomor satu sampai enam">${[1, 2, 3, 4, 5, 6].map((v) => `<span>${v}</span>`).join('')}</div><p>Ruang sampel S = {1, 2, 3, 4, 5, 6}; n(S) = 6.</p></article>
         <article><h2>Peluang satu sisi</h2><p class="formula">P(E) = n(E) / n(S) = 1/6</p><p>Untuk kejadian E = muncul mata 4, hanya satu hasil yang memenuhi.</p></article>` : `
         <article><h2>Dua sisi koin</h2><div class="book-coins" role="img" aria-label="Ilustrasi sisi Angka A dan sisi Gambar G">${coinSideSvg('front', 'book')} ${coinSideSvg('back', 'book')}</div><p>A berarti Angka dan G berarti Gambar. Satu lemparan: S = {A, G}, n(S) = 2.</p></article>
@@ -379,6 +379,25 @@ const renderDiceGate = (state) => `<div class="redesign-flow learning-flow dice-
   <button class="button button-primary" type="button" data-action="toss-die" ${state.session.phase === 'dice-rolling' ? 'disabled' : ''}>Lempar Dadu</button> ${button('Buka Buku Dadu', 'go-formula-book')}
 </div>`;
 
+const renderSpinnerGate = (state) => {
+  const { phase, spinnerGuess, spinnerResult, spinnerSpinning } = state.session;
+  const guessable = phase === 'spinner-guess' && !spinnerSpinning;
+  return `<div class="redesign-flow learning-flow spinner-flow">
+  ${screenHeader('spinner-gate-title', 'Level 3 · Dua belas wayang', 'Arena Spinner')}
+  <p>Pilih satu wayang, lalu putar. Peluang tepat satu wayang: P(E) = 1/12.</p>
+  <div class="dice-stage spinner-stage" aria-live="polite"><span class="spinner-pointer" aria-hidden="true">▼</span><div class="spinner-wheel ${spinnerSpinning ? 'is-spinning' : ''} ${spinnerResult !== null ? `show-${spinnerResult}` : ''}" role="img" aria-label="${spinnerResult !== null ? `Spinner berhenti di ${SPINNER_WAYANG[spinnerResult].name}` : 'Spinner siap diputar'}">
+    ${SPINNER_WAYANG.map((wayang, index) => `<span class="spinner-sector" style="--sector:${index}" data-sector="${index}">${wayang.label}</span>`).join('')}
+    <span class="spinner-hub" aria-hidden="true"></span>
+  </div><p data-spinner-status>${phase === 'spinner-guess' ? (spinnerGuess === null ? 'Pilih wayang tebakanmu' : `Tebakan: ${SPINNER_WAYANG[spinnerGuess].name}`) : spinnerSpinning ? 'Spinner sedang berputar…' : spinnerResult !== null ? `Hasil: ${SPINNER_WAYANG[spinnerResult].name}` : 'Spinner siap diputar'}</p></div>
+  <p class="spinner-feedback" data-spinner-feedback aria-live="polite">${phase === 'spinner-result' && !spinnerSpinning && spinnerGuess !== null ? `${spinnerGuess === spinnerResult ? 'Tebakanmu tepat!' : `Tebakanmu ${SPINNER_WAYANG[spinnerGuess].name}, hasil ${SPINNER_WAYANG[spinnerResult].name}.`} P(muncul satu wayang) = 1/12 ≈ 8,33%.` : ''}</p>
+  <div class="spinner-guess-grid" role="group" aria-label="Pilih wayang tebakan">
+    ${SPINNER_WAYANG.map((wayang, index) => `<button class="spinner-guess-option ${spinnerGuess === index ? 'is-selected' : ''}" type="button" data-action="guess-spinner-${index}" aria-pressed="${spinnerGuess === index}" ${guessable ? '' : 'disabled'}>${wayang.name}</button>`).join('')}
+  </div>
+  <button class="button button-primary" type="button" data-action="spin-spinner" ${guessable && spinnerGuess !== null ? '' : 'disabled'}>Putar Spinner</button>
+  ${phase === 'spinner-result' && !spinnerSpinning ? button('Coba Lagi', 'toss-spinner-again', 'button-secondary') : ''}
+</div>`;
+};
+
 const renderedMarkup = new WeakMap();
 
 export const renderAll = (state) => {
@@ -389,7 +408,8 @@ export const renderAll = (state) => {
     [SCREEN.FORMULA_BOOK]: renderFormulaBook(state),
     [SCREEN.CREDITS]: renderCredits(),
     [SCREEN.COIN_GATE]: renderCoinGate(state),
-    [SCREEN.DICE_GATE]: renderDiceGate(state)
+    [SCREEN.DICE_GATE]: renderDiceGate(state),
+    [SCREEN.SPINNER_GATE]: renderSpinnerGate(state)
   };
   Object.entries(views).forEach(([screen, html]) => {
     const target = document.querySelector(`[data-screen="${screen}"] [data-render]`);

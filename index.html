@@ -58,6 +58,10 @@
           <div class="page-content" data-render="dice-gate"></div>
         </section>
 
+        <section id="spinner-gate" class="screen page-screen" data-screen="spinner-gate" aria-labelledby="spinner-gate-title" hidden>
+          <div class="page-content" data-render="spinner-gate"></div>
+        </section>
+
         <section id="formula-book" class="screen page-screen" data-screen="formula-book" aria-labelledby="formula-book-title" hidden>
           <div class="page-content" data-render="formula-book"></div>
         </section>
@@ -79,18 +83,6 @@
           <button class="button button-secondary" type="button" data-quiz-next data-action="quiz-next" hidden>Lanjut</button>
         </form>
       </dialog>
-      <dialog id="boss-dialog" class="level-info-dialog learning-dialog" aria-labelledby="boss-dialog-title">
-        <form id="boss-form">
-          <h2 id="boss-dialog-title">Tantangan Pembuka Level 2</h2>
-          <p>Pemain A melempar koin sekali, lalu Komputer melempar sekali. Berapa peluang hasilnya tepat AG dalam urutan itu?</p>
-          <label for="boss-answer">Jawaban peluang</label>
-          <input id="boss-answer" name="answer" type="text" autocomplete="off" placeholder="Contoh: 1/4" required />
-          <p data-boss-feedback role="status" aria-live="polite"></p>
-          <button class="button button-primary" type="submit">Periksa Jawaban</button>
-          <button class="button button-secondary" type="button" data-boss-enter data-action="enter-level-2" hidden>Masuk Level 2</button>
-          <button class="button button-secondary" type="button" data-action="close-boss">Kembali</button>
-        </form>
-      </dialog>
       <dialog id="level-info" class="level-info-dialog" aria-labelledby="level-info-title" aria-describedby="level-info-description">
         <div class="level-info-content">
           <form method="dialog">
@@ -102,12 +94,12 @@
           </form>
           <p class="eyebrow">Petunjuk</p>
           <h2 id="level-info-title">Pilih Level</h2>
-          <p id="level-info-description">Level 2 terbuka setelah Uji Pemahaman Sukar dan tantangan boss. Level 3 masih terkunci.</p>
+          <p id="level-info-description">Semua level dapat dimainkan langsung. Uji Pemahaman bersifat opsional dan tidak mengunci level mana pun.</p>
           <form method="dialog"><button class="button button-primary">Mengerti</button></form>
         </div>
       </dialog>
     </div>
 
-    <script type="module" src="./js/core/gameController.js?v=nw11"></script>
+    <script type="module" src="./js/core/gameController.js?v=nw12"></script>
   </body>
 </html>

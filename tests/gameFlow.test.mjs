@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, submitQuizAnswer, submitBossAnswer } from '../js/core/gameFlow.js';
+import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, submitQuizAnswer } from '../js/core/gameFlow.js';
 
 test('dua paket baru masuk Polya sesudah lemparan keempat', () => {
   let session = startLearning(2, 'learning-solo');
@@ -41,12 +41,8 @@ test('jawaban kuis tidak dinilai dari kecocokan dugaan dan kesalahan tetap seles
   assert.equal(result.correct, false);
   assert.deepEqual(result.progress.quizCompleted, ['mudah', 'normal', 'sukar']);
   assert.equal(submitQuizAnswer(progress, 'sukar', '0').correct, true);
-  assert.throws(() => submitQuizAnswer({ quizCompleted: [], bossPassed: false }, 'sukar', '0'));
-});
-
-test('boss AG hanya terbuka dengan peluang tepat satu urutan', () => {
-  const progress = { quizCompleted: ['mudah', 'normal', 'sukar'], bossPassed: false };
-  assert.equal(submitBossAnswer(progress, '1/2').progress.bossPassed, false);
-  assert.equal(submitBossAnswer(progress, '0,25').progress.bossPassed, true);
-  assert.throws(() => submitBossAnswer({ quizCompleted: [], bossPassed: false }, '1/4'));
+  for (const level of [1, 2, 3]) {
+    assert.equal(submitQuizAnswer({ quizCompleted: [] }, 'mudah', '0.5').correct, true, `Level ${level} harus dapat dimainkan tanpa prasyarat kuis`);
+  }
+  assert.throws(() => submitQuizAnswer({ quizCompleted: [] }, 'sukar', '0'));
 });

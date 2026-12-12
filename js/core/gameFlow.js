@@ -49,8 +49,3 @@ export function submitQuizAnswer(progress, level, answer) {
     progress: { ...progress, quizCompleted: levels.filter((item) => progress.quizCompleted.includes(item) || item === level) } };
 }
 
-export function submitBossAnswer(progress, answer) {
-  if (!progress.quizCompleted.includes('sukar')) throw new Error('Selesaikan uji Sukar terlebih dahulu.');
-  const correct = isCorrectProbability(answer, 1, 4);
-  return { correct, progress: { ...progress, bossPassed: progress.bossPassed || correct } };
-}

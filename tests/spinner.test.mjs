@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { SPINNER_WAYANG, drawSpinner, explainSpinnerGuess } from '../js/core/spinner.js';
+
+test('spinner memiliki 12 wayang placeholder unik dan satu sumber data', () => {
+  assert.equal(SPINNER_WAYANG.length, 12);
+  assert.equal(new Set(SPINNER_WAYANG.map((item) => item.id)).size, 12);
+  assert.ok(SPINNER_WAYANG.every((item) => item.name && item.label));
+});
+
+test('satu putaran memilih hasil secara merata dan menolak sumber acak di luar rentang', () => {
+  assert.equal(drawSpinner(() => 0), 0);
+  assert.equal(drawSpinner(() => .999999), 11);
+  assert.throws(() => drawSpinner(() => 1), RangeError);
+  assert.throws(() => drawSpinner(() => -1), RangeError);
+});
+
+test('penjelasan tebakan menunjukkan hasil dan peluang satu wayang dari dua belas', () => {
+  assert.deepEqual(explainSpinnerGuess(4, 4), { correct: true, numerator: 1, denominator: 12, fraction: '1/12', percentage: '8,33%' });
+  assert.deepEqual(explainSpinnerGuess(2, 4), { correct: false, numerator: 1, denominator: 12, fraction: '1/12', percentage: '8,33%' });
+  assert.throws(() => explainSpinnerGuess(12, 0), RangeError);
+});

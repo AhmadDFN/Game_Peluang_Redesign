@@ -9,8 +9,8 @@ Splash UNIPMA → Splash Probify → Menu Utama (Mulai Bermain/Kredit; tanpa buk
 ## Level
 
 1. Koin: dua hasil `A` (Angka) dan `G` (Gambar). Tiga pilihan mode: Belajar Mandiri, Belajar dengan Teman (Belajar atau Kompetisi), dan Uji Pemahaman. Buku menampilkan dua sisi koin, pohon peluang, notasi, dan rumus.
-2. Dadu: room dan buku dapat dibuka kapan saja. Permainan satu lempar dadu (hasil `1` sampai `6`) baru terbuka setelah Uji Pemahaman Sukar selesai dan jawaban tantangan boss **tepat AG** benar; tidak ada aktivitas tambahan setelah animasi dadu.
-3. Spinner: room dan buku teori 12 kemungkinan dapat dibuka, tetapi Level 3 tidak memiliki gameplay atau jalur membuka permainan.
+2. Dadu: dapat dimainkan langsung tanpa prasyarat. Permainan satu lempar dadu (hasil `1` sampai `6`); tidak ada aktivitas tambahan setelah animasi dadu.
+3. Spinner: dapat dimainkan langsung. Mode Belajar Mandiri; satu putaran dari 12 wayang placeholder; alurnya menebak satu wayang, memutar, lalu melihat hasil dan `P(E) = 1/12 ≈ 8,33%`. Identitas wayang diatur pada satu sumber data `js/core/spinner.js` dan mudah diganti.
 
 ## Belajar koin
 
@@ -22,12 +22,13 @@ Setelah lemparan terakhir, per paket tampil empat langkah George Polya: (1) mema
 
 Komputer menganimasikan undian target A/G. Pemain A dan B masing-masing melempar sekali. Tepat satu pemain cocok target → ia menang, pemain lain kalah. Keduanya cocok atau keduanya tidak cocok → seri dan ulang dengan target yang sama. Setelah dua seri berturut-turut, Komputer mengundi target baru dan pertandingan terus berlangsung sampai ada pemenang. Coba Lagi mengundi target baru. Tidak ada langkah Polya pada kompetisi.
 
-## Uji pemahaman dan boss
+## Uji Pemahaman opsional
 
-Per tingkat, siswa menduga A/G sebelum satu lemparan, lalu selalu menjawab pop-up terlepas dugaan cocok atau tidak. Salah/benar diberi umpan balik dan jawaban benar. Tingkat Mudah: `P(G)=1/2`; Normal: `P(A atau G)=1`; Sukar: `P(A dan G sekaligus)=0`. Selesaikan secara berurutan; salah pada Sukar tetap menuntaskan Level 1.
+Pada Level 1, siswa dapat memilih latihan Uji Pemahaman kapan saja atau melewatinya dan memainkan mode belajar lain. Per tingkat, siswa menduga A/G sebelum satu lemparan lalu menjawab pertanyaan pop-up; jawaban benar/salah diberi umpan balik dan pembahasan. Tingkat Mudah: `P(G)=1/2`; Normal: `P(A atau G)=1`; Sukar: `P(A dan G sekaligus)=0`. Urutan tingkat tetap berlaku di dalam mode kuis, tetapi penyelesaian kuis tidak membuka atau mengunci level/game mana pun. Progres kuis hanya menyimpan riwayat latihan lokal.
 
-Klik pertama ke Level 2 setelah Sukar memunculkan boss: satu lempar Pemain A lalu satu lempar Komputer, peluang urutan tepat AG? Jawaban `1/4` (bukan GA). Salah → tetap terkunci dan dapat mengulang; benar → Level 2 terbuka, progres tersimpan pada browser ini. Terima pecahan, desimal koma/titik, dan persen ekuivalen. Tidak ada akun/penyimpanan server.
+Tidak ada boss AG atau syarat menjawab soal untuk membuka level.
 
 ## Kriteria uji
 
-Alur layar tidak buntu; n invalid ditolak; matematika murni dapat diuji tanpa DOM; Polya hanya setelah seluruh paket dan per paket; seri kedua mengundi target baru; dugaan salah tetap mendapat pertanyaan; boss salah tidak membuka level; Level 2 dadu dapat dilempar dan Level 3 tetap terkunci; fokus keyboard, layar ponsel, reduced-motion, dan Bahasa Indonesia berfungsi.
+Alur layar tidak buntu; semua level dapat dimulai pada progres kosong; n invalid ditolak; matematika murni dapat diuji tanpa DOM; Polya hanya setelah seluruh paket dan per paket; kompetisi seri kedua mengundi target baru; dugaan kuis tetap mendapat pertanyaan; spinner menghasilkan satu dari 12 hasil, menerima tebakan lebih dulu, dan menjelaskan `1/12`; keyboard/fokus, ponsel, reduced-motion, dan Bahasa Indonesia berfungsi. Dadu tetap satu lemparan.
+

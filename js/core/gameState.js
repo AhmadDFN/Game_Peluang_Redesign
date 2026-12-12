@@ -5,12 +5,11 @@ const createSession = () => ({
   phase: "idle", results: [], turn: "A", tossIndex: 0,
   inspecting: false, polyaOpen: false, turnNotice: false, guess: null, quizLevel: null, quizFeedback: null, bookCountdownUntil: null,
   contest: { target: null, a: null, b: null, tieCount: 0, winner: null, history: [] },
-  dieResult: null
+  dieResult: null, spinnerGuess: null, spinnerResult: null, spinnerSpinning: false
 });
 const createInitialState = () => ({
   app: { screen: SCREEN.SPLASH_UNIPMA, splashStartedAt: Date.now(), isMuted: false },
-  session: createSession(), progress: { quizCompleted: [], bossPassed: false },
-  boss: { feedback: null }
+  session: createSession(), progress: { quizCompleted: [], bossPassed: false }
 });
 
 let state = createInitialState();

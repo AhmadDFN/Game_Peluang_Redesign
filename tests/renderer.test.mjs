@@ -98,8 +98,8 @@ test('kompetisi menampilkan hasil A/B dalam kartu samping dan mempertahankan sta
   } finally { globalThis.document = prior; }
 });
 
-test('room level 2 dan 3 membuka buku tanpa membuka gameplay terkunci', () => {
-  const targets = new Map(['mode-select', 'formula-book'].map((screen) => [screen, { innerHTML: '', querySelector() { return null; }, contains() { return false; } }]));
+test('semua level dapat dimainkan langsung; kuis tetap opsional dan spinner solo tersedia', () => {
+  const targets = new Map(['mode-select', 'formula-book', 'level-select', 'spinner-gate'].map((screen) => [screen, { innerHTML: '', querySelector() { return null; }, contains() { return false; } }]));
   const prior = globalThis.document;
   globalThis.document = {
     querySelector: (selector) => [...targets].find(([screen]) => selector === `[data-screen="${screen}"] [data-render]`)?.[1] || null,
@@ -109,14 +109,16 @@ test('room level 2 dan 3 membuka buku tanpa membuka gameplay terkunci', () => {
     const state = getState();
     renderAll({ ...state, app: { ...state.app, screen: 'mode-select' }, session: { ...state.session, activeLevel: 2, mode: null }, progress: { quizCompleted: [], bossPassed: false } });
     assert.match(targets.get('mode-select').innerHTML, /Buku Teori Dadu/);
-    assert.match(targets.get('mode-select').innerHTML, /Selesaikan Uji Pemahaman Sukar, lalu tantang soal boss/);
-    assert.match(targets.get('mode-select').innerHTML, /disabled/);
-    renderAll({ ...state, app: { ...state.app, screen: 'mode-select' }, session: { ...state.session, activeLevel: 2, mode: null }, progress: { quizCompleted: ['mudah', 'normal', 'sukar'], bossPassed: true } });
     assert.match(targets.get('mode-select').innerHTML, /Mainkan Lempar Dadu/);
+    assert.doesNotMatch(targets.get('mode-select').innerHTML, /Tantang Soal Boss|terkunci/);
+    renderAll({ ...state, app: { ...state.app, screen: 'level-select' }, progress: { quizCompleted: [], bossPassed: false } });
+    assert.match(targets.get('level-select').innerHTML, /Level 2 · Permainan terbuka/);
+    assert.match(targets.get('level-select').innerHTML, /Level 3 · Permainan terbuka/);
+    assert.doesNotMatch(targets.get('level-select').innerHTML, /terkunci|Boss diperlukan/);
     renderAll({ ...state, app: { ...state.app, screen: 'mode-select' }, session: { ...state.session, activeLevel: 3, mode: null }, progress: { quizCompleted: [], bossPassed: false } });
     assert.match(targets.get('mode-select').innerHTML, /Buku Teori Spinner/);
-    assert.match(targets.get('mode-select').innerHTML, /Level 3 belum dapat dimainkan/);
-    assert.doesNotMatch(targets.get('mode-select').innerHTML, /data-action="select-mode-solo"/);
+    assert.match(targets.get('mode-select').innerHTML, /data-action="select-mode-solo"/);
+    assert.doesNotMatch(targets.get('mode-select').innerHTML, /Level 3 belum dapat dimainkan/);
     renderAll({ ...state, app: { ...state.app, screen: 'formula-book' }, session: { ...state.session, activeLevel: 2 } });
     targets.get('formula-book').innerHTML = '';
     const bookState = { ...state, app: { ...state.app, screen: 'formula-book', bookReturn: 'mode-select' }, session: { ...state.session, activeLevel: 3 } };
@@ -125,6 +127,13 @@ test('room level 2 dan 3 membuka buku tanpa membuka gameplay terkunci', () => {
     assert.match(targets.get('formula-book').innerHTML, /12 sektor/);
     assert.match(targets.get('formula-book').innerHTML, /Kembali ke Room Spinner/);
     assert.doesNotMatch(targets.get('formula-book').innerHTML, />Pilih Mode</);
+    renderAll({ ...state, app: { ...state.app, screen: 'spinner-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'spinner-guess', spinnerGuess: null, spinnerResult: null, spinnerSpinning: false } });
+    assert.match(targets.get('spinner-gate').innerHTML, /Pilih wayang tebakanmu/);
+    assert.equal((targets.get('spinner-gate').innerHTML.match(/data-action="guess-spinner-/g) || []).length, 12);
+    renderAll({ ...state, app: { ...state.app, screen: 'spinner-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'spinner-result', spinnerGuess: 3, spinnerResult: 3, spinnerSpinning: false } });
+    assert.match(targets.get('spinner-gate').innerHTML, /Hasil: Wayang 04/);
+    assert.match(targets.get('spinner-gate').innerHTML, /Tebakanmu tepat!/);
+    assert.match(targets.get('spinner-gate').innerHTML, /1\/12 ≈ 8,33%/);
   } finally { globalThis.document = prior; }
 });
 
