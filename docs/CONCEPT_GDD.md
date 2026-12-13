@@ -30,5 +30,5 @@ Tidak ada boss AG atau syarat menjawab soal untuk membuka level.
 
 ## Kriteria uji
 
-Alur layar tidak buntu; semua level dapat dimulai pada progres kosong; n invalid ditolak; matematika murni dapat diuji tanpa DOM; Polya hanya setelah seluruh paket dan per paket; kompetisi seri kedua mengundi target baru; dugaan kuis tetap mendapat pertanyaan; spinner menghasilkan satu dari 12 hasil, menerima tebakan lebih dulu, dan menjelaskan `1/12`; keyboard/fokus, ponsel, reduced-motion, dan Bahasa Indonesia berfungsi. Dadu tetap satu lemparan.
+Alur layar tidak buntu; semua level dapat dimulai pada progres kosong; n invalid ditolak; matematika murni dapat diuji tanpa DOM; Polya hanya setelah seluruh paket dan per paket; kompetisi seri kedua mengundi target baru; dugaan kuis tetap mendapat pertanyaan; spinner memakai alur yang sama dengan koin (paket, giliran, Polya, kuis, kompetisi) dengan n(S) = 12 per putaran dan 144 per paket; keyboard/fokus, ponsel, reduced-motion, dan Bahasa Indonesia berfungsi. Dadu tetap satu lemparan.
 

@@ -16,3 +16,21 @@ export const explainSpinnerGuess = (guess, result) => {
   if (!Number.isInteger(guess) || guess < 0 || guess >= SPINNER_WAYANG.length || !Number.isInteger(result) || result < 0 || result >= SPINNER_WAYANG.length) throw new RangeError('Pilihan wayang harus 1 sampai 12.');
   return { correct: guess === result, numerator: 1, denominator: SPINNER_WAYANG.length, fraction: '1/12', percentage: '8,33%' };
 };
+
+export const explainSpinnerPair = (first, second) => {
+  if (![first, second].every((value) => Number.isInteger(value) && value >= 0 && value < SPINNER_WAYANG.length)) throw new RangeError('Pilihan wayang harus 1 sampai 12.');
+  return {
+    outcome: `${SPINNER_WAYANG[first].name} lalu ${SPINNER_WAYANG[second].name}`,
+    matchingSamples: [`${SPINNER_WAYANG[first].label}-${SPINNER_WAYANG[second].label}`],
+    nE: 1,
+    nS: SPINNER_WAYANG.length ** 2,
+    fraction: '1/144',
+    percentage: 0.69
+  };
+};
+
+export const SPINNER_QUIZ_QUESTIONS = Object.freeze({
+  mudah: { question: 'Berapa peluang satu wayang tertentu muncul dalam satu putaran?', numerator: 1, denominator: 12, answer: '1/12', reason: 'n(S) = 12 sektor; satu wayang menempati satu sektor.' },
+  normal: { question: 'Berapa peluang muncul salah satu dari dua wayang pilihanmu?', numerator: 2, denominator: 12, answer: '1/6', reason: 'Dua sektor memenuhi dari dua belas: 2/12 = 1/6.' },
+  sukar: { question: 'Berapa peluang wayang yang sama muncul dua kali berturut-turut?', numerator: 1, denominator: 144, answer: '1/144', reason: 'Dua putaran: n(S) = 12 × 12 = 144; hanya satu pasangan yang cocok.' }
+});

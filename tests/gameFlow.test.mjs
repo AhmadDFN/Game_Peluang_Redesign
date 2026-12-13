@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, submitQuizAnswer } from '../js/core/gameFlow.js';
+import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, quizQuestionsFor, submitQuizAnswer } from '../js/core/gameFlow.js';
 
 test('dua paket baru masuk Polya sesudah lemparan keempat', () => {
   let session = startLearning(2, 'learning-solo');
@@ -32,6 +32,37 @@ test('kompetisi dua seri mengundi target baru, lalu tepat satu cocok menang', ()
   assert.equal(session.phase, 'winner');
   assert.equal(session.contest.winner, 'A');
   assert.equal(session.contest.history.length, 3);
+});
+
+test('spinner memakai mesin sesi yang sama: advanceLearning menerima indeks wayang', () => {
+  let session = startLearning(1, 'learning-solo');
+  session = advanceLearning(session, 3);
+  assert.deepEqual(session.results, [3]);
+  assert.equal(session.turn, 'B');
+  session = advanceLearning(session, 7);
+  assert.equal(session.phase, 'polya');
+  assert.throws(() => advanceLearning(startLearning(1, 'learning-solo'), 12), TypeError);
+  assert.throws(() => advanceLearning(startLearning(1, 'learning-solo'), 'X'), TypeError);
+});
+
+test('kompetisi wayang memakai target indeks dan aturan seri yang sama', () => {
+  let session = startContest();
+  session = advanceContest(session, 5);
+  assert.equal(session.contest.target, 5);
+  session = advanceContest(session, 5);
+  session = advanceContest(session, 1);
+  assert.equal(session.phase, 'winner');
+  assert.equal(session.contest.winner, 'A');
+});
+
+test('kuis spinner memakai bank soal sendiri dengan penilaian peluang', () => {
+  assert.deepEqual(Object.keys(quizQuestionsFor(3)), ['mudah', 'normal', 'sukar']);
+  assert.deepEqual(Object.keys(quizQuestionsFor(1)), ['mudah', 'normal', 'sukar']);
+  assert.notEqual(quizQuestionsFor(3).mudah.question, quizQuestionsFor(1).mudah.question);
+  const progress = { quizCompleted: [], bossPassed: false };
+  assert.equal(submitQuizAnswer(progress, 'mudah', '1/12', quizQuestionsFor(3)).correct, true);
+  assert.equal(submitQuizAnswer(progress, 'mudah', '8,33%', quizQuestionsFor(3)).correct, false);
+  assert.equal(submitQuizAnswer(progress, 'mudah', '1/2', quizQuestionsFor(3)).correct, false);
 });
 
 test('jawaban kuis tidak dinilai dari kecocokan dugaan dan kesalahan tetap selesai', () => {

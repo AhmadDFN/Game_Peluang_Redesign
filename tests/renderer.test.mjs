@@ -98,8 +98,8 @@ test('kompetisi menampilkan hasil A/B dalam kartu samping dan mempertahankan sta
   } finally { globalThis.document = prior; }
 });
 
-test('semua level dapat dimainkan langsung; kuis tetap opsional dan spinner solo tersedia', () => {
-  const targets = new Map(['mode-select', 'formula-book', 'level-select', 'spinner-gate'].map((screen) => [screen, { innerHTML: '', querySelector() { return null; }, contains() { return false; } }]));
+test('semua level dapat dimainkan langsung; kuis tetap opsional dan spinner memakai layar yang sama', () => {
+  const targets = new Map(['mode-select', 'formula-book', 'level-select', 'coin-gate'].map((screen) => [screen, { innerHTML: '', querySelector() { return null; }, contains() { return false; } }]));
   const prior = globalThis.document;
   globalThis.document = {
     querySelector: (selector) => [...targets].find(([screen]) => selector === `[data-screen="${screen}"] [data-render]`)?.[1] || null,
@@ -127,15 +127,17 @@ test('semua level dapat dimainkan langsung; kuis tetap opsional dan spinner solo
     assert.match(targets.get('formula-book').innerHTML, /12 sektor/);
     assert.match(targets.get('formula-book').innerHTML, /Kembali ke Room Spinner/);
     assert.doesNotMatch(targets.get('formula-book').innerHTML, />Pilih Mode</);
-    renderAll({ ...state, app: { ...state.app, screen: 'spinner-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'spinner-guess', spinnerGuess: null, spinnerResult: null, spinnerSpinning: false } });
-    assert.match(targets.get('spinner-gate').innerHTML, /Pilih wayang tebakanmu/);
-    assert.equal((targets.get('spinner-gate').innerHTML.match(/<option value="\d+"/g) || []).length, 12);
-    assert.match(targets.get('spinner-gate').innerHTML, /data-guess-select/);
-    assert.match(targets.get('spinner-gate').innerHTML, /Wayang tebakanmu/);
-    renderAll({ ...state, app: { ...state.app, screen: 'spinner-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'spinner-result', spinnerGuess: 3, spinnerResult: 3, spinnerSpinning: false } });
-    assert.match(targets.get('spinner-gate').innerHTML, /Hasil: Wayang 04/);
-    assert.match(targets.get('spinner-gate').innerHTML, /Tebakanmu tepat!/);
-    assert.match(targets.get('spinner-gate').innerHTML, /1\/12 ≈ 8,33%/);
+    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'learning', packageCount: 1, results: [], turn: 'A', spinnerResult: null, spinnerSpinning: false } });
+    assert.match(targets.get('coin-gate').innerHTML, /Arena Spinner/);
+    assert.match(targets.get('coin-gate').innerHTML, /data-spinner-wheel/);
+    assert.match(targets.get('coin-gate').innerHTML, /Putar Spinner/);
+    assert.match(targets.get('coin-gate').innerHTML, /Level 3 · Belajar Peluang/);
+    assert.equal((targets.get('coin-gate').innerHTML.match(/class="spinner-sector"/g) || []).length, 12);
+    assert.doesNotMatch(targets.get('coin-gate').innerHTML, /data-coin-row|dalang-hand/);
+    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'polya', packageCount: 1, results: [3, 7], turn: 'A', spinnerResult: 7, spinnerSpinning: false, explanations: [] } });
+    assert.match(targets.get('coin-gate').innerHTML, /Hasil: Wayang 08/);
+    assert.match(targets.get('coin-gate').innerHTML, /<p>W4<\/p>/);
+    assert.match(targets.get('coin-gate').innerHTML, /<p>W8<\/p>/);
   } finally { globalThis.document = prior; }
 });
 

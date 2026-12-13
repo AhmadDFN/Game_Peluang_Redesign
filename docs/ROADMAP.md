@@ -15,7 +15,7 @@ Urutan acuan jika ada perbedaan: keputusan terbaru yang disetujui pengguna/pembi
 ## Status ringkas
 
 - Sebelum keputusan bimbingan terbaru, Level 1 sudah berjalan, Level 2 dadu satu lemparan terkunci boss, dan Level 3 hanya buku teori. Status baru setelah perubahan ini dicatat di TODO dan PROGRESS.
-- Arah sekarang: semua level tanpa prasyarat; Uji Pemahaman Level 1 tetap opsional; boss AG dihapus; Level 3 menjadi spinner satu putaran 12 wayang dengan tebak lalu putar.
+- Arah sekarang: semua level tanpa prasyarat; Uji Pemahaman Level 1 tetap opsional; boss AG dihapus; Level 3 memakai sistem permainan yang sama dengan Level 1 dengan roda spinner 12 wayang sebagai arena.
 - Penyelesaian penuh game tetap memerlukan validasi alur, materi, dan rilis; lihat daftar pemeriksaan dan keputusan terbuka.
 
 ## Keputusan bimbingan 2026-12-12 (implementasi dan verifikasi lokal berlangsung)
@@ -61,7 +61,7 @@ Isi hanya setelah mendapat jawaban. Jangan menebak atau menganggap usulan sebaga
 | Topik | Status | Keputusan / catatan bimbingan |
 |---|---|---|
 | Tujuan dan lingkup Phase 3 | Belum dibahas | |
-| Apakah dan kapan Level 3 akan memiliki gameplay | Diputuskan 2026-12-12: satu putaran spinner 12 wayang, Belajar Mandiri, tebak lalu putar | Implementasi menyusul setelah spesifikasi disetujui |
+| Apakah dan kapan Level 3 akan memiliki gameplay | Diputuskan 2026-12-13: Level 3 memakai sistem Level 1 penuh dengan roda spinner sebagai arena | Selesai dan diuji |
 | Penghapusan prasyarat antarlevel | Diputuskan 2026-12-12: semua level langsung dimainkan; soal boss AG dihapus; Uji Pemahaman tetap ada tetapi opsional dan tidak membuka level | |
 | Materi teori Level 3: cakupan, kedalaman, dan kesesuaian kurikulum | Perlu arahan | |
 | Kriteria “game selesai” dan level/mode yang masuk rilis | Belum ditetapkan | |

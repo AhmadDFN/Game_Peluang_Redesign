@@ -12,7 +12,6 @@ export const SCREEN = Object.freeze({
   LEVEL_SELECT: "level-select",
   COIN_GATE: "coin-gate",
   DICE_GATE: "dice-gate",
-  SPINNER_GATE: "spinner-gate",
   FORMULA_BOOK: "formula-book",
   CREDITS: "credits"
 });

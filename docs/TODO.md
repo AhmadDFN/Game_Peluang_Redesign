@@ -17,12 +17,12 @@ Roadmap dan keputusan tertunda ada di [ROADMAP.md](ROADMAP.md); progres terverif
 
 - [x] Sukar dapat dijawab benar/salah; Uji Pemahaman bersifat opsional dan progresnya tidak mengunci level.
 - [x] Level 2 dapat dibuka langsung dari pilihan level; tetap memiliki satu lemparan dadu.
-- [ ] Level 3: spinner satu putaran dengan tebak dahulu, hasil 12 wayang placeholder, dan peluang 1/12; verifikasi browser/responsif masih diperlukan.
+- [x] Level 3: sistem permainan sama dengan Level 1 (Belajar Mandiri, Uji Pemahaman, Belajar Bergantian, Kompetisi Teman, preset kejadian 1–5, Polya) dengan roda spinner 12 wayang sebagai arena; diverifikasi browser desktop + mobile 390px.
 
 ## Pemeriksaan sebelum penyerahan
 
 - [x] Perbaikan responsif sebelumnya dan target sentuh/dialog dicatat pada progres historis.
-- [x] Perbaiki temuan audit mobile: tombol buku tetap tampak dan materi dapat discroll; tombol Level 3 kembali secara eksplisit ke Room Spinner.
+- [x] Perbaiki temuan audit mobile: tombol buku tetap tampak dan materi dapat discroll; tombol buku Level 3 kembali ke room mode.
 - [ ] Lengkapi audit pada perangkat fisik dan alur browser yang belum diuji; lihat batasan di [mobile-audit-001.md](mobile-audit-001.md).
 - [x] Semua tes Node dan pemeriksaan syntax JS selesai.
 - [ ] Lengkapi uji browser mode belajar 1/2/5 paket, teman, kompetisi, kuis opsional, reload progres, dadu, spinner, keyboard, reduced-motion, dan konsol; audit Chromium emulasi belum mencakup semua alur/perangkat.

@@ -1,5 +1,6 @@
 import { MAX_PACKAGES, GAME_MODE } from './constants.js?v=nw1';
-import { evaluateContest, isCorrectProbability } from './mathEngine.js';
+import { evaluateContest, isCorrectProbability, isTossOutcome } from './mathEngine.js?v=nw2';
+import { SPINNER_QUIZ_QUESTIONS } from './spinner.js?v=nw2';
 
 const coin = (value) => value === 'A' || value === 'G';
 
@@ -10,7 +11,7 @@ export function startLearning(packageCount, mode) {
 }
 
 export function advanceLearning(session, outcome) {
-  if (session.phase !== 'learning' || !coin(outcome)) throw new TypeError('Lemparan tidak sah.');
+  if (session.phase !== 'learning' || !isTossOutcome(outcome)) throw new TypeError('Lemparan tidak sah.');
   const results = [...session.results, outcome];
   const tossIndex = results.length;
   return { ...session, results, tossIndex, turn: tossIndex % 2 ? 'B' : 'A', phase: tossIndex === session.packageCount * 2 ? 'polya' : 'learning', polyaOpen: tossIndex === session.packageCount * 2 };
@@ -21,7 +22,7 @@ export function startContest() {
 }
 
 export function advanceContest(session, outcome) {
-  if (!coin(outcome)) throw new TypeError('Hasil harus A/G.');
+  if (!isTossOutcome(outcome)) throw new TypeError('Hasil harus sah.');
   const contest = { ...session.contest };
   if (session.phase === 'target') return { ...session, phase: 'contest-a', contest: { ...contest, target: outcome, a: null, b: null, tieCount: 0 } };
   if (session.phase === 'contest-a') return { ...session, phase: 'contest-b', contest: { ...contest, a: outcome } };
@@ -40,11 +41,13 @@ export const QUIZ_QUESTIONS = Object.freeze({
   sukar: { question: 'Berapa peluang muncul Angka dan Gambar sekaligus dalam satu lemparan?', numerator: 0, denominator: 1, answer: '0', reason: 'Satu lemparan hanya menghasilkan satu sisi.' }
 });
 
-export function submitQuizAnswer(progress, level, answer) {
-  if (!QUIZ_QUESTIONS[level]) throw new TypeError('Tingkat uji tidak dikenal.');
-  const levels = Object.keys(QUIZ_QUESTIONS);
+export const quizQuestionsFor = (activeLevel) => activeLevel === 3 ? SPINNER_QUIZ_QUESTIONS : QUIZ_QUESTIONS;
+
+export function submitQuizAnswer(progress, level, answer, questions = QUIZ_QUESTIONS) {
+  if (!questions[level]) throw new TypeError('Tingkat uji tidak dikenal.');
+  const levels = Object.keys(questions);
   if (levels.slice(0, levels.indexOf(level)).some((required) => !progress.quizCompleted.includes(required))) throw new Error('Selesaikan tingkat sebelumnya.');
-  const question = QUIZ_QUESTIONS[level];
+  const question = questions[level];
   return { correct: isCorrectProbability(answer, question.numerator, question.denominator), question,
     progress: { ...progress, quizCompleted: levels.filter((item) => progress.quizCompleted.includes(item) || item === level) } };
 }

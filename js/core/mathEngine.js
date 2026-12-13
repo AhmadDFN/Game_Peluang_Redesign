@@ -1,5 +1,7 @@
 const face = (value) => value === 'A' || value === 'G';
 
+export const isTossOutcome = (value) => face(value) || (Number.isInteger(value) && value >= 0 && value < 12);
+
 export function sampleSpace(count) {
   if (!Number.isInteger(count) || count < 1 || count > 5) throw new RangeError('Jumlah lemparan harus 1–5.');
   let outcomes = [''];
@@ -40,7 +42,7 @@ export function drawCoin(random = Math.random) { return draw(random) < .5 ? 'A' 
 export function drawDie(random = Math.random) { return Math.floor(draw(random) * 6) + 1; }
 
 export function evaluateContest(target, a, b) {
-  if (![target, a, b].every(face)) throw new TypeError('Target dan hasil pemain harus A/G.');
+  if (![target, a, b].every(isTossOutcome)) throw new TypeError('Target dan hasil pemain harus sah.');
   if ((a === target) === (b === target)) return 'tie';
   return a === target ? 'A' : 'B';
 }
