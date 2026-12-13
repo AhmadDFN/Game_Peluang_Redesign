@@ -132,10 +132,12 @@ test('semua level dapat dimainkan langsung; kuis tetap opsional dan spinner mema
     assert.match(targets.get('coin-gate').innerHTML, /data-spinner-wheel/);
     assert.match(targets.get('coin-gate').innerHTML, /Putar Spinner/);
     assert.match(targets.get('coin-gate').innerHTML, /Level 3 · Belajar Peluang/);
-    assert.equal((targets.get('coin-gate').innerHTML.match(/class="spinner-sector"/g) || []).length, 12);
+    assert.equal((targets.get('coin-gate').innerHTML.match(/class="spinner-sector/g) || []).length, 12);
     assert.doesNotMatch(targets.get('coin-gate').innerHTML, /data-coin-row|dalang-hand/);
     renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'polya', packageCount: 1, results: [3, 7], turn: 'A', spinnerResult: 7, spinnerSpinning: false, explanations: [] } });
     assert.match(targets.get('coin-gate').innerHTML, /Hasil: Wayang 08/);
+    assert.equal((targets.get('coin-gate').innerHTML.match(/spinner-sector is-target/g) || []).length, 1);
+    assert.match(targets.get('coin-gate').innerHTML, /--needle-final:210deg/);
     assert.match(targets.get('coin-gate').innerHTML, /<p>W4<\/p>/);
     assert.match(targets.get('coin-gate').innerHTML, /<p>W8<\/p>/);
   } finally { globalThis.document = prior; }

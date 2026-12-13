@@ -315,15 +315,16 @@ const renderLearningPanel = (state) => {
 
 const spinnerWheel = (state, spinning) => {
   const result = state.session.spinnerResult;
-  return `<div class="spinner-arena"><div class="spinner-disc ${spinning ? 'is-spinning' : ''} ${result !== null ? `show-${result}` : ''}" data-spinner-disc style="--needle-deg:${result !== null ? result * 30 : 0}deg">
+  return `<div class="spinner-arena"><div class="spinner-disc ${spinning ? 'is-spinning' : ''} ${result !== null && !spinning ? 'is-landed' : ''}" data-spinner-disc style="--needle-final:${result !== null ? result * 30 : 0}deg">
     <div class="spinner-wheel" data-spinner-wheel role="img" aria-label="${result !== null ? `Spinner berhenti di ${SPINNER_WAYANG[result].name}` : 'Spinner siap diputar'}"></div>
     <div class="spinner-labels" aria-hidden="true">${SPINNER_WAYANG.map((wayang, index) => {
       const angle = (index * 30 * Math.PI) / 180;
       const x = 50 + 34 * Math.sin(angle);
       const y = 50 - 34 * Math.cos(angle);
-      return `<span class="spinner-sector" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" data-sector="${index}">${wayang.label}</span>`;
+      const landed = result !== null && !spinning && index === result;
+      return `<span class="spinner-sector ${landed ? 'is-target' : ''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" data-sector="${index}">${wayang.label}</span>`;
     }).join('')}</div>
-    <div class="spinner-needle" aria-hidden="true"></div>
+    <span class="spinner-needle" aria-hidden="true"></span>
     <span class="spinner-hub" aria-hidden="true"></span>
   </div></div>`;
 };

@@ -6,7 +6,7 @@ import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUES
 import { drawCoin, drawDie, explainOutcome } from './mathEngine.js?v=nw2';
 import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw2';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw1';
-import { initRenderers } from '../ui/renderers.js?v=nw17';
+import { initRenderers } from '../ui/renderers.js?v=nw18';
 import { initScreenManager } from '../ui/screenManager.js?v=nw2';
 import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw1';
 
@@ -167,10 +167,11 @@ const animateSpinnerToss = (result, onComplete) => {
   const label = document.querySelector('[data-coin-result]');
   if (label) label.textContent = 'Wayang sedang diputar…';
   updateSession((session) => ({ ...session, spinnerResult: result, spinnerSpinning: true }));
+  // Durasi harus sama dengan transition roda di redesign.css (3.4s) agar hasil baru muncul setelah roda berhenti.
   window.setTimeout(() => {
     updateSession((session) => ({ ...session, spinnerSpinning: false }));
     if (getState().app.screen === SCREEN.COIN_GATE) onComplete();
-  }, reduced ? 120 : 1120);
+  }, reduced ? 120 : 3400);
   return true;
 };
 
