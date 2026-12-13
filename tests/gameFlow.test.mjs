@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, quizQuestionsFor, submitQuizAnswer } from '../js/core/gameFlow.js';
 import { maxPackagesFor, PACKAGE_LIMITS } from '../js/core/constants.js';
+import { explainDiePair, DICE_QUIZ_QUESTIONS, outcomeMaxFor } from '../js/core/mathEngine.js';
 
 test('dua paket baru masuk Polya sesudah lemparan keempat', () => {
   let session = startLearning(2, 'learning-solo');
@@ -36,18 +37,18 @@ test('kompetisi dua seri mengundi target baru, lalu tepat satu cocok menang', ()
 });
 
 test('spinner memakai mesin sesi yang sama: advanceLearning menerima indeks wayang', () => {
-  let session = startLearning(1, 'learning-solo');
+  let session = { ...startLearning(1, 'learning-solo'), activeLevel: 3 };
   session = advanceLearning(session, 3);
   assert.deepEqual(session.results, [3]);
   assert.equal(session.turn, 'B');
   session = advanceLearning(session, 7);
   assert.equal(session.phase, 'polya');
-  assert.throws(() => advanceLearning(startLearning(1, 'learning-solo'), 12), TypeError);
-  assert.throws(() => advanceLearning(startLearning(1, 'learning-solo'), 'X'), TypeError);
+  assert.throws(() => advanceLearning({ ...startLearning(1, 'learning-solo'), activeLevel: 3 }, 12), TypeError);
+  assert.throws(() => advanceLearning({ ...startLearning(1, 'learning-solo'), activeLevel: 3 }, 'X'), TypeError);
 });
 
 test('kompetisi wayang memakai target indeks dan aturan seri yang sama', () => {
-  let session = startContest();
+  let session = { ...startContest(), activeLevel: 3 };
   session = advanceContest(session, 5);
   assert.equal(session.contest.target, 5);
   session = advanceContest(session, 5);
@@ -89,4 +90,24 @@ test('batas kejadian per level: koin 5, dadu dan spinner 3', () => {
   assert.throws(() => startLearning(4, 'learning-solo', maxPackagesFor(3)), RangeError);
   assert.doesNotThrow(() => startLearning(5, 'learning-solo', maxPackagesFor(1)));
   assert.throws(() => startLearning(6, 'learning-solo', maxPackagesFor(1)), RangeError);
+});
+
+test('dadu memakai mesin sesi yang sama dengan rentang 1–6 dan ruang sampel 36', () => {
+  assert.equal(outcomeMaxFor(1), 2);
+  assert.equal(outcomeMaxFor(2), 6);
+  assert.equal(outcomeMaxFor(3), 12);
+  assert.deepEqual(explainDiePair(1, 6), { outcome: '1 lalu 6', matchingSamples: ['1-6'], nE: 1, nS: 36, fraction: '1/36', percentage: 2.78 });
+  assert.throws(() => explainDiePair(0, 3), RangeError);
+  assert.throws(() => explainDiePair(1, 7), RangeError);
+  assert.deepEqual(Object.keys(DICE_QUIZ_QUESTIONS), ['mudah', 'normal', 'sukar']);
+
+  let session = { ...startLearning(1, 'learning-solo'), activeLevel: 2 };
+  session = advanceLearning(session, 6);
+  assert.deepEqual(session.results, [6]);
+  session = advanceLearning(session, 2);
+  assert.equal(session.phase, 'polya');
+  assert.throws(() => advanceLearning({ ...startLearning(1, 'learning-solo'), activeLevel: 2 }, 7), TypeError);
+  assert.throws(() => advanceLearning({ ...startLearning(1, 'learning-solo'), activeLevel: 2 }, 0), TypeError);
+  assert.doesNotThrow(() => advanceLearning({ ...startLearning(1, 'learning-solo'), activeLevel: 1 }, 'A'));
+  assert.throws(() => advanceLearning({ ...startLearning(1, 'learning-solo'), activeLevel: 1 }, 1), TypeError);
 });

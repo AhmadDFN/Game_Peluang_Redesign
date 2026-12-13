@@ -227,6 +227,7 @@
 }
 .panggung-peluang .coin-gate-header { width: 100%; }
 .panggung-peluang .coin-gate-header .title { font-size: clamp(1.25rem, 6.2vw, 2rem); }
+.panggung-peluang .coin-gate-header .title:focus-visible { outline-offset: 6px; border-radius: 8px; }
 .panggung-peluang .coin-gate-header .header-topline { margin-bottom: 0; }
 .panggung-peluang #coin-gate .coin-arena {
   min-height: 255px;
@@ -489,7 +490,12 @@
   .spinner-disc.is-spinning .spinner-needle { animation-duration: .12s; }
   .spinner-disc.is-spinning .spinner-hub { animation: none; }
 }
-.spinner-arena-stage { display: grid; place-items: center; justify-content: center; gap: 8px; padding-block: 14px 18px; }
+.dice-arena-stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: center; place-items: center; gap: 10px; padding-block: 14px 18px; }
+.dice-arena-stage .coin-result-badge { position: static; margin: 0; }
+.dice-arena-stage .learning-throw-label { display: none; }
+.dice-arena-wrap { display: grid; place-items: center; width: 100%; perspective: 900px; }
+.dice-arena-wrap .dice-cube-scene { --dice-size: clamp(130px, min(42vw, 34dvh), 230px); --dice-depth: calc(var(--dice-size) * 0.5); }
+.spinner-arena-stage { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; justify-content: center; gap: 8px; padding-block: 14px 18px; }
 .spinner-arena-stage .coin-result-badge { position: static; margin: 0; }
 .spinner-arena-stage .learning-throw-label { display: none; }
 .coin-gate-shell.is-spinner-level .learning-history-float { position: static; width: 100%; transform: none; padding-inline: 6px; }

@@ -109,7 +109,11 @@ test('semua level dapat dimainkan langsung; kuis tetap opsional dan spinner mema
     const state = getState();
     renderAll({ ...state, app: { ...state.app, screen: 'mode-select' }, session: { ...state.session, activeLevel: 2, mode: null }, progress: { quizCompleted: [], bossPassed: false } });
     assert.match(targets.get('mode-select').innerHTML, /Buku Teori Dadu/);
-    assert.match(targets.get('mode-select').innerHTML, /Mainkan Lempar Dadu/);
+    assert.match(targets.get('mode-select').innerHTML, /data-action="select-mode-solo"/);
+    assert.match(targets.get('mode-select').innerHTML, /data-action="select-mode-quiz"/);
+    assert.match(targets.get('mode-select').innerHTML, /data-action="select-mode-friends"/);
+    assert.match(targets.get('mode-select').innerHTML, /data-action="select-mode-contest"/);
+    assert.match(targets.get('mode-select').innerHTML, /Kejadian n \(1–3\)/);
     assert.doesNotMatch(targets.get('mode-select').innerHTML, /Tantang Soal Boss|terkunci/);
     renderAll({ ...state, app: { ...state.app, screen: 'level-select' }, progress: { quizCompleted: [], bossPassed: false } });
     assert.match(targets.get('level-select').innerHTML, /Level 2 · Permainan terbuka/);
@@ -125,8 +129,7 @@ test('semua level dapat dimainkan langsung; kuis tetap opsional dan spinner mema
     renderAll(bookState);
     assert.match(targets.get('formula-book').innerHTML, /Teori Peluang Spinner/);
     assert.match(targets.get('formula-book').innerHTML, /12 sektor/);
-    assert.match(targets.get('formula-book').innerHTML, /Kembali ke Room Spinner/);
-    assert.doesNotMatch(targets.get('formula-book').innerHTML, />Pilih Mode</);
+    assert.match(targets.get('formula-book').innerHTML, /data-action="start-game">Pilih Mode</);
     renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'learning', packageCount: 1, results: [], turn: 'A', spinnerResult: null, spinnerSpinning: false } });
     assert.match(targets.get('coin-gate').innerHTML, /Arena Spinner/);
     assert.match(targets.get('coin-gate').innerHTML, /data-spinner-wheel/);
@@ -143,16 +146,20 @@ test('semua level dapat dimainkan langsung; kuis tetap opsional dan spinner mema
   } finally { globalThis.document = prior; }
 });
 
-test('animasi dadu merender kubus enam sisi dengan orientasi hasil akhir', () => {
+test('arena dadu memakai layar yang sama dan menunjukkan kubus enam sisi', () => {
   const target = { innerHTML: '', querySelector() { return null; }, contains() { return false; } };
   const prior = globalThis.document;
-  globalThis.document = { querySelector: (selector) => selector === '[data-screen="dice-gate"] [data-render]' ? target : null, activeElement: null };
+  globalThis.document = { querySelector: (selector) => selector === '[data-screen="coin-gate"] [data-render]' ? target : null, activeElement: null };
   try {
     const state = getState();
-    renderAll({ ...state, app: { ...state.app, screen: 'dice-gate' }, session: { ...state.session, activeLevel: 2, phase: 'dice', dieResult: 5 } });
+    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, activeLevel: 2, mode: 'learning-solo', phase: 'learning', packageCount: 1, results: [], turn: 'A', dieResult: 5, dieRolling: false } });
+    assert.match(target.innerHTML, /Arena Dadu/);
+    assert.match(target.innerHTML, /Level 2 · Belajar Peluang/);
+    assert.match(target.innerHTML, /data-dice-scene/);
     assert.equal((target.innerHTML.match(/class="dice-cube-face dice-face-/g) || []).length, 6);
-    assert.match(target.innerHTML, /data-dice-result="5"/);
-    assert.match(target.innerHTML, /class="dice-cube-scene\s+show-5" data-dice-result="5"/);
+    assert.match(target.innerHTML, /show-5/);
+    assert.match(target.innerHTML, /Lempar Dadu/);
+    assert.doesNotMatch(target.innerHTML, /data-coin-row|dalang-hand|data-spinner-wheel/);
   } finally { globalThis.document = prior; }
 });
 

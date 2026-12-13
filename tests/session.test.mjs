@@ -9,7 +9,7 @@ test('sesi awal tidak memuat duel Komputer dan membatasi jumlah paket', () => {
   assert.equal(GAME_MODE.LEARNING_SOLO, 'learning-solo');
   assert.equal(GAME_MODE.LEARNING_FRIENDS, 'learning-friends');
   assert.equal(GAME_MODE.QUIZ, 'quiz');
-  assert.equal(SCREEN.DICE_GATE, 'dice-gate');
+  assert.equal(SCREEN.COIN_GATE, 'coin-gate');
   assert.equal(state.session.packageCount, 1);
   assert.deepEqual(state.progress, { quizCompleted: [], bossPassed: false });
 });

@@ -1,12 +1,12 @@
-import { GAME_MODE, MAX_PACKAGES, SCREEN, SPLASH_DURATION_MS, maxPackagesFor } from './constants.js?v=nw2';
+import { GAME_MODE, MAX_PACKAGES, SCREEN, SPLASH_DURATION_MS, maxPackagesFor } from './constants.js?v=nw1';
 import { loadPreferences, loadProgress, savePreferences, saveProgress } from './storage.js?v=nw1';
 import { setMuted } from './audioEngine.js?v=nw1';
 import { getState, resetSession, updateState } from './gameState.js?v=nw2';
-import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, quizQuestionsFor, submitQuizAnswer } from './gameFlow.js?v=nw2';
-import { drawCoin, drawDie, explainOutcome } from './mathEngine.js?v=nw2';
+import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, quizQuestionsFor, submitQuizAnswer } from './gameFlow.js?v=nw3';
+import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=nw3';
 import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw2';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw1';
-import { initRenderers } from '../ui/renderers.js?v=nw18';
+import { initRenderers } from '../ui/renderers.js?v=nw20';
 import { initScreenManager } from '../ui/screenManager.js?v=nw2';
 import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw1';
 
@@ -17,7 +17,6 @@ let bookCountdownTimer = null;
 
 const goTo = (screen, direction = 'forward') => {
   const state = getState();
-  if (screen === SCREEN.DICE_GATE && state.session.activeLevel !== 2) return;
   if (getState().app.screen === screen) return;
   const quizDialog = document.getElementById('quiz-dialog');
   if (quizDialog?.open && screen !== SCREEN.COIN_GATE) quizDialog.close();
@@ -26,7 +25,7 @@ const goTo = (screen, direction = 'forward') => {
 const updateSession = (updater) => updateState((state) => ({ ...state, session: updater(state.session) }));
 const goBack = () => {
   const screen = getState().app.screen;
-  if (screen === SCREEN.COIN_GATE || screen === SCREEN.DICE_GATE) {
+  if (screen === SCREEN.COIN_GATE) {
     busy = false;
     const level = getState().session.activeLevel;
     resetSession();
@@ -80,10 +79,6 @@ const enterLevel = (level) => {
 const startGame = () => {
   const { activeLevel, mode, friendMode, packageCount } = getState().session;
   if (!mode) return;
-  if (activeLevel === 2) {
-    updateSession((session) => ({ ...session, phase: 'dice', dieResult: null }));
-    return goTo(SCREEN.DICE_GATE);
-  }
   if (activeLevel === 3) {
     updateSession((session) => ({ ...session, spinnerResult: null, spinnerSpinning: false }));
   }
@@ -118,6 +113,7 @@ function playCoin(fromSystem = false) {
   if (busy || getState().app.screen !== SCREEN.COIN_GATE || !['learning', 'target', 'contest-a', 'contest-b', 'quiz-ready'].includes(current.phase)) return;
   if (!fromSystem && (current.phase === 'target' || (current.phase === 'learning' && current.mode === GAME_MODE.LEARNING_SOLO && current.turn === 'B'))) return;
   const spinnerLevel = current.activeLevel === 3;
+  const diceLevel = current.activeLevel === 2;
   const coin = document.querySelector('[data-coin]');
   if (coin?.classList.contains('is-inspecting')) {
     coin.classList.remove('is-inspecting');
@@ -125,10 +121,12 @@ function playCoin(fromSystem = false) {
     if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Lihat kedua sisi'; }
   }
   busy = true;
-  const outcome = spinnerLevel ? drawSpinner() : drawCoin();
+  const outcome = spinnerLevel ? drawSpinner() : diceLevel ? drawDie() : drawCoin();
   const started = spinnerLevel
     ? animateSpinnerToss(outcome, () => finishToss(outcome))
-    : animateCoinToss([outcome], () => finishToss(outcome));
+    : diceLevel
+      ? animateDiceToss(outcome, () => finishToss(outcome))
+      : animateCoinToss([outcome], () => finishToss(outcome));
   if (!started) busy = false;
 }
 
@@ -140,7 +138,7 @@ function finishToss(outcome) {
     const next = advanceLearning(session, outcome);
     if (next.phase === 'polya') next.explanations = Array.from({ length: next.packageCount }, (_, i) => {
       const pair = next.results.slice(i * 2, i * 2 + 2);
-      return session.activeLevel === 3 ? explainSpinnerPair(...pair) : explainOutcome(pair.join(''));
+      return session.activeLevel === 3 ? explainSpinnerPair(...pair) : session.activeLevel === 2 ? explainDiePair(...pair) : explainOutcome(pair.join(''));
     });
     updateSession(() => next);
     if (next.phase === 'learning') {
@@ -172,6 +170,21 @@ const animateSpinnerToss = (result, onComplete) => {
     updateSession((session) => ({ ...session, spinnerSpinning: false }));
     if (getState().app.screen === SCREEN.COIN_GATE) onComplete();
   }, reduced ? 120 : 3400);
+  return true;
+};
+
+const animateDiceToss = (result, onComplete) => {
+  const scene = document.querySelector('[data-dice-scene]');
+  if (!scene || scene.classList.contains('is-rolling')) return false;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label = document.querySelector('[data-coin-result]');
+  if (label) label.textContent = 'Dadu sedang dilempar…';
+  updateSession((session) => ({ ...session, dieResult: result, dieRolling: true }));
+  // Durasi harus sama dengan animasi dice-tumble di redesign.css (720ms).
+  window.setTimeout(() => {
+    updateSession((session) => ({ ...session, dieRolling: false }));
+    if (getState().app.screen === SCREEN.COIN_GATE) onComplete();
+  }, reduced ? 120 : 720);
   return true;
 };
 
@@ -252,17 +265,6 @@ const handleAction = (action) => {
     return updateSession((s) => ({ ...s, quizLevel: next, quizFeedback: null, guess: null, results: [], phase: 'guess' }));
   }
   if (action === 'contest-replay') { updateSession((s) => ({ ...s, ...startContest() })); return window.setTimeout(() => playCoin(true), 120); }
-  if (action === 'toss-die') {
-    const state = getState();
-    if (state.session.activeLevel !== 2 || state.session.phase !== 'dice') return;
-    const result = drawDie();
-    updateSession((s) => ({ ...s, phase: 'dice-rolling', dieResult: null, dieTarget: result }));
-    return window.setTimeout(() => {
-      if (getState().app.screen === SCREEN.DICE_GATE && getState().session.phase === 'dice-rolling') {
-        updateSession((s) => ({ ...s, phase: 'dice', dieResult: result, dieTarget: null }));
-      }
-    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : 720);
-  }
 };
 
 const startSplash = () => window.setTimeout(() => {

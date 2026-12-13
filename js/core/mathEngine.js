@@ -1,6 +1,13 @@
 const face = (value) => value === 'A' || value === 'G';
 
-export const isTossOutcome = (value) => face(value) || (Number.isInteger(value) && value >= 0 && value < 12);
+export const isTossOutcome = (value, max = 12) => face(value) || (Number.isInteger(value) && value >= 0 && value < max);
+export const outcomeMaxFor = (activeLevel) => activeLevel === 2 ? 6 : activeLevel === 3 ? 12 : 2;
+// Rentang hasil per level: koin A/G, dadu 1–6, spinner 0–11.
+export const isOutcomeFor = (activeLevel, value) => activeLevel === 2
+  ? Number.isInteger(value) && value >= 1 && value <= 6
+  : activeLevel === 3
+    ? Number.isInteger(value) && value >= 0 && value < 12
+    : face(value);
 
 export function sampleSpace(count) {
   if (!Number.isInteger(count) || count < 1 || count > 5) throw new RangeError('Jumlah lemparan harus 1–5.');
@@ -42,7 +49,25 @@ export function drawCoin(random = Math.random) { return draw(random) < .5 ? 'A' 
 export function drawDie(random = Math.random) { return Math.floor(draw(random) * 6) + 1; }
 
 export function evaluateContest(target, a, b) {
-  if (![target, a, b].every(isTossOutcome)) throw new TypeError('Target dan hasil pemain harus sah.');
+  if (![target, a, b].every((value) => isTossOutcome(value))) throw new TypeError('Target dan hasil pemain harus sah.');
   if ((a === target) === (b === target)) return 'tie';
   return a === target ? 'A' : 'B';
 }
+
+export const explainDiePair = (first, second) => {
+  if (![first, second].every((value) => Number.isInteger(value) && value >= 1 && value <= 6)) throw new RangeError('Mata dadu harus 1 sampai 6.');
+  return {
+    outcome: `${first} lalu ${second}`,
+    matchingSamples: [`${first}-${second}`],
+    nE: 1,
+    nS: 36,
+    fraction: '1/36',
+    percentage: 2.78
+  };
+};
+
+export const DICE_QUIZ_QUESTIONS = Object.freeze({
+  mudah: { question: 'Berapa peluang muncul mata 4 dalam satu lemparan dadu?', numerator: 1, denominator: 6, answer: '1/6', reason: 'n(S) = 6 sisi; hanya satu sisi bermata 4.' },
+  normal: { question: 'Berapa peluang muncul mata genap?', numerator: 3, denominator: 6, answer: '1/2', reason: 'Mata genap: 2, 4, 6 → n(E) = 3 dari n(S) = 6.' },
+  sukar: { question: 'Berapa peluang dua lemparan berurutan menghasilkan mata sama?', numerator: 6, denominator: 36, answer: '1/6', reason: 'n(S) = 36 pasangan; n(E) = 6 pasangan kembar → 6/36 = 1/6.' }
+});
