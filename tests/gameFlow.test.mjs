@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, quizQuestionsFor, submitQuizAnswer } from '../js/core/gameFlow.js';
+import { maxPackagesFor, PACKAGE_LIMITS } from '../js/core/constants.js';
 
 test('dua paket baru masuk Polya sesudah lemparan keempat', () => {
   let session = startLearning(2, 'learning-solo');
@@ -76,4 +77,16 @@ test('jawaban kuis tidak dinilai dari kecocokan dugaan dan kesalahan tetap seles
     assert.equal(submitQuizAnswer({ quizCompleted: [] }, 'mudah', '0.5').correct, true, `Level ${level} harus dapat dimainkan tanpa prasyarat kuis`);
   }
   assert.throws(() => submitQuizAnswer({ quizCompleted: [] }, 'sukar', '0'));
+});
+
+test('batas kejadian per level: koin 5, dadu dan spinner 3', () => {
+  assert.deepEqual(PACKAGE_LIMITS, { 1: 5, 2: 3, 3: 3 });
+  assert.equal(maxPackagesFor(1), 5);
+  assert.equal(maxPackagesFor(2), 3);
+  assert.equal(maxPackagesFor(3), 3);
+  assert.equal(maxPackagesFor(undefined), 5);
+  assert.equal(startLearning(3, 'learning-solo', maxPackagesFor(3)).packageCount, 3);
+  assert.throws(() => startLearning(4, 'learning-solo', maxPackagesFor(3)), RangeError);
+  assert.doesNotThrow(() => startLearning(5, 'learning-solo', maxPackagesFor(1)));
+  assert.throws(() => startLearning(6, 'learning-solo', maxPackagesFor(1)), RangeError);
 });

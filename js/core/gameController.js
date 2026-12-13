@@ -1,4 +1,4 @@
-import { GAME_MODE, MAX_PACKAGES, SCREEN, SPLASH_DURATION_MS } from './constants.js?v=nw1';
+import { GAME_MODE, MAX_PACKAGES, SCREEN, SPLASH_DURATION_MS, maxPackagesFor } from './constants.js?v=nw2';
 import { loadPreferences, loadProgress, savePreferences, saveProgress } from './storage.js?v=nw1';
 import { setMuted } from './audioEngine.js?v=nw1';
 import { getState, resetSession, updateState } from './gameState.js?v=nw2';
@@ -6,7 +6,7 @@ import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUES
 import { drawCoin, drawDie, explainOutcome } from './mathEngine.js?v=nw2';
 import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw2';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw1';
-import { initRenderers } from '../ui/renderers.js?v=nw16';
+import { initRenderers } from '../ui/renderers.js?v=nw17';
 import { initScreenManager } from '../ui/screenManager.js?v=nw2';
 import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw1';
 
@@ -93,7 +93,7 @@ const startGame = () => {
   } else if (friendMode === 'contest') {
     updateSession((session) => ({ ...session, ...startContest() }));
   } else {
-    updateSession((session) => ({ ...session, ...startLearning(packageCount, mode) }));
+    updateSession((session) => ({ ...session, ...startLearning(packageCount, mode, maxPackagesFor(activeLevel)) }));
   }
   goTo(SCREEN.COIN_GATE);
   if (friendMode === 'contest') window.setTimeout(() => { if (getState().app.screen === SCREEN.COIN_GATE) playCoin(true); }, 360);
@@ -218,8 +218,9 @@ const handleAction = (action) => {
   }
   if (action.startsWith('set-count-')) {
     const value = action === 'set-count-custom' ? Number(document.querySelector('[data-count-input]')?.value) : Number(action.slice(10));
-    if (!Number.isInteger(value) || value < 1 || value > MAX_PACKAGES) {
-      document.querySelector('[data-count-error]').textContent = 'Masukkan bilangan bulat 1 sampai 5.';
+    const limit = maxPackagesFor(getState().session.activeLevel);
+    if (!Number.isInteger(value) || value < 1 || value > limit) {
+      document.querySelector('[data-count-error]').textContent = `Masukkan bilangan bulat 1 sampai ${limit}.`;
       return;
     }
     return updateSession((session) => ({ ...session, packageCount: value, customCount: action === 'set-count-custom' }));

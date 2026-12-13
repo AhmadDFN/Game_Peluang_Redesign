@@ -4,8 +4,9 @@ import { SPINNER_QUIZ_QUESTIONS } from './spinner.js?v=nw2';
 
 const coin = (value) => value === 'A' || value === 'G';
 
-export function startLearning(packageCount, mode) {
-  if (!Number.isInteger(packageCount) || packageCount < 1 || packageCount > MAX_PACKAGES) throw new RangeError('Pilih 1–5 kejadian.');
+export function startLearning(packageCount, mode, maxPackages = MAX_PACKAGES) {
+  const limit = Number.isInteger(maxPackages) && maxPackages > 0 ? Math.min(maxPackages, MAX_PACKAGES) : MAX_PACKAGES;
+  if (!Number.isInteger(packageCount) || packageCount < 1 || packageCount > limit) throw new RangeError(`Pilih 1–${limit} kejadian.`);
   if (mode !== GAME_MODE.LEARNING_SOLO && mode !== GAME_MODE.LEARNING_FRIENDS) throw new TypeError('Mode belajar tidak dikenal.');
   return { packageCount, mode, phase: 'learning', results: [], tossIndex: 0, turn: 'A' };
 }

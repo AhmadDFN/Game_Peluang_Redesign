@@ -1,4 +1,4 @@
-import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN } from "../core/constants.js?v=nw1";
+import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=nw2";
 import { QUIZ_QUESTIONS } from "../core/gameFlow.js?v=nw2";
 import { SPINNER_WAYANG } from "../core/spinner.js?v=nw2";
 import { getState, subscribe } from "../core/gameState.js?v=nw2";
@@ -175,19 +175,20 @@ const renderMainMenu = () => `
   </div>`;
 
 const renderModeSelect = (state) => {
-  const { activeLevel, packageCount, customCount } = state.session;
+  const { activeLevel, customCount } = state.session;
+  const packageCount = Math.min(state.session.packageCount, maxPackagesFor(activeLevel));
   const dice = activeLevel === 2;
   const spinner = activeLevel === 3;
   return `<div class="redesign-flow learning-flow">
     ${screenHeader('mode-select-title', `Level ${activeLevel || 1}`, dice ? 'Room Dadu' : 'Pilih Mode')}
     <p class="learning-intro">${spinner ? 'Pilih jumlah kejadian dan mode bermain, lalu putar dua belas wayang.' : dice ? 'Putar dadu sekali untuk melihat satu dari enam hasil.' : 'Buka buku berilustrasi sebelum mulai bermain.'}</p>
     ${button(spinner ? 'Buku Teori Spinner' : dice ? 'Buku Teori Dadu' : 'Buku Teori Koin', 'go-formula-book', 'button-secondary')}
-    ${dice ? `<section class="learning-level-room"><h2>Arena Dadu · 6 kemungkinan</h2>${button('Mainkan Lempar Dadu', 'select-mode-solo', 'button-primary')}</section>` : `<fieldset class="redesign-difficulty learning-count"><legend>Jumlah kejadian <span>satu paket = dua putaran</span></legend>
-      <div class="learning-count-presets">${[1, 2, 3].map((n) => `<button class="button button-secondary" type="button" data-action="set-count-${n}" aria-pressed="${!customCount && packageCount === n}">${n} kejadian</button>`).join('')}</div>
-      <label for="custom-count">Kejadian n (1–5)</label>
-      <div><input id="custom-count" data-count-input type="number" min="1" max="5" step="1" placeholder="n" value="${customCount ? packageCount : ''}">
+    ${dice ? `<section class="learning-level-room"><h2>Arena Dadu · 6 kemungkinan</h2>${button('Mainkan Lempar Dadu', 'select-mode-solo', 'button-primary')}</section>` : (() => { const limit = maxPackagesFor(activeLevel); return `<fieldset class="redesign-difficulty learning-count"><legend>Jumlah kejadian <span>satu paket = dua putaran</span></legend>
+      <div class="learning-count-presets">${Array.from({ length: Math.min(3, limit) }, (_, i) => i + 1).map((n) => `<button class="button button-secondary" type="button" data-action="set-count-${n}" aria-pressed="${!customCount && packageCount === n}">${n} kejadian</button>`).join('')}</div>
+      <label for="custom-count">Kejadian n (1–${limit})</label>
+      <div><input id="custom-count" data-count-input type="number" min="1" max="${limit}" step="1" placeholder="n" value="${customCount ? packageCount : ''}">
       ${button('Pakai n', 'set-count-custom', 'button-secondary')}</div><p data-count-error role="status"></p>
-    </fieldset>`}
+    </fieldset>`; })()}
     ${!dice ? `<div class="learning-mode-grid">
       ${button('Belajar Mandiri', 'select-mode-solo', 'button-primary')}
       ${button('Uji Pemahaman', 'select-mode-quiz')}
