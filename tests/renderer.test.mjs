@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getState } from '../js/core/gameState.js';
-import * as controllerState from '../js/core/gameState.js?v=nw2';
+import * as controllerState from '../js/core/gameState.js?v=nw3';
 import { initScreenManager } from '../js/ui/screenManager.js';
 import { renderAll } from '../js/ui/renderers.js';
 
