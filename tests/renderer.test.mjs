@@ -62,8 +62,8 @@ test('kredit menampilkan identitas programmer dan owner dengan data yang diberik
   try {
     const state = getState();
     renderAll({ ...state, app: { ...state.app, screen: 'credits' } });
-    assert.ok(target.innerHTML.indexOf('Owner') < target.innerHTML.indexOf('Programmer'));
-    for (const value of ['Ahmad Dany Fathin Nawwaf', '2605101063L', 'Teknik Informatika', 'Programmer', 'Alfina Pristya Rahmawati', '2302110027', 'Pendidikan Matematika', 'Owner']) {
+    assert.ok(target.innerHTML.indexOf('Founder') < target.innerHTML.indexOf('Programmer'));
+    for (const value of ['Ahmad Dany Fathin Nawwaf', '2605101063L', 'Teknik Informatika', 'Programmer', 'Alfina Pristya Rahmawati', '2302110027', 'Pendidikan Matematika', 'Founder']) {
       assert.ok(target.innerHTML.includes(value), `missing credit: ${value}`);
     }
   } finally { globalThis.document = prior; }
