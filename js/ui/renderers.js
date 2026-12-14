@@ -268,7 +268,7 @@ const renderCredits = () => `
   <div class="redesign-flow">
     ${screenHeader("credits-title", "Tentang Probify", "Kredit Game")}
     <dl class="redesign-credits">
-      <div class="redesign-credit-owner"><dt>Owner</dt><dd class="redesign-credit-name">Alfina Pristya Rahmawati</dd><dd class="redesign-credit-nim">2302110027</dd><dd class="redesign-credit-study">Pendidikan Matematika</dd></div>
+      <div class="redesign-credit-owner"><dt>Founder</dt><dd class="redesign-credit-name">Alfina Pristya Rahmawati</dd><dd class="redesign-credit-nim">2302110027</dd><dd class="redesign-credit-study">Pendidikan Matematika</dd></div>
       <div class="redesign-credit-programmer"><dt>Programmer</dt><dd class="redesign-credit-name">Ahmad Dany Fathin Nawwaf</dd><dd class="redesign-credit-nim">2605101063L</dd><dd class="redesign-credit-study">Teknik Informatika</dd></div>
     </dl>
   </div>`;
