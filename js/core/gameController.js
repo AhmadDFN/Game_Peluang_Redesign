@@ -6,7 +6,7 @@ import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUES
 import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=nw4';
 import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw3';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw2';
-import { initRenderers } from '../ui/renderers.js?v=nw22';
+import { initRenderers } from '../ui/renderers.js?v=nw23';
 import { initScreenManager } from '../ui/screenManager.js?v=nw3';
 import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw2';
 
@@ -255,6 +255,11 @@ const handleAction = (action) => {
   if (action === 'close-polya') return updateSession((s) => ({ ...s, polyaOpen: false }));
   if (action === 'reopen-polya') return updateSession((s) => ({ ...s, polyaOpen: true }));
   if (action === 'guess-A' || action === 'guess-G') return updateSession((s) => s.phase === 'guess' ? { ...s, guess: action.at(-1), phase: 'quiz-ready' } : s);
+  if (action.startsWith('guess-spinner-')) {
+    const value = Number(action.slice('guess-spinner-'.length));
+    if (!Number.isInteger(value) || value < 0 || value >= 12) return;
+    return updateSession((s) => s.phase === 'guess' ? { ...s, guess: value, phase: 'quiz-ready' } : s);
+  }
   if (action === 'toss-coin') return playCoin();
   if (action === 'open-quiz-question' && getState().session.phase === 'question') return showQuizQuestion();
   if (action === 'quiz-next') {
@@ -278,6 +283,11 @@ const init = () => {
   setMuted(preferences.isMuted);
   updateState((state) => ({ ...state, progress: loadProgress(), app: { ...state.app, isMuted: preferences.isMuted } }));
   initScreenManager(); initRenderers(); initInputHandlers(handleAction); initCoinTilt();
+  document.addEventListener('change', (event) => {
+    const select = event.target.closest('[data-guess-select]');
+    if (!select || !select.value) return;
+    handleAction(`guess-spinner-${select.value}`);
+  });
   const quizDialog = document.getElementById('quiz-dialog');
   quizDialog.addEventListener('cancel', (event) => {
   event.preventDefault();
