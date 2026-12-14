@@ -1,4 +1,4 @@
-import { MAX_PACKAGES, GAME_MODE } from './constants.js?v=nw1';
+import { MAX_PACKAGES, GAME_MODE } from './constants.js?v=nw2';
 import { evaluateContest, isCorrectProbability, isTossOutcome, isOutcomeFor, DICE_QUIZ_QUESTIONS } from './mathEngine.js?v=nw3';
 import { SPINNER_QUIZ_QUESTIONS } from './spinner.js?v=nw2';
 
