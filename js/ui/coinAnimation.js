@@ -1,4 +1,4 @@
-import { playCoinToss } from "../core/audioEngine.js?v=nw1";
+import { playCoinToss } from "../core/audioEngine.js?v=nw2";
 
 /** Memvisualisasikan hasil engine berupa 'A', 'G', 'AG', atau array simbol. */
 export function triggerCoinToss(outcome) {

@@ -1,4 +1,4 @@
-import { playCoinPhase } from "../core/audioEngine.js?v=nw1";
+import { playCoinPhase } from "../core/audioEngine.js?v=nw2";
 
 function burst(canvas, count, yRatio) {
   const ctx = canvas?.getContext("2d");

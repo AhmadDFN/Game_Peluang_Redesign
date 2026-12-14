@@ -1,14 +1,14 @@
-import { GAME_MODE, MAX_PACKAGES, SCREEN, SPLASH_DURATION_MS, maxPackagesFor } from './constants.js?v=nw2';
-import { loadPreferences, loadProgress, savePreferences, saveProgress } from './storage.js?v=nw1';
-import { setMuted } from './audioEngine.js?v=nw1';
-import { getState, resetSession, updateState } from './gameState.js?v=nw2';
-import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, quizQuestionsFor, submitQuizAnswer } from './gameFlow.js?v=nw3';
-import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=nw3';
-import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw2';
-import { initInputHandlers } from '../ui/inputHandlers.js?v=nw1';
-import { initRenderers } from '../ui/renderers.js?v=nw20';
-import { initScreenManager } from '../ui/screenManager.js?v=nw2';
-import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw1';
+import { GAME_MODE, MAX_PACKAGES, SCREEN, SPLASH_DURATION_MS, maxPackagesFor } from './constants.js?v=nw3';
+import { loadPreferences, loadProgress, savePreferences, saveProgress } from './storage.js?v=nw2';
+import { setMuted } from './audioEngine.js?v=nw2';
+import { getState, resetSession, updateState } from './gameState.js?v=nw3';
+import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, quizQuestionsFor, submitQuizAnswer } from './gameFlow.js?v=nw4';
+import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=nw4';
+import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw3';
+import { initInputHandlers } from '../ui/inputHandlers.js?v=nw2';
+import { initRenderers } from '../ui/renderers.js?v=nw21';
+import { initScreenManager } from '../ui/screenManager.js?v=nw3';
+import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw2';
 
 let busy = false;
 let bookReturn = SCREEN.MODE_SELECT;

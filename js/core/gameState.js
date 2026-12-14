@@ -1,4 +1,4 @@
-import { SCREEN } from "./constants.js?v=nw2";
+import { SCREEN } from "./constants.js?v=nw3";
 
 const createSession = () => ({
   activeLevel: null, mode: null, friendMode: null, packageCount: 1,
