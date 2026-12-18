@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { getState } from '../js/core/gameState.js';
 import * as controllerState from '../js/core/gameState.js?v=nw3';
 import { initScreenManager } from '../js/ui/screenManager.js';
-import { renderAll } from '../js/ui/renderers.js?v=nw26';
+import { renderAll } from '../js/ui/renderers.js?v=nw27';
 
 test('screen manager menerima transisi dari instance state yang dipakai controller', () => {
   const screens = ['splash-unipma', 'splash-game'].map((id) => ({

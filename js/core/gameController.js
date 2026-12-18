@@ -6,7 +6,7 @@ import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUES
 import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=nw5';
 import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw4';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw2';
-import { initRenderers } from '../ui/renderers.js?v=nw26';
+import { initRenderers } from '../ui/renderers.js?v=nw27';
 import { initScreenManager } from '../ui/screenManager.js?v=nw3';
 import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw2';
 
