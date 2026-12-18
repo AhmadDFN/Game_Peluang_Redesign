@@ -6,7 +6,7 @@ import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUES
 import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=nw5';
 import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw4';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw2';
-import { initRenderers } from '../ui/renderers.js?v=nw24';
+import { initRenderers } from '../ui/renderers.js?v=nw25';
 import { initScreenManager } from '../ui/screenManager.js?v=nw3';
 import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw2';
 
@@ -14,6 +14,7 @@ let busy = false;
 let bookReturn = SCREEN.MODE_SELECT;
 const BOOK_AUTO_OPEN_COUNTDOWN_MS = 5000;
 let bookCountdownTimer = null;
+let bookCountdownInterval = null;
 
 const goTo = (screen, direction = 'forward') => {
   const state = getState();
@@ -51,13 +52,19 @@ const bookCountdownActive = () => {
 
 const finishBookCountdown = () => {
   bookCountdownTimer = null;
+  if (bookCountdownInterval) { window.clearInterval(bookCountdownInterval); bookCountdownInterval = null; }
   updateSession((session) => ({ ...session, bookCountdownUntil: null }));
 };
 
 const startBookCountdown = () => {
   updateSession((session) => ({ ...session, bookCountdownUntil: Date.now() + BOOK_AUTO_OPEN_COUNTDOWN_MS }));
   if (bookCountdownTimer) window.clearTimeout(bookCountdownTimer);
+  if (bookCountdownInterval) window.clearInterval(bookCountdownInterval);
   bookCountdownTimer = window.setTimeout(finishBookCountdown, BOOK_AUTO_OPEN_COUNTDOWN_MS);
+  bookCountdownInterval = window.setInterval(() => {
+    if (!bookCountdownActive()) { finishBookCountdown(); return; }
+    updateSession((session) => ({ ...session }));
+  }, 250);
 };
 
 const enterModeSelect = () => {

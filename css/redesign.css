@@ -199,6 +199,7 @@
 .redesign-level-card.redesign-level-locked h2 { margin: 4px 0 0; font-size: 1rem; }
 .redesign-level-card.redesign-level-locked .redesign-kicker { color: var(--redesign-muted); letter-spacing: .07em; }
 .book-countdown { margin: 0; color: var(--redesign-muted); font-size: .9rem; text-align: center; }
+.book-countdown-number { font-size: 3rem; font-weight: 700; line-height: 1; color: var(--redesign-accent); text-align: center; margin: .25rem 0 .5rem; }
 
 .redesign-lesson { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .redesign-lesson article { padding: 16px; }
