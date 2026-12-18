@@ -2,7 +2,10 @@ import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor
 import { QUIZ_QUESTIONS } from "../core/gameFlow.js?v=nw4";
 import { SPINNER_WAYANG } from "../core/spinner.js?v=nw4";
 import { getState, subscribe } from "../core/gameState.js?v=nw3";
-import { wayangArtSvg } from "./wayangArt.js?v=nw1";
+
+const wayangImgSrc = (index) => `./assets/images/wayang/w${String(index + 1).padStart(2, '0')}.webp?v=nw1`;
+const wayangImage = (index, name, className = 'wayang-art-img') =>
+  `<img class="${className}" src="${wayangImgSrc(index)}" alt="${name}" loading="eager" decoding="async">`;
 
 const button = (label, action, className = "button-secondary") =>
   `<button class="button ${className}" type="button" data-action="${action}">${label}</button>`;
@@ -254,7 +257,7 @@ const renderFormulaBook = (state) => {
   return `<div class="redesign-flow redesign-book learning-book">
     ${screenHeader('formula-book-title', spinner ? 'Buku Level 3' : dice ? 'Buku Level 2' : 'Buku Level 1', spinner ? 'Teori Peluang Spinner' : dice ? 'Teori Peluang Dadu' : 'Teori Peluang Koin')}
     <div class="redesign-lesson">
-      ${spinner ? `<article><h2>Spinner dengan 12 sektor</h2><div class="book-spinner" role="img" aria-label="Spinner berisi 12 tokoh wayang pada sektor sama besar">${SPINNER_WAYANG.map((wayang, i) => `<span style="--sector:${i}" title="${wayang.name}" aria-label="${wayang.name}">${wayangArtSvg(i, wayang.name)}</span>`).join('')}</div><p>Spinner memiliki dua belas sektor tokoh wayang sama besar. Ruang sampel S = {W1, W2, …, W12}; n(S) = 12.</p></article>
+      ${spinner ? `<article><h2>Spinner dengan 12 sektor</h2><div class="book-spinner" role="img" aria-label="Spinner berisi 12 tokoh wayang pada sektor sama besar">${SPINNER_WAYANG.map((wayang, i) => `<figure class="book-wayang-card" style="--sector:${i}"><span class="book-wayang-frame">${wayangImage(i, wayang.name)}</span><figcaption>${wayang.name}</figcaption></figure>`).join('')}</div><p>Spinner memiliki dua belas sektor tokoh wayang sama besar. Ruang sampel S = {W1, W2, …, W12}; n(S) = 12.</p></article>
         <article><h2>Peluang satu sektor</h2><p class="formula">P(E) = n(E) / n(S) = 1/12</p><p>Jika E adalah satu tokoh wayang tertentu, hanya satu sektor yang memenuhi dari dua belas kemungkinan.</p></article>` : dice ? `<article><h2>Enam sisi &amp; pasangan dadu</h2><div class="book-die" role="img" aria-label="Ilustrasi enam permukaan dadu bernomor satu sampai enam">${[1, 2, 3, 4, 5, 6].map((v) => `<span>${v}</span>`).join('')}</div><p>Satu dadu punya 6 sisi. Dua lemparan berpasangan membentuk S = {11, 12, …, 66}; n(S) = 36.</p></article>
         <article><h2>Peluang kejadian dadu</h2><p class="formula">P(E) = n(E) / n(S) = 1/36</p><p>Untuk pasangan tertentu seperti (4,6), hanya satu hasil yang memenuhi dari 36 kemungkinan.</p></article>` : `
         <article><h2>Dua sisi koin</h2><div class="book-coins" role="img" aria-label="Ilustrasi sisi Angka A dan sisi Gambar G">${coinSideSvg('front', 'book')} ${coinSideSvg('back', 'book')}</div><p>A berarti Angka dan G berarti Gambar. Satu lemparan: S = {A, G}, n(S) = 2.</p></article>
@@ -333,7 +336,7 @@ const spinnerWheel = (state, spinning) => {
       const x = 50 + 35 * Math.sin(angle);
       const y = 50 - 35 * Math.cos(angle);
       const landed = result !== null && !spinning && index === result;
-      return `<span class="spinner-sector ${landed ? 'is-target' : ''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" data-sector="${index}" title="${wayang.name}">${wayangArtSvg(index, wayang.name)}</span>`;
+      return `<span class="spinner-sector ${landed ? 'is-target' : ''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" data-sector="${index}" title="${wayang.name}">${wayangImage(index, wayang.name)}</span>`;
     }).join('')}</div>
     <span class="spinner-needle" aria-hidden="true"></span>
     <span class="spinner-hub" aria-hidden="true"></span>
@@ -386,7 +389,7 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell ${spinnerLevel(st
     <canvas class="fx-canvas" aria-hidden="true"></canvas>
     <div class="apex-flash"></div>
     <div class="shockwave-ring"></div>
-    <p class="coin-result-badge" data-coin-result aria-live="polite">${state.session.spinnerSpinning ? 'Wayang sedang diputar…' : state.session.dieRolling ? 'Dadu sedang dilempar…' : state.session.results.at(-1) !== undefined && state.session.results.at(-1) !== null ? `Hasil: ${spinnerLevel(state.session) ? SPINNER_WAYANG[state.session.results.at(-1)].name : diceLevel(state.session) ? `mata ${state.session.results.at(-1)}` : state.session.results.at(-1) === 'A' ? 'Angka (A)' : 'Gambar (G)'}` : spinnerLevel(state.session) ? 'Siap diputar' : 'Siap dilempar'}</p>
+    <p class="coin-result-badge" data-coin-result aria-live="polite">${state.session.spinnerSpinning ? 'Wayang sedang diputar…' : state.session.dieRolling ? 'Dadu sedang dilempar…' : state.session.results.at(-1) !== undefined && state.session.results.at(-1) !== null ? (spinnerLevel(state.session) ? `<span class="result-wayang-badge">${wayangImage(state.session.results.at(-1), SPINNER_WAYANG[state.session.results.at(-1)].name, 'result-wayang-thumb')}<span>Hasil: ${SPINNER_WAYANG[state.session.results.at(-1)].name}</span></span>` : `Hasil: ${diceLevel(state.session) ? `mata ${state.session.results.at(-1)}` : state.session.results.at(-1) === 'A' ? 'Angka (A)' : 'Gambar (G)'}`) : spinnerLevel(state.session) ? 'Siap diputar' : 'Siap dilempar'}</p>
     <p class="learning-throw-label" aria-hidden="true">${spinnerLevel(state.session) ? 'Ini percobaan peluang kejadian' : 'Ini percobaan peluang kejadian'}</p>
 
     ${spinnerLevel(state.session) ? spinnerWheel(state, state.session.spinnerSpinning) : diceLevel(state.session) ? diceArena(state) : `<div class="pedestal"></div>

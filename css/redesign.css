@@ -365,9 +365,12 @@
 .book-tree { width: 100%; height: auto; max-height: 170px; color: var(--color-gold-bright); }
 .book-die { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(100%, 220px); }
 .book-die span { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid var(--color-gold); border-radius: var(--radius-sm); background: var(--color-surface-raised); color: var(--color-gold-bright); font-size: 1.5rem; }
-.book-spinner { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; width: min(100%, 260px); }
-.book-spinner span { display: grid; place-items: center; aspect-ratio: 1; padding: 3px; border: 2px solid var(--color-gold); border-radius: var(--radius-sm); background: var(--color-surface-raised); color: var(--color-gold-bright); }
-.book-spinner span .wayang-art-svg { width: 100%; height: 100%; display: block; }
+.book-spinner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: min(100%, 360px); }
+.book-wayang-card { margin: 0; display: grid; justify-items: center; gap: 4px; padding: 6px 4px; border: 1px solid rgba(212, 175, 55, .35); border-radius: var(--radius-sm); background: var(--color-surface-raised); }
+.book-wayang-frame { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; }
+.book-wayang-frame .wayang-art-img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 50%; }
+.book-wayang-card figcaption { font-size: .68rem; line-height: 1.15; text-align: center; color: var(--redesign-text); font-weight: 600; }
+@media (max-width: 420px) { .book-spinner { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .panggung-peluang #coin-gate > .page-content { max-width: 880px; }
 .panggung-peluang #coin-gate .coin-gate-shell { grid-template-rows: auto auto minmax(255px, 1fr) auto; height: auto; min-height: 100%; }
@@ -473,8 +476,10 @@
   overflow: hidden; }
 .spinner-labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .spinner-sector { position: absolute; transform: translate(-50%, -50%); width: clamp(24px, 12%, 44px); aspect-ratio: 1; padding: 0; border-radius: 50%; display: grid; place-items: center; pointer-events: none; transition: transform .25s ease, box-shadow .25s ease; }
-.spinner-sector .wayang-art-svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
+.spinner-sector .wayang-art-img { width: 100%; height: 100%; display: block; border-radius: 50%; object-fit: cover; }
 .spinner-sector.is-target { transform: translate(-50%, -50%) scale(1.16); box-shadow: 0 0 14px rgba(245, 208, 97, .95); }
+.result-wayang-badge { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.result-wayang-thumb { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
 .spinner-hub { position: absolute; inset: 42%; z-index: 4; border-radius: 50%; background: radial-gradient(circle, #ffe680, #7a5608); box-shadow: 0 0 18px rgba(245, 208, 97, .45), inset 0 0 0 3px rgba(19, 26, 42, .55); }
 .spinner-needle { position: absolute; left: 50%; top: 50%; z-index: 5; width: 10px; height: 17%; margin-left: -5px; border-radius: 5px 5px 0 0;
   clip-path: polygon(50% 0%, 100% 34%, 76% 100%, 24% 100%, 0% 34%);
