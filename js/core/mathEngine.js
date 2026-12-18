@@ -67,7 +67,7 @@ export const explainDiePair = (first, second) => {
 };
 
 export const DICE_QUIZ_QUESTIONS = Object.freeze({
-  mudah: { question: 'Berapa peluang muncul mata 4 dalam satu lemparan dadu?', numerator: 1, denominator: 6, answer: '1/6', reason: 'n(S) = 6 sisi; hanya satu sisi bermata 4.' },
-  normal: { question: 'Berapa peluang muncul mata genap?', numerator: 3, denominator: 6, answer: '1/2', reason: 'Mata genap: 2, 4, 6 → n(E) = 3 dari n(S) = 6.' },
-  sukar: { question: 'Berapa peluang dua lemparan berurutan menghasilkan mata sama?', numerator: 6, denominator: 36, answer: '1/6', reason: 'n(S) = 36 pasangan; n(E) = 6 pasangan kembar → 6/36 = 1/6.' }
+  mudah: { question: 'Berapa peluang kedua dadu menunjukkan mata sama dalam satu lemparan berpasangan?', numerator: 6, denominator: 36, answer: '1/6', reason: 'n(S) = 36 pasangan; pasangan kembar ada 6: (1,1) … (6,6) → 6/36 = 1/6.' },
+  normal: { question: 'Berapa peluang muncul pasangan mata 4 lalu 6?', numerator: 1, denominator: 36, answer: '1/36', reason: 'n(S) = 36 pasangan; hanya pasangan (4,6) yang cocok → 1/36.' },
+  sukar: { question: 'Berapa peluang kedua dadu berdua bermata genap?', numerator: 9, denominator: 36, answer: '1/4', reason: 'Mata genap: 2, 4, 6 → n(E) = 3 × 3 = 9 pasangan dari 36 → 9/36 = 1/4.' }
 });

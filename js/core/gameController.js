@@ -3,8 +3,8 @@ import { loadPreferences, loadProgress, savePreferences, saveProgress } from './
 import { setMuted } from './audioEngine.js?v=nw2';
 import { getState, resetSession, updateState } from './gameState.js?v=nw3';
 import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, quizQuestionsFor, submitQuizAnswer } from './gameFlow.js?v=nw4';
-import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=nw4';
-import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw3';
+import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=nw5';
+import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw4';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw2';
 import { initRenderers } from '../ui/renderers.js?v=nw24';
 import { initScreenManager } from '../ui/screenManager.js?v=nw3';

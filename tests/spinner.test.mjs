@@ -22,7 +22,7 @@ test('penjelasan tebakan menunjukkan hasil dan peluang satu wayang dari dua bela
 });
 
 test('dua putaran berurutan memakai ruang sampel 144 dan satu titik sampel', () => {
-  assert.deepEqual(explainSpinnerPair(0, 0), { outcome: 'Wayang 01 lalu Wayang 01', matchingSamples: ['W1-W1'], nE: 1, nS: 144, fraction: '1/144', percentage: 0.69 });
+  assert.deepEqual(explainSpinnerPair(0, 0), { outcome: 'Yudhistira lalu Yudhistira', matchingSamples: ['W1-W1'], nE: 1, nS: 144, fraction: '1/144', percentage: 0.69 });
   assert.equal(explainSpinnerPair(3, 10).matchingSamples[0], 'W4-W11');
   assert.throws(() => explainSpinnerPair(0, 12), RangeError);
   assert.throws(() => explainSpinnerPair('1', 2), RangeError);
