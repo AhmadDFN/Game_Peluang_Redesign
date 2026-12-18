@@ -6,7 +6,7 @@ import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUES
 import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=nw5';
 import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw4';
 import { initInputHandlers } from '../ui/inputHandlers.js?v=nw2';
-import { initRenderers } from '../ui/renderers.js?v=nw25';
+import { initRenderers } from '../ui/renderers.js?v=nw26';
 import { initScreenManager } from '../ui/screenManager.js?v=nw3';
 import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw2';
 
@@ -273,7 +273,12 @@ const handleAction = (action) => {
     document.getElementById('quiz-dialog').close();
     const questions = quizQuestionsFor(getState().session.activeLevel);
     const next = Object.keys(questions).find((level) => !getState().progress.quizCompleted.includes(level));
-    if (!next) { resetSession(); updateSession((s) => ({ ...s, activeLevel: 1 })); return goTo(SCREEN.MODE_SELECT, 'back'); }
+    if (!next) {
+      const finishedLevel = getState().session.activeLevel;
+      resetSession();
+      updateSession((s) => ({ ...s, activeLevel: finishedLevel }));
+      return goTo(SCREEN.MODE_SELECT, 'back');
+    }
     return updateSession((s) => ({ ...s, quizLevel: next, quizFeedback: null, guess: null, results: [], phase: 'guess' }));
   }
   if (action === 'contest-replay') { updateSession((s) => ({ ...s, ...startContest() })); return window.setTimeout(() => playCoin(true), 120); }
