@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { getState } from '../js/core/gameState.js';
 import * as controllerState from '../js/core/gameState.js?v=nw3';
 import { initScreenManager } from '../js/ui/screenManager.js';
-import { renderAll } from '../js/ui/renderers.js?v=nw28';
+import { renderAll } from '../js/ui/renderers.js?v=nw29';
 
 test('screen manager menerima transisi dari instance state yang dipakai controller', () => {
   const screens = ['splash-unipma', 'splash-game'].map((id) => ({
@@ -63,7 +63,7 @@ test('kredit menampilkan identitas programmer dan owner dengan data yang diberik
     const state = getState();
     renderAll({ ...state, app: { ...state.app, screen: 'credits' } });
     assert.ok(target.innerHTML.indexOf('Founder') < target.innerHTML.indexOf('Programmer'));
-    for (const value of ['Ahmad Dany Fathin Nawwaf', '2605101063L', 'Teknik Informatika', 'Programmer', 'Alfina Pristya Rahmawati', '2302110027', 'Pendidikan Matematika', 'Founder']) {
+    for (const value of ['Ahmad Dany Fathin Nawwaf', '2605101063L', 'Teknik Informatika', 'Programmer', 'Alfina Pristya Rahmawati', '2302110027', 'Pendidikan Matematika', 'Founder', 'Universitas PGRI Madiun (UNIPMA)', 'Dikembangkan oleh']) {
       assert.ok(target.innerHTML.includes(value), `missing credit: ${value}`);
     }
   } finally { globalThis.document = prior; }

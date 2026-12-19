@@ -4,7 +4,7 @@ const randomIndex = (random) => {
   return Math.floor(value * 12);
 };
 
-// Ganti nama dan label placeholder ini saat karakter/ilustrasi wayang disetujui.
+// Nama 12 tokoh wayang sesuai urutan sektor W1–W12.
 const WAYANG_NAMES = Object.freeze([
   'Yudhistira', 'Bima', 'Arjuna', 'Nakula', 'Sadewa', 'Dewi Kunti',
   'Dewi Drupadi', 'Krisna', 'Abimanyu', 'Dewi Srikandi', 'Dewi Sinta', 'Raden Rama'

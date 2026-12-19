@@ -1,6 +1,6 @@
-import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=nw3";
+import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=nw4";
 import { QUIZ_QUESTIONS } from "../core/gameFlow.js?v=nw4";
-import { SPINNER_WAYANG } from "../core/spinner.js?v=nw4";
+import { SPINNER_WAYANG } from "../core/spinner.js?v=nw5";
 import { getState, subscribe } from "../core/gameState.js?v=nw3";
 
 const wayangImgSrc = (index) => `./assets/images/wayang/w${String(index + 1).padStart(2, '0')}.webp?v=nw1`;
@@ -277,6 +277,8 @@ const renderCredits = () => `
       <div class="redesign-credit-owner"><dt>Founder</dt><dd class="redesign-credit-name">Alfina Pristya Rahmawati</dd><dd class="redesign-credit-nim">2302110027</dd><dd class="redesign-credit-study">Pendidikan Matematika</dd></div>
       <div class="redesign-credit-programmer"><dt>Programmer</dt><dd class="redesign-credit-name">Ahmad Dany Fathin Nawwaf</dd><dd class="redesign-credit-nim">2605101063L</dd><dd class="redesign-credit-study">Teknik Informatika</dd></div>
     </dl>
+    <p class="redesign-credit-campus">${CAMPUS_NAME}</p>
+    <p class="redesign-credit-author">Dikembangkan oleh ${AUTHOR_TEXT}</p>
   </div>`;
 
 const audioIcon = (isMuted) => isMuted

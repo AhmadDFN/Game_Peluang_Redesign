@@ -214,6 +214,8 @@
 .redesign-credits .redesign-credit-name { margin: 8px 0 0; font: 400 clamp(1.25rem, 4vw, 1.8rem)/1.2 var(--font-display); overflow-wrap: anywhere; }
 .redesign-credits .redesign-credit-nim { margin: 8px 0 0; color: var(--color-gold-bright); font-weight: 700; }
 .redesign-credits .redesign-credit-study { margin: 4px 0 0; color: var(--redesign-muted); }
+.redesign-credit-campus { margin: 4px 0 0; text-align: center; color: var(--color-gold-bright); font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.redesign-credit-author { margin: 2px 0 0; text-align: center; color: var(--redesign-muted); font-size: .82rem; }
 
 .panggung-peluang #coin-gate > .page-content { max-width: 680px; height: 100%; }
 .panggung-peluang #coin-gate .coin-gate-shell {

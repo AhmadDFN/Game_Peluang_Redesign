@@ -1,6 +1,6 @@
-import { MAX_PACKAGES, GAME_MODE } from './constants.js?v=nw3';
+import { MAX_PACKAGES, GAME_MODE } from './constants.js?v=nw4';
 import { evaluateContest, isCorrectProbability, isTossOutcome, isOutcomeFor, DICE_QUIZ_QUESTIONS } from './mathEngine.js?v=nw5';
-import { SPINNER_QUIZ_QUESTIONS } from './spinner.js?v=nw4';
+import { SPINNER_QUIZ_QUESTIONS } from './spinner.js?v=nw5';
 
 const coin = (value) => value === 'A' || value === 'G';
 
