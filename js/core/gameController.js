@@ -1,4 +1,4 @@
-import { GAME_MODE, MAX_PACKAGES, SCREEN, SPLASH_DURATION_MS, maxPackagesFor } from './constants.js?v=nw4';
+import { GAME_MODE, MAX_PACKAGES, SCREEN, SPLASH_DURATION_MS, maxPackagesFor } from './constants.js?v=nw5';
 import { loadPreferences, loadProgress, savePreferences, saveProgress } from './storage.js?v=nw2';
 import { setMuted } from './audioEngine.js?v=nw3';
 import { getState, resetSession, updateState } from './gameState.js?v=nw3';

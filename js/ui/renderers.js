@@ -1,4 +1,4 @@
-import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=nw4";
+import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=nw5";
 import { QUIZ_QUESTIONS } from "../core/gameFlow.js?v=nw4";
 import { SPINNER_WAYANG } from "../core/spinner.js?v=nw5";
 import { getState, subscribe } from "../core/gameState.js?v=nw3";

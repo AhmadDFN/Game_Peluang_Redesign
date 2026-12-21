@@ -1,6 +1,6 @@
 export const GAME_TITLE = "Probify";
 export const CAMPUS_NAME = "Universitas PGRI Madiun (UNIPMA)";
-export const CAMPUS_LOGO_PATH = "./assets/images/logo-unipma.webp";
+export const CAMPUS_LOGO_PATH = "./assets/images/logo-unipma-clean.png";
 export const AUTHOR_TEXT = "Ahmad Dany Fathin Nawwaf";
 
 export const SCREEN = Object.freeze({
