@@ -1,4 +1,4 @@
-import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=nw5";
+import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=nw6";
 import { QUIZ_QUESTIONS } from "../core/gameFlow.js?v=nw4";
 import { SPINNER_WAYANG } from "../core/spinner.js?v=nw5";
 import { getState, subscribe } from "../core/gameState.js?v=nw3";
@@ -265,7 +265,7 @@ const renderFormulaBook = (state) => {
         <article><h2>Rumus peluang kejadian</h2><p class="formula">P(E) = n(E) / n(S)</p><p>n(E) banyaknya hasil yang cocok; n(S) banyaknya seluruh hasil mungkin. Misal E = tepat AG, n(E) = 1 dari n(S) = 4, maka P(E) = 1/4.</p></article>`}
     </div>
     <div class="book-footer-actions">
-      ${state.session.bookCountdownUntil && Date.now() < state.session.bookCountdownUntil ? `<p class="book-countdown" role="status">Buku wajib dibaca · lanjut dalam ${Math.max(1, Math.ceil((state.session.bookCountdownUntil - Date.now()) / 1000))} detik…</p><div class="book-countdown-number" aria-hidden="true">${Math.max(1, Math.ceil((state.session.bookCountdownUntil - Date.now()) / 1000))}</div><button class="button button-primary" type="button" disabled>Menunggu…</button>` : state.app.bookReturn === SCREEN.MODE_SELECT ? button('Pilih Mode', 'start-game', 'button-primary') : state.app.bookReturn === SCREEN.COIN_GATE ? button('Kembali ke permainan', 'go-back', 'button-primary') : button('Kembali pilih mode', 'go-back', 'button-secondary')}
+      ${state.session.bookCountdownUntil && Date.now() < state.session.bookCountdownUntil ? `<div class="book-countdown-number" role="status" aria-label="Buku wajib dibaca, lanjut dalam ${Math.max(1, Math.ceil((state.session.bookCountdownUntil - Date.now()) / 1000))} detik">${Math.max(1, Math.ceil((state.session.bookCountdownUntil - Date.now()) / 1000))}</div><button class="button button-primary" type="button" disabled>Menunggu…</button>` : state.app.bookReturn === SCREEN.MODE_SELECT ? button('Pilih Mode', 'start-game', 'button-primary') : state.app.bookReturn === SCREEN.COIN_GATE ? button('Kembali ke permainan', 'go-back', 'button-primary') : button('Kembali pilih mode', 'go-back', 'button-secondary')}
     </div>
   </div>`;
 };
@@ -275,7 +275,7 @@ const renderCredits = () => `
     ${screenHeader("credits-title", "Tentang Probify", "Kredit Game")}
     <dl class="redesign-credits">
       <div class="redesign-credit-owner"><dt>Founder</dt><dd class="redesign-credit-name">Alfina Pristya Rahmawati</dd><dd class="redesign-credit-nim">2302110027</dd><dd class="redesign-credit-study">Pendidikan Matematika</dd></div>
-      <div class="redesign-credit-programmer"><dt>Programmer</dt><dd class="redesign-credit-name">Ahmad Dany Fathin Nawwaf</dd><dd class="redesign-credit-nim">2605101063L</dd><dd class="redesign-credit-study">Teknik Informatika</dd></div>
+      <div class="redesign-credit-programmer"><dt>Programmer</dt><dd class="redesign-credit-name">Ahmad Dany Fathin Nawwaf A.md.</dd><dd class="redesign-credit-nim">2605101063L</dd><dd class="redesign-credit-study">Teknik Informatika</dd></div>
     </dl>
     <p class="redesign-credit-campus">${CAMPUS_NAME}</p>
     <p class="redesign-credit-author">Dikembangkan oleh ${AUTHOR_TEXT}</p>

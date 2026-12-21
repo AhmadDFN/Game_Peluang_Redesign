@@ -57,4 +57,4 @@ Rekomendasi: **Opsi A** dulu (perbaikan minimal, tidak mengubah alur). Opsi B da
 4. Sama untuk Level 2 (dadu) dan Level 1 (koin): setelah kuis habis, mode select tetap menunjukkan level asli.
 
 ## Catatan Kontribusi / Kredit
-Tidak ada perubahan kredit. Programmer tetap Ahmad Dany Fathin Nawwaf 2605101063L; Founder Alfina Pristya Rahmawati 2302110027.
+Tidak ada perubahan identitas Founder. Programmer tetap Ahmad Dany Fathin Nawwaf A.md. 2605101063L; Founder Alfina Pristya Rahmawati 2302110027.

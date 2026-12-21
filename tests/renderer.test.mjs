@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { getState } from '../js/core/gameState.js';
 import * as controllerState from '../js/core/gameState.js?v=nw3';
 import { initScreenManager } from '../js/ui/screenManager.js';
-import { renderAll } from '../js/ui/renderers.js?v=nw29';
+import { renderAll } from '../js/ui/renderers.js?v=nw30';
 
 test('screen manager menerima transisi dari instance state yang dipakai controller', () => {
   const screens = ['splash-unipma', 'splash-game'].map((id) => ({
@@ -63,7 +63,7 @@ test('kredit menampilkan identitas programmer dan owner dengan data yang diberik
     const state = getState();
     renderAll({ ...state, app: { ...state.app, screen: 'credits' } });
     assert.ok(target.innerHTML.indexOf('Founder') < target.innerHTML.indexOf('Programmer'));
-    for (const value of ['Ahmad Dany Fathin Nawwaf', '2605101063L', 'Teknik Informatika', 'Programmer', 'Alfina Pristya Rahmawati', '2302110027', 'Pendidikan Matematika', 'Founder', 'Universitas PGRI Madiun (UNIPMA)', 'Dikembangkan oleh']) {
+    for (const value of ['Ahmad Dany Fathin Nawwaf A.md.', '2605101063L', 'Teknik Informatika', 'Programmer', 'Alfina Pristya Rahmawati', '2302110027', 'Pendidikan Matematika', 'Founder', 'Universitas PGRI Madiun (UNIPMA)', 'Dikembangkan oleh']) {
       assert.ok(target.innerHTML.includes(value), `missing credit: ${value}`);
     }
   } finally { globalThis.document = prior; }
@@ -128,8 +128,13 @@ test('semua level dapat dimainkan langsung; kuis tetap opsional dan spinner mema
     const bookState = { ...state, app: { ...state.app, screen: 'formula-book', bookReturn: 'mode-select' }, session: { ...state.session, activeLevel: 3 } };
     renderAll(bookState);
     assert.match(targets.get('formula-book').innerHTML, /Teori Peluang Spinner/);
-    assert.match(targets.get('formula-book').innerHTML, /12 sektor/);
-    assert.match(targets.get('formula-book').innerHTML, /data-action="start-game">Pilih Mode</);
+    const countdownState = { ...state, app: { ...state.app, screen: 'formula-book', bookReturn: 'mode-select' }, session: { ...state.session, activeLevel: 3, bookCountdownUntil: Date.now() + 4000 } };
+    renderAll(countdownState);
+    const countdownMarkup = targets.get('formula-book').innerHTML;
+    assert.match(countdownMarkup, /role="status" aria-label="Buku wajib dibaca, lanjut dalam [1-5] detik">[1-5]<\/div>/);
+    assert.equal((countdownMarkup.match(/Buku wajib dibaca, lanjut dalam/g) || []).length, 1);
+    assert.equal((countdownMarkup.match(/class="book-countdown-number"/g) || []).length, 1);
+    assert.match(countdownMarkup, /12 sektor/);
     renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'learning', packageCount: 1, results: [], turn: 'A', spinnerResult: null, spinnerSpinning: false } });
     assert.match(targets.get('coin-gate').innerHTML, /Arena Spinner/);
     assert.match(targets.get('coin-gate').innerHTML, /data-spinner-wheel/);

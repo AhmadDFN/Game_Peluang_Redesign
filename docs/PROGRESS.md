@@ -4,6 +4,12 @@ Ringkasan: Level 1 sudah berjalan; Level 2 dibatasi pada satu lemparan dadu sete
 
 Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap berisi rencana/usulan, bukan fitur yang sudah disetujui.
 
+## 2026-12-21 · Revisi kredit dan countdown buku
+
+- Nama Programmer dan teks pengembang diperbarui menjadi Ahmad Dany Fathin Nawwaf A.md.
+- Countdown buku kini menampilkan satu angka besar; label status tetap tersedia untuk pembaca layar.
+- Tes renderer diperbarui untuk memeriksa nama baru dan memastikan countdown tidak terduplikasi.
+
 ## 2026-12-04 · Audit responsif mobile
 
 - Audit Chromium emulasi pada 390×844, 320×740, 740×360, dan 844×390.
