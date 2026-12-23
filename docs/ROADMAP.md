@@ -2,6 +2,10 @@
 
 Dokumen ini menjaga kesinambungan pekerjaan setelah bimbingan. Tahap yang sudah selesai dibedakan dari usulan; tahap yang menyentuh konsep atau alur permainan menunggu arahan/persetujuan sebelum implementasi.
 
+## Status serah terima 24 Desember 2026
+
+Kode saat ini mendukung sesi penuh pada tiga arena, termasuk dadu berpasangan. Pemilik menyatakan tampilan dan flow aman. Bagian keputusan dan usulan di bawah adalah riwayat; untuk status terkini lihat [SERAH_TERIMA.md](SERAH_TERIMA.md) dan [GDD](CONCEPT_GDD.md). Tidak ada perluasan fitur yang dijanjikan.
+
 ## Sumber acuan
 
 - Konsep permainan dan aturan saat ini: [`CONCEPT_GDD.md`](CONCEPT_GDD.md).
