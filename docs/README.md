@@ -2,6 +2,8 @@
 
 ## Mulai dari sini
 
+**[Catatan serah terima](SERAH_TERIMA.md)** — status penerimaan, cakupan dan batas verifikasi. GDD dan aturan aktif telah diselaraskan dengan kode. Catatan lama dipertahankan sebagai riwayat.
+
 1. [Status terkini dan catatan pengerjaan](PROGRESS.md)
 2. [Pekerjaan tersisa dan tindak lanjut](TODO.md)
 3. [Draft fase berikutnya dan keputusan bimbingan](ROADMAP.md)
