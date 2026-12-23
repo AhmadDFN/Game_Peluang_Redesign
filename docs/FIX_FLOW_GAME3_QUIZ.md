@@ -1,5 +1,9 @@
 # Analisis Bug: Kembali dari Game 3 Masuk Game Koin
 
+## Status terkini — 24 Desember 2026
+
+Perbaikan Opsi A sudah terlihat pada handler quiz-next: level disimpan sebelum reset dan dipulihkan sesudahnya. Catatan reproduksi dan rencana di bawah bersifat historis; pengujian ulang independen belum dilakukan.
+
 ## Ringkasan
 Saat menyelesaikan semua kuis di game 3 (spinner/wayang) lalu menekan tombol kembali ke mode, mode select menunjukkan **LEVEL 1** (koin), bukan LEVEL 3. Klik "Pilih Mode" tombol mode mana pun kemudian langsung memulai game koin, bukan spinner.
 
