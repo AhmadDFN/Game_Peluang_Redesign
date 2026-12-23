@@ -16,8 +16,8 @@ Roadmap dan keputusan tertunda ada di [ROADMAP.md](ROADMAP.md); progres terverif
 ## Progres dan level berikutnya
 
 - [x] Sukar dapat dijawab benar/salah; Uji Pemahaman bersifat opsional dan progresnya tidak mengunci level.
-- [x] Level 2 dapat dibuka langsung dari pilihan level; tetap memiliki satu lemparan dadu.
-- [x] Level 3: sistem permainan sama dengan Level 1 (Belajar Mandiri, Uji Pemahaman, Belajar Bergantian, Kompetisi Teman, preset kejadian 1–5, Polya) dengan roda spinner 12 wayang sebagai arena; diverifikasi browser desktop + mobile 390px.
+- [x] Level 2 dapat dibuka langsung dari pilihan level; mendukung sesi dua lemparan per paket (maksimum 3).
+- [x] Level 3: sistem permainan sama dengan Level 1 (Belajar Mandiri, Uji Pemahaman, Belajar Bergantian, Kompetisi Teman, paket kejadian 1–3, Polya) dengan roda spinner 12 wayang sebagai arena; diverifikasi browser desktop + mobile 390px.
 
 ## Pemeriksaan sebelum penyerahan
 
@@ -27,3 +27,8 @@ Roadmap dan keputusan tertunda ada di [ROADMAP.md](ROADMAP.md); progres terverif
 - [x] Semua tes Node dan pemeriksaan syntax JS selesai.
 - [ ] Lengkapi uji browser mode belajar 1/2/5 paket, teman, kompetisi, kuis opsional, reload progres, dadu, spinner, keyboard, reduced-motion, dan konsol; audit Chromium emulasi belum mencakup semua alur/perangkat.
 - [ ] Verifikasi URL produksi dan deployment; push saja belum membuktikan situs live terbarui.
+## Serah terima 24 Desember 2026
+
+- [x] Pemilik memeriksa tampilan dan flow dan menyatakan aman.
+- [x] Dokumentasi aktif diselaraskan.
+- [ ] Koreksi materi kuis spinner Sukar dan jalankan tes ulang; lihat [catatan serah terima](SERAH_TERIMA.md).
