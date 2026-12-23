@@ -1,5 +1,7 @@
 # Probify · Panggung Peluang
 
+**Arsip desain historis:** aturan gameplay aktif mengikuti [GDD](CONCEPT_GDD.md) dan [catatan serah terima](SERAH_TERIMA.md), bukan status penguncian lama di bawah.
+
 Pembaruan 2026-12-01: alur dan aturan permainan aktif telah diganti oleh [GDD terbaru](CONCEPT_GDD.md) dan [rancangan berjenjang](superpowers/specs/2026-12-01-probify-peluang-berjenjang-design.md). Catatan di bawah ini adalah riwayat desain pratinjau Fase 1, bukan spesifikasi gameplay saat ini. Menu utama kini tanpa buku; level dipilih sebelum mode; buku berilustrasi ada per level. Level 1 memiliki belajar/kompetisi/uji, Level 2 demo dadu setelah boss, dan Level 3 spinner terkunci.
 
 ## Rapih dan Responsif
