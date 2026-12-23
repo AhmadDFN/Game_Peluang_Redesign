@@ -5,7 +5,7 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?logo=javascript&logoColor=black)
-![Status](https://img.shields.io/badge/Status-Development-D4AF37)
+![Status](https://img.shields.io/badge/Status-Handover_Documentation-D4AF37)
 
 ## Tentang Probify
 
@@ -22,6 +22,18 @@ Dikembangkan dalam konteks pendidikan Universitas PGRI Madiun (UNIPMA).
 | 3 | Arena Spinner — 12 wayang | 12 | 144 | 3 |
 
 Seluruh level dapat diakses tanpa prasyarat antarlevel. Uji Pemahaman bersifat opsional.
+
+## Tujuan pembelajaran
+
+Siswa diharapkan mampu menentukan ruang sampel dan kejadian, menghitung peluang teoretis, membedakan hasil berurutan, dan menjelaskan hasil percobaan melalui empat langkah Polya.
+
+## Cara bermain
+
+1. Buka aplikasi dan pilih Mulai Bermain.
+2. Pilih arena koin, dadu, atau spinner; baca Buku Teori (jeda awal lima detik).
+3. Pilih Belajar Mandiri, Belajar Bergantian, Kompetisi Teman, atau Uji Pemahaman.
+4. Untuk mode belajar, pilih jumlah paket; setiap paket terdiri dari dua percobaan. Pembahasan Polya muncul setelah seluruh paket selesai.
+5. Untuk kompetisi, cocokkan hasil dengan target Komputer; dua seri berturut-turut memicu target baru. Untuk kuis, jawab pertanyaan dan baca umpan balik.
 
 ## Fitur utama
 
@@ -99,7 +111,7 @@ node --test
 
 Suite pengujian mencakup engine matematika, alur permainan, spinner, sesi, progres, renderer, dan animasi. Hasil pengujian terbaru perlu dikonfirmasi ulang sebelum rilis.
 
-## Status pengembangan
+## Status serah terima
 
 - [x] Identitas visual, splash screen, dan navigasi utama
 - [x] Arena koin, dadu, dan spinner
@@ -107,17 +119,18 @@ Suite pengujian mencakup engine matematika, alur permainan, spinner, sesi, progr
 - [x] Buku teori dan sistem latihan
 - [x] Mesin sesi belajar dan kompetisi
 - [x] Suite pengujian otomatis
-- [ ] Validasi menyeluruh seluruh alur permainan pada browser
+- [x] Pemeriksaan tampilan dan flow oleh pemilik proyek (dinyatakan aman)
 - [ ] Pengujian perangkat fisik dan aksesibilitas
 - [ ] Verifikasi deployment produksi
-- [ ] Finalisasi kriteria penerimaan rilis
+- [ ] Koreksi materi kuis spinner dan verifikasi ulang tes
 
-Status ini merangkum implementasi yang terlihat dalam kode dan dokumentasi, bukan sertifikasi kesiapan produksi.
+Dokumentasi disiapkan untuk serah terima akademik. Pemeriksaan pengguna tidak menggantikan pengujian independen. Lihat [catatan serah terima](docs/SERAH_TERIMA.md) untuk temuan materi dan batas verifikasi. URL produksi belum dikonfirmasi; aplikasi dapat dijalankan secara lokal.
 
 ## Dokumentasi
 
 | Dokumen | Isi |
 | --- | --- |
+| [Catatan serah terima](docs/SERAH_TERIMA.md) | Cakupan, penerimaan dan batas verifikasi |
 | [Indeks dokumentasi](docs/README.md) | Panduan membaca dokumentasi |
 | [Game Design Document](docs/CONCEPT_GDD.md) | Konsep dan rancangan permainan |
 | [Arsitektur](docs/ARCHITECTURE.md) | Modul dan alur data |
@@ -132,7 +145,12 @@ Sebagian catatan historis masih memuat aturan lama. Untuk perilaku implementasi 
 
 ## Pengembang
 
-**Ahmad Dany Fathin Nawwaf A.md.** — Programmer
+| Peran | Nama | Program studi |
+| --- | --- | --- |
+| Founder | Alfina Pristya Rahmawati | Pendidikan Matematika |
+| Programmer | Ahmad Dany Fathin Nawwaf A.md. | Teknik Informatika |
+
+Universitas PGRI Madiun (UNIPMA).
 
 [GitHub — AhmadDFN](https://github.com/AhmadDFN)
 
