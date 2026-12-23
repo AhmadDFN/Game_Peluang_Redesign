@@ -1,8 +1,14 @@
 # Probify — Catatan Progres
 
-Ringkasan: Level 1 sudah berjalan; Level 2 dibatasi pada satu lemparan dadu setelah boss; Level 3 hanya room/buku. Untuk pekerjaan terbuka lihat [`TODO.md`](TODO.md), untuk arah dan keputusan bimbingan lihat [`ROADMAP.md`](ROADMAP.md), dan untuk hasil audit mobile lihat [`mobile-audit-001.md`](mobile-audit-001.md).
+Ringkasan terkini: tiga arena memakai sistem sesi berpasangan, semua level terbuka, kuis opsional. Lihat [serah terima](SERAH_TERIMA.md) untuk status penerimaan dan temuan. Entri berikut merupakan riwayat.
 
 Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap berisi rencana/usulan, bukan fitur yang sudah disetujui.
+
+## 2026-12-24 · Finalisasi dokumentasi
+
+- Pemilik menyatakan tampilan dan flow aman.
+- GDD, aturan dan README diselaraskan dengan kode; tidak ada perubahan aplikasi atau pengujian ulang pada review ini.
+- Temuan materi spinner dicatat pada SERAH_TERIMA.md.
 
 ## 2026-12-21 · Revisi kredit dan countdown buku
 
