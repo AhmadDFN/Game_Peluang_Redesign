@@ -38,18 +38,18 @@ Pembagian kerja: "Anda" = hanya bisa dilakukan pemilik akun/identitas; "Hermes" 
 - [ ] Daftar Google Play Console akun pribadi, bayar $25 sekali seumur hidup. Butuh identitas (KTP/paspor) dan verifikasi video/telepon.
 - [ ] Siapkan email kontak yang akan tampil di listing Play Store.
 
-### 2. Aplikasi Android (Hermes, setelah akun aktif)
-- [ ] Siapkan toolchain lokal: JDK 17+, Android SDK (platform 36 + build-tools), Capacitor. JDK 11 dan tanpa SDK saat ini belum cukup.
-- [ ] Bungkus repo dengan Capacitor: `webDir` menunjuk folder statis, `appId` tetap (mis. `id.ac.unipma.probify`), nama app "Probify", target API 36.
-- [ ] Ikon launcher 512×512 + adaptive icon, splash, feature graphic 1024×500, min. 2 screenshot ponsel + 2 tablet.
-- [ ] AAB release di-build dan diuji install di emulator/perangkat; game jalan offline penuh.
-- [ ] Kunci upload disimpan aman oleh Anda (bukan di repo).
+### 2. Aplikasi Android (Hermes) — SELESAI 25 Desember 2026
+- [x] Toolchain: JDK 21, Android SDK (platform 36, build-tools 36.0.0, platform-tools) di `D:\Android`.
+- [x] Capacitor 7: `appId` `id.web.ahmaddanyfn.probify`, appName "Probify", SDK 36, `server.androidScheme: https`.
+- [x] Ikon launcher 5 density + splash + ikon 512 + feature graphic 1024×500 + 6 screenshot ponsel + 2 tablet di `store/`.
+- [x] AAB release ditandatangani: `store/probify-1.0.0-release.aab` (3,7 MB), CN=Probify, berlaku sampai 2054.
+- [x] Keystore `android/app/release.keystore` (di-gitignore); password di `~/.probify-keystore.env` — **cadangkan dua file ini, tanpa keduanya tidak bisa update app**.
+- [ ] Uji install APK debug di emulator/perangkat — emulator API 36 sedang disiapkan.
 
-### 3. Kepatuhan listing (Hermes menyiapkan, Anda mengunggah)
-- [ ] Privacy policy statis: aplikasi tidak mengumpulkan/membagikan data apa pun; disimpan di halaman publik (mis. GitHub Pages).
-- [ ] Data safety form: "No data collected".
-- [ ] Konten rating IARC: kategori Educational, semua umur.
-- [ ] Deskripsi app (id + en), kategori Education, email kontak.
+### 3. Kepatuhan listing — SIAP DIISI
+- [x] Privacy policy: `docs/PRIVACY_POLICY.md`, live di `https://ahmaddanyfn.me/privacy.html` (HTTP 200).
+- [x] Teks listing lengkap id+en, data safety, IARC, deklarasi iklan: `docs/PLAY_STORE_LISTING.md`.
+- [ ] Isi form di Play Console (Anda, panduan ada di dokumen itu).
 
 ### 4. Testing wajib sebelum produksi (Anda mengoordinasi, Hermes menyiapkan build)
 - [ ] Akun pribadi baru: closed test dengan minimal 12 tester yang opt-in selama 14 hari berturut-turut sebelum boleh mengajukan akses produksi. Kumpulkan 12 orang (teman seangkatan/keluarga), kirim tautan opt-in, ingatkan agar tidak opt-out.
