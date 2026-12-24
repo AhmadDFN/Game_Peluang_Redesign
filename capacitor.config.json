@@ -1,0 +1,8 @@
+{
+  "appId": "id.web.ahmaddanyfn.probify",
+  "appName": "Probify",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

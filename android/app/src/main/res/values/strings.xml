@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Probify</string>
+    <string name="title_activity_main">Probify</string>
+    <string name="package_name">id.web.ahmaddanyfn.probify</string>
+    <string name="custom_url_scheme">id.web.ahmaddanyfn.probify</string>
+</resources>
