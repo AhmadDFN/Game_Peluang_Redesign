@@ -27,6 +27,38 @@ Roadmap dan keputusan tertunda ada di [ROADMAP.md](ROADMAP.md); progres terverif
 - [x] Semua tes Node dan pemeriksaan syntax JS selesai.
 - [ ] Lengkapi uji browser mode belajar 1/2/5 paket, teman, kompetisi, kuis opsional, reload progres, dadu, spinner, keyboard, reduced-motion, dan konsol; audit Chromium emulasi belum mencakup semua alur/perangkat.
 - [x] Verifikasi URL produksi dan deployment: `ahmaddanyfn.me` terverifikasi 25 Desember 2026 setelah push `main` (entry script dan aset live dicek via HTTP).
+
+## Rilis Play Store (diputuskan 25 Desember 2026)
+
+Target: Probify terbit di Google Play sebagai aplikasi Android. Jalur: bungkus web app dengan Capacitor, build AAB, unggah ke Play Console. Kode game tidak berubah.
+
+Pembagian kerja: "Anda" = hanya bisa dilakukan pemilik akun/identitas; "Hermes" = bisa saya kerjakan di repo/terminal.
+
+### 1. Akun (Anda)
+- [ ] Daftar Google Play Console akun pribadi, bayar $25 sekali seumur hidup. Butuh identitas (KTP/paspor) dan verifikasi video/telepon.
+- [ ] Siapkan email kontak yang akan tampil di listing Play Store.
+
+### 2. Aplikasi Android (Hermes, setelah akun aktif)
+- [ ] Siapkan toolchain lokal: JDK 17+, Android SDK (platform 36 + build-tools), Capacitor. JDK 11 dan tanpa SDK saat ini belum cukup.
+- [ ] Bungkus repo dengan Capacitor: `webDir` menunjuk folder statis, `appId` tetap (mis. `id.ac.unipma.probify`), nama app "Probify", target API 36.
+- [ ] Ikon launcher 512×512 + adaptive icon, splash, feature graphic 1024×500, min. 2 screenshot ponsel + 2 tablet.
+- [ ] AAB release di-build dan diuji install di emulator/perangkat; game jalan offline penuh.
+- [ ] Kunci upload disimpan aman oleh Anda (bukan di repo).
+
+### 3. Kepatuhan listing (Hermes menyiapkan, Anda mengunggah)
+- [ ] Privacy policy statis: aplikasi tidak mengumpulkan/membagikan data apa pun; disimpan di halaman publik (mis. GitHub Pages).
+- [ ] Data safety form: "No data collected".
+- [ ] Konten rating IARC: kategori Educational, semua umur.
+- [ ] Deskripsi app (id + en), kategori Education, email kontak.
+
+### 4. Testing wajib sebelum produksi (Anda mengoordinasi, Hermes menyiapkan build)
+- [ ] Akun pribadi baru: closed test dengan minimal 12 tester yang opt-in selama 14 hari berturut-turut sebelum boleh mengajukan akses produksi. Kumpulkan 12 orang (teman seangkatan/keluarga), kirim tautan opt-in, ingatkan agar tidak opt-out.
+- [ ] Setelah 14 hari: ajukan production access dari Dashboard Play Console. Review biasanya ≤ 7 hari.
+- [ ] Setelah disetujui: promosikan ke Production, app terbit.
+
+Catatan: requirement 12 tester/14 hari berlaku untuk akun pribadi yang dibuat setelah 13 Nov 2023 (sumber: Play Console Help, "App testing requirements for new personal developer accounts"). Target API 36 wajib untuk app baru sejak 31 Agustus 2026.
+
+Batasan: saya tidak bisa membuat akun, bayar $25, atau tekan tombol submit di Play Console — itu harus Anda. Saya bisa menyiapkan semua artefak dan mendampingi langkah demi langkah.
 ## Serah terima 24 Desember 2026
 
 - [x] Pemilik memeriksa tampilan dan flow dan menyatakan aman.
