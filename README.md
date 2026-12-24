@@ -7,6 +7,8 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?logo=javascript&logoColor=black)
 ![Status](https://img.shields.io/badge/Status-Handover_Documentation-D4AF37)
 
+Live: <https://ahmaddanyfn.me>
+
 ## Tentang Probify
 
 Probify adalah media pembelajaran matematika interaktif berbasis web untuk membantu siswa SMA memahami teori peluang melalui percobaan, visualisasi ruang sampel, latihan, dan pembahasan hasil. Proyek ini menggabungkan pendekatan pembelajaran berbasis permainan dengan identitas visual **Panggung Peluang**, bertema Dark & Gold dan wayang.
@@ -109,7 +111,7 @@ Dengan Node.js versi modern (disarankan 22 atau lebih baru), jalankan:
 node --test
 ```
 
-Suite pengujian mencakup engine matematika, alur permainan, spinner, sesi, progres, renderer, dan animasi. Hasil pengujian terbaru perlu dikonfirmasi ulang sebelum rilis.
+Suite pengujian mencakup engine matematika, alur permainan, spinner, sesi, progres, renderer, dan animasi. Hasil terbaru: 32 tes lulus (dijalankan 25 Desember 2026 pada commit ini).
 
 ## Status serah terima
 
@@ -120,11 +122,11 @@ Suite pengujian mencakup engine matematika, alur permainan, spinner, sesi, progr
 - [x] Mesin sesi belajar dan kompetisi
 - [x] Suite pengujian otomatis
 - [x] Pemeriksaan tampilan dan flow oleh pemilik proyek (dinyatakan aman)
+- [x] Verifikasi deployment produksi (situs live `ahmaddanyfn.me` diperbarui otomatis dari push `main`, terakhir diverifikasi 25 Desember 2026)
 - [ ] Pengujian perangkat fisik dan aksesibilitas
-- [ ] Verifikasi deployment produksi
 - [ ] Koreksi materi kuis spinner dan verifikasi ulang tes
 
-Dokumentasi disiapkan untuk serah terima akademik. Pemeriksaan pengguna tidak menggantikan pengujian independen. Lihat [catatan serah terima](docs/SERAH_TERIMA.md) untuk temuan materi dan batas verifikasi. URL produksi belum dikonfirmasi; aplikasi dapat dijalankan secara lokal.
+Dokumentasi disiapkan untuk serah terima akademik. Pemeriksaan pengguna tidak menggantikan pengujian independen. Lihat [catatan serah terima](docs/SERAH_TERIMA.md) untuk temuan materi dan batas verifikasi. Aplikasi juga berjalan langsung di <https://ahmaddanyfn.me> dan secara lokal.
 
 ## Dokumentasi
 
@@ -145,10 +147,10 @@ Sebagian catatan historis masih memuat aturan lama. Untuk perilaku implementasi 
 
 ## Pengembang
 
-| Peran | Nama | Program studi |
-| --- | --- | --- |
-| Founder | Alfina Pristya Rahmawati | Pendidikan Matematika |
-| Programmer | Ahmad Dany Fathin Nawwaf A.md. | Teknik Informatika |
+| Peran | Nama | NIM | Program studi |
+| --- | --- | --- | --- |
+| Founder | Alfina Pristya Rahmawati | 2302110027 | Pendidikan Matematika |
+| Programmer | Ahmad Dany Fathin Nawwaf A.md. | 2605101063L | Teknik Informatika |
 
 Universitas PGRI Madiun (UNIPMA).
 

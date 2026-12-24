@@ -26,7 +26,7 @@ Roadmap dan keputusan tertunda ada di [ROADMAP.md](ROADMAP.md); progres terverif
 - [ ] Lengkapi audit pada perangkat fisik dan alur browser yang belum diuji; lihat batasan di [mobile-audit-001.md](mobile-audit-001.md).
 - [x] Semua tes Node dan pemeriksaan syntax JS selesai.
 - [ ] Lengkapi uji browser mode belajar 1/2/5 paket, teman, kompetisi, kuis opsional, reload progres, dadu, spinner, keyboard, reduced-motion, dan konsol; audit Chromium emulasi belum mencakup semua alur/perangkat.
-- [ ] Verifikasi URL produksi dan deployment; push saja belum membuktikan situs live terbarui.
+- [x] Verifikasi URL produksi dan deployment: `ahmaddanyfn.me` terverifikasi 25 Desember 2026 setelah push `main` (entry script dan aset live dicek via HTTP).
 ## Serah terima 24 Desember 2026
 
 - [x] Pemilik memeriksa tampilan dan flow dan menyatakan aman.
