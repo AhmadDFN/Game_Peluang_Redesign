@@ -327,6 +327,16 @@ const init = () => {
   setMuted(preferences.isMuted);
   updateState((state) => ({ ...state, progress: loadProgress(), app: { ...state.app, isMuted: preferences.isMuted } }));
   initScreenManager(); initRenderers(); initInputHandlers(handleAction); initCoinTilt();
+  // Tombol back hardware Android: tutup modal dulu, lalu kembali ke layar sebelumnya.
+  // Di layar utama (tanpa riwayat) biarkan default Capacitor agar aplikasi keluar.
+  const capacitor = window.Capacitor;
+  if (capacitor?.Listeners?.addListener) {
+    capacitor.Listeners.addListener('backButton', ({ canGoBack }) => {
+      if (!canGoBack) return;
+      document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
+      handleAction('go-back');
+    });
+  }
   document.addEventListener('change', (event) => {
     const select = event.target.closest('[data-guess-select]');
     if (!select || !select.value) return;

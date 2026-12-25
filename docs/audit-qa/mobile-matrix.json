@@ -1,0 +1,2426 @@
+{
+  "devices": [
+    {
+      "name": "Android-Small-360x640",
+      "w": 360,
+      "h": 640
+    },
+    {
+      "name": "Android-360x740",
+      "w": 360,
+      "h": 740
+    },
+    {
+      "name": "Android-360x800",
+      "w": 360,
+      "h": 800
+    },
+    {
+      "name": "Android-390x844",
+      "w": 390,
+      "h": 844
+    },
+    {
+      "name": "Pixel7-412x915",
+      "w": 412,
+      "h": 915
+    },
+    {
+      "name": "GalaxyS20-412x915",
+      "w": 412,
+      "h": 915
+    },
+    {
+      "name": "Android-Large-430x932",
+      "w": 430,
+      "h": 932
+    },
+    {
+      "name": "Android-Land-740x360",
+      "w": 740,
+      "h": 360
+    },
+    {
+      "name": "Android-Land-915x412",
+      "w": 915,
+      "h": 412
+    },
+    {
+      "name": "Tablet-600x960",
+      "w": 600,
+      "h": 960
+    },
+    {
+      "name": "Tablet-800x1280",
+      "w": 800,
+      "h": 1280
+    },
+    {
+      "name": "Tablet-Land-1280x800",
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "name": "Fold-Outer-280x653",
+      "w": 280,
+      "h": 653
+    },
+    {
+      "name": "Fold-Inner-717x841",
+      "w": 717,
+      "h": 841
+    },
+    {
+      "name": "iPhoneSE-375x667",
+      "w": 375,
+      "h": 667
+    },
+    {
+      "name": "iPhone14ProMax-430x932",
+      "w": 430,
+      "h": 932
+    }
+  ],
+  "summary": {
+    "Android-Small-360x640": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "Android-360x740": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "Android-360x800": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "Android-390x844": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "Pixel7-412x915": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "GalaxyS20-412x915": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "Android-Large-430x932": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "Android-Land-740x360": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "Android-Land-915x412": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "Tablet-600x960": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "Tablet-800x1280": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "Tablet-Land-1280x800": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "Fold-Outer-280x653": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "Fold-Inner-717x841": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "iPhoneSE-375x667": {
+      "PASS": 23,
+      "FAIL": 0
+    },
+    "iPhone14ProMax-430x932": {
+      "PASS": 23,
+      "FAIL": 0
+    }
+  },
+  "results": [
+    {
+      "device": "Android-Small-360x640",
+      "name": "load",
+      "status": "PASS",
+      "detail": "360x640"
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Android-Small-360x640",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "Android-360x740",
+      "name": "load",
+      "status": "PASS",
+      "detail": "360x740"
+    },
+    {
+      "device": "Android-360x740",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x740",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x740",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x740",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x740",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x740",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x740",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x740",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x740",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x740",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x740",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x740",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x740",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x740",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Android-360x740",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Android-360x740",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x740",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x740",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x740",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Android-360x740",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x740",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Android-360x740",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "Android-360x800",
+      "name": "load",
+      "status": "PASS",
+      "detail": "360x800"
+    },
+    {
+      "device": "Android-360x800",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x800",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x800",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x800",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x800",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x800",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x800",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x800",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x800",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x800",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x800",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x800",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x800",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x800",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Android-360x800",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Android-360x800",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x800",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-360x800",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x800",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Android-360x800",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-360x800",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Android-360x800",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "Android-390x844",
+      "name": "load",
+      "status": "PASS",
+      "detail": "390x844"
+    },
+    {
+      "device": "Android-390x844",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-390x844",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-390x844",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-390x844",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-390x844",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-390x844",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-390x844",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-390x844",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-390x844",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-390x844",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-390x844",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-390x844",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-390x844",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-390x844",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Android-390x844",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Android-390x844",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-390x844",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-390x844",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-390x844",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Android-390x844",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-390x844",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Android-390x844",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "load",
+      "status": "PASS",
+      "detail": "412x915"
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Pixel7-412x915",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "load",
+      "status": "PASS",
+      "detail": "412x915"
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "load",
+      "status": "PASS",
+      "detail": "430x932"
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Android-Large-430x932",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "load",
+      "status": "PASS",
+      "detail": "740x360"
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Android-Land-740x360",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "load",
+      "status": "PASS",
+      "detail": "915x412"
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Android-Land-915x412",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "load",
+      "status": "PASS",
+      "detail": "600x960"
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Tablet-600x960",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "load",
+      "status": "PASS",
+      "detail": "800x1280"
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Tablet-800x1280",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "load",
+      "status": "PASS",
+      "detail": "1280x800"
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "load",
+      "status": "PASS",
+      "detail": "280x653"
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "load",
+      "status": "PASS",
+      "detail": "717x841"
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "load",
+      "status": "PASS",
+      "detail": "375x667"
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "load",
+      "status": "PASS",
+      "detail": "430x932"
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "splash-visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "skip-to-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "mainmenu-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "levelselect-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "levelselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "book-open-after-level",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "book-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "book-to-mode-select",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "modeselect-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "quiz-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "quiz-arena-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "quiz-dialog-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "quiz-dialog-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "quiz-wrong-feedback",
+      "status": "PASS",
+      "detail": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar. Perbaiki jawaban l"
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "quiz-correct-feedback",
+      "status": "PASS",
+      "detail": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "credits-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "credits-no-overflow-x",
+      "status": "PASS",
+      "detail": "sx=0"
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "credits-back-mainmenu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "touch-targets-44px",
+      "status": "PASS",
+      "detail": "small=[]"
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "solo-arena-open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "mute-label",
+      "status": "PASS",
+      "detail": "Bisukan suara"
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "name": "mute-touch-target",
+      "status": "PASS",
+      "detail": "46x46"
+    }
+  ],
+  "console": [
+    {
+      "device": "Android-Small-360x640",
+      "errors": []
+    },
+    {
+      "device": "Android-360x740",
+      "errors": []
+    },
+    {
+      "device": "Android-360x800",
+      "errors": []
+    },
+    {
+      "device": "Android-390x844",
+      "errors": []
+    },
+    {
+      "device": "Pixel7-412x915",
+      "errors": []
+    },
+    {
+      "device": "GalaxyS20-412x915",
+      "errors": []
+    },
+    {
+      "device": "Android-Large-430x932",
+      "errors": []
+    },
+    {
+      "device": "Android-Land-740x360",
+      "errors": []
+    },
+    {
+      "device": "Android-Land-915x412",
+      "errors": []
+    },
+    {
+      "device": "Tablet-600x960",
+      "errors": []
+    },
+    {
+      "device": "Tablet-800x1280",
+      "errors": []
+    },
+    {
+      "device": "Tablet-Land-1280x800",
+      "errors": []
+    },
+    {
+      "device": "Fold-Outer-280x653",
+      "errors": []
+    },
+    {
+      "device": "Fold-Inner-717x841",
+      "errors": []
+    },
+    {
+      "device": "iPhoneSE-375x667",
+      "errors": []
+    },
+    {
+      "device": "iPhone14ProMax-430x932",
+      "errors": []
+    }
+  ]
+}
