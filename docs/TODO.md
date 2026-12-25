@@ -42,7 +42,7 @@ Pembagian kerja: "Anda" = hanya bisa dilakukan pemilik akun/identitas; "Hermes" 
 - [x] Toolchain: JDK 21, Android SDK (platform 36, build-tools 36.0.0, platform-tools) di `D:\Android`.
 - [x] Capacitor 7: `appId` `id.web.ahmaddanyfn.probify`, appName "Probify", SDK 36, `server.androidScheme: https`.
 - [x] Ikon launcher 5 density + splash + ikon 512 + feature graphic 1024×500 + 6 screenshot ponsel + 2 tablet di `store/`.
-- [x] AAB release ditandatangani: `store/probify-1.0.0-release.aab` (3,7 MB), CN=Probify, berlaku sampai 2054.
+- [x] AAB release ditandatangani: `store/probify-1.0.1-release.aab` (3,7 MB, versionCode 2, versi 1.0.1), CN=Probify, berlaku sampai 2054.
 - [x] Keystore `android/app/release.keystore` (di-gitignore); password di `~/.probify-keystore.env` — **cadangkan dua file ini, tanpa keduanya tidak bisa update app**.
 - [ ] Uji install APK debug di emulator/perangkat — emulator API 36 sedang disiapkan.
 
