@@ -1,12 +1,12 @@
 import { GAME_MODE, MAX_PACKAGES, SCREEN, SPLASH_DURATION_MS, maxPackagesFor } from './constants.js?v=nw6';
 import { loadPreferences, loadProgress, savePreferences, saveProgress } from './storage.js?v=nw2';
-import { setMuted } from './audioEngine.js?v=nw3';
-import { getState, resetSession, updateState } from './gameState.js?v=nw3';
-import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, quizQuestionsFor, submitQuizAnswer } from './gameFlow.js?v=nw4';
-import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=nw5';
-import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw5';
-import { initInputHandlers } from '../ui/inputHandlers.js?v=nw2';
-import { initRenderers } from '../ui/renderers.js?v=nw30';
+import { setMuted } from './audioEngine.js?v=nw4';
+import { getState, resetSession, updateState } from './gameState.js?v=nw4';
+import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, quizQuestionsFor, submitQuizAnswer } from './gameFlow.js?v=nw5';
+import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=nw6';
+import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw6';
+import { initInputHandlers } from '../ui/inputHandlers.js?v=nw3';
+import { initRenderers } from '../ui/renderers.js?v=nw31';
 import { initScreenManager } from '../ui/screenManager.js?v=nw3';
 import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw2';
 
@@ -109,10 +109,12 @@ const showQuizQuestion = () => {
   const feedback = getState().session.quizFeedback;
   dialog.querySelector('[data-question]').textContent = question.question;
   dialog.querySelector('[data-quiz-feedback]').textContent = feedback ? `${feedback.correct ? 'Benar!' : 'Belum tepat.'} Jawaban: ${question.answer}. ${question.reason}` : '';
-  dialog.querySelector('[data-quiz-next]').hidden = !feedback;
+  const nextButton = dialog.querySelector('[data-quiz-next]');
+  nextButton.hidden = !feedback;
+  nextButton.textContent = 'Lanjut';
   if (!feedback) dialog.querySelector('input').value = '';
   dialog.showModal();
-  (feedback ? dialog.querySelector('[data-quiz-next]') : dialog.querySelector('input')).focus();
+  (feedback ? nextButton : dialog.querySelector('input')).focus();
 };
 
 function playCoin(fromSystem = false) {
@@ -197,13 +199,21 @@ const animateDiceToss = (result, onComplete) => {
 
 const submitQuiz = () => {
   const dialog = document.getElementById('quiz-dialog');
-  if (!dialog.open || getState().session.quizFeedback) return;
+  if (!dialog.open) return;
+  const session = getState().session;
+  const feedback = dialog.querySelector('[data-quiz-feedback]');
+  // Jawaban benar mengunci dialog; jawaban salah boleh dicoba ulang.
+  if (session.quizFeedback?.correct) return;
+  if (session.quizFeedback) {
+    updateSession((state) => ({ ...state, session: { ...state.session, quizFeedback: null } }));
+    feedback.textContent = '';
+  }
   const answer = dialog.querySelector('input').value;
-  if (!answer.trim()) { dialog.querySelector('[data-quiz-feedback]').textContent = 'Isi jawaban terlebih dahulu.'; return; }
-  const result = submitQuizAnswer(getState().progress, getState().session.quizLevel, answer, quizQuestionsFor(getState().session.activeLevel));
+  if (!answer.trim()) { feedback.textContent = 'Isi jawaban terlebih dahulu.'; return; }
+  const result = submitQuizAnswer(getState().progress, session.quizLevel, answer, quizQuestionsFor(session.activeLevel));
   saveProgress(result.progress);
-  updateState((state) => ({ ...state, progress: result.progress, session: { ...state.session, quizFeedback: result } }));
-  dialog.querySelector('[data-quiz-feedback]').textContent = `${result.correct ? 'Benar!' : 'Belum tepat.'} Jawaban: ${result.question.answer}. ${result.question.reason}`;
+  updateState((state) => ({ ...state, progress: result.progress, session: { ...state.session, quizFeedback: result, quizCorrect: (state.session.quizCorrect || 0) + (result.correct ? 1 : 0) } }));
+  feedback.textContent = `${result.correct ? 'Benar!' : 'Belum tepat.'} Jawaban: ${result.question.answer}. ${result.question.reason}${result.correct ? '' : ' Perbaiki jawaban lalu periksa lagi.'}`;
   dialog.querySelector('[data-quiz-next]').hidden = false;
   dialog.querySelector('[data-quiz-next]').focus();
 };
@@ -216,6 +226,7 @@ const handleAction = (action) => {
     }
     return goBack();
   }
+  if (action === 'skip-splash') return skipSplash();
   if (action === 'go-level-select') return goTo(SCREEN.LEVEL_SELECT);
   if (action === 'go-credits') return goTo(SCREEN.CREDITS);
   if (action === 'show-level-info') return document.getElementById('level-info')?.showModal();
@@ -249,7 +260,7 @@ const handleAction = (action) => {
   if (action === 'select-mode-solo') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_SOLO, friendMode: null })); return startGame(); }
   if (action === 'select-mode-friends') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_FRIENDS, friendMode: 'learn' })); return startGame(); }
   if (action === 'select-mode-contest') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_FRIENDS, friendMode: 'contest' })); return startGame(); }
-  if (action === 'select-mode-quiz') { updateSession((s) => ({ ...s, mode: GAME_MODE.QUIZ, friendMode: null })); return startGame(); }
+  if (action === 'select-mode-quiz') { updateSession((s) => ({ ...s, mode: GAME_MODE.QUIZ, friendMode: null, quizCorrect: 0, quizSummaryShown: false })); return startGame(); }
   if (action === 'inspect-coin') {
     if (busy) return;
     const coin = document.querySelector('[data-coin]');
@@ -270,25 +281,46 @@ const handleAction = (action) => {
   if (action === 'toss-coin') return playCoin();
   if (action === 'open-quiz-question' && getState().session.phase === 'question') return showQuizQuestion();
   if (action === 'quiz-next') {
-    document.getElementById('quiz-dialog').close();
+    const dialog = document.getElementById('quiz-dialog');
     const questions = quizQuestionsFor(getState().session.activeLevel);
     const next = Object.keys(questions).find((level) => !getState().progress.quizCompleted.includes(level));
-    if (!next) {
-      const finishedLevel = getState().session.activeLevel;
-      resetSession();
-      updateSession((s) => ({ ...s, activeLevel: finishedLevel }));
-      return goTo(SCREEN.MODE_SELECT, 'back');
+    if (next) {
+      dialog.close();
+      return updateSession((s) => ({ ...s, quizLevel: next, quizFeedback: null, guess: null, results: [], phase: 'guess' }));
     }
-    return updateSession((s) => ({ ...s, quizLevel: next, quizFeedback: null, guess: null, results: [], phase: 'guess' }));
+    if (!getState().session.quizSummaryShown) {
+      const total = Object.keys(questions).length;
+      const correct = getState().session.quizCorrect || 0;
+      updateSession((s) => ({ ...s, quizSummaryShown: true }));
+      dialog.querySelector('[data-question]').textContent = 'Ringkasan Uji Pemahaman';
+      dialog.querySelector('[data-quiz-feedback]').textContent = `Semua tingkat selesai. Jawaban benar ${correct} dari ${total} tingkat. Klik tombol di bawah untuk kembali ke Pilih Mode.`;
+      dialog.querySelector('[data-quiz-next]').textContent = 'Kembali ke Pilih Mode';
+      dialog.querySelector('[data-quiz-next]').focus();
+      return;
+    }
+    dialog.close();
+    const finishedLevel = getState().session.activeLevel;
+    resetSession();
+    updateSession((s) => ({ ...s, activeLevel: finishedLevel }));
+    return goTo(SCREEN.MODE_SELECT, 'back');
   }
   if (action === 'contest-replay') { updateSession((s) => ({ ...s, ...startContest() })); return window.setTimeout(() => playCoin(true), 120); }
 };
 
-const startSplash = () => window.setTimeout(() => {
-  if (getState().app.screen !== SCREEN.SPLASH_UNIPMA) return;
-  goTo(SCREEN.SPLASH_GAME);
-  window.setTimeout(() => { if (getState().app.screen === SCREEN.SPLASH_GAME) goTo(SCREEN.MAIN_MENU); }, SPLASH_DURATION_MS);
-}, SPLASH_DURATION_MS);
+const advanceSplash = () => {
+  const screen = getState().app.screen;
+  if (screen === SCREEN.SPLASH_UNIPMA) {
+    goTo(SCREEN.SPLASH_GAME);
+    window.setTimeout(advanceSplash, SPLASH_DURATION_MS);
+    return;
+  }
+  if (screen === SCREEN.SPLASH_GAME) goTo(SCREEN.MAIN_MENU);
+};
+
+// Klik/Enter pada layar splash mempercepat dua tahap splash sekaligus.
+const skipSplash = () => { advanceSplash(); advanceSplash(); };
+
+const startSplash = () => window.setTimeout(advanceSplash, SPLASH_DURATION_MS);
 
 const init = () => {
   const preferences = loadPreferences();
@@ -307,8 +339,19 @@ const init = () => {
   const session = getState().session;
   if (getState().app.screen === SCREEN.COIN_GATE && session.phase === 'question' && !session.quizFeedback) goBack();
 });
+  const quizInput = quizDialog.querySelector('input');
+  quizInput.addEventListener('input', () => {
+    // Mengetik jawaban baru membuka kesempatan periksa ulang setelah jawaban salah.
+    if (!getState().session.quizFeedback || getState().session.quizFeedback.correct) return;
+    updateSession((state) => ({ ...state, session: { ...state.session, quizFeedback: null } }));
+    quizDialog.querySelector('[data-quiz-feedback]').textContent = '';
+  });
 document.getElementById('quiz-form').addEventListener('submit', (event) => { event.preventDefault(); submitQuiz(); });
-  window.addEventListener('beforeunload', () => savePreferences({ isMuted: getState().app.isMuted }));
+  window.addEventListener('beforeunload', (event) => {
+    if (getState().session.phase === 'idle') return;
+    event.preventDefault();
+    event.returnValue = '';
+  });
   startSplash();
 };
 

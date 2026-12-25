@@ -4,9 +4,9 @@ export const isTossOutcome = (value, max = 12) => face(value) || (Number.isInteg
 export const outcomeMaxFor = (activeLevel) => activeLevel === 2 ? 6 : activeLevel === 3 ? 12 : 2;
 // Rentang hasil per level: koin A/G, dadu 1–6, spinner 0–11.
 export const isOutcomeFor = (activeLevel, value) => activeLevel === 2
-  ? Number.isInteger(value) && value >= 1 && value <= 6
+  ? Number.isInteger(value) && value >= 1 && value <= outcomeMaxFor(2)
   : activeLevel === 3
-    ? Number.isInteger(value) && value >= 0 && value < 12
+    ? Number.isInteger(value) && value >= 0 && value < outcomeMaxFor(3)
     : face(value);
 
 export function sampleSpace(count) {

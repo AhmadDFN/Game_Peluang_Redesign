@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SPINNER_WAYANG, drawSpinner, explainSpinnerGuess, explainSpinnerPair } from '../js/core/spinner.js';
+import { SPINNER_WAYANG, SPINNER_QUIZ_QUESTIONS, drawSpinner, explainSpinnerGuess, explainSpinnerPair } from '../js/core/spinner.js';
+import { isCorrectProbability } from '../js/core/mathEngine.js';
 
 test('spinner memiliki 12 wayang placeholder unik dan satu sumber data', () => {
   assert.equal(SPINNER_WAYANG.length, 12);
@@ -26,4 +27,12 @@ test('dua putaran berurutan memakai ruang sampel 144 dan satu titik sampel', () 
   assert.equal(explainSpinnerPair(3, 10).matchingSamples[0], 'W4-W11');
   assert.throws(() => explainSpinnerPair(0, 12), RangeError);
   assert.throws(() => explainSpinnerPair('1', 2), RangeError);
+});
+
+test('soal spinner "wayang yang sama dua kali" dihitung 12 dari 144 pasangan', () => {
+  const q = SPINNER_QUIZ_QUESTIONS.sukar;
+  assert.equal(q.answer, '1/12');
+  assert.equal(isCorrectProbability('1/12', q.numerator, q.denominator), true);
+  assert.equal(isCorrectProbability('12/144', q.numerator, q.denominator), true);
+  assert.equal(isCorrectProbability('1/144', q.numerator, q.denominator), false);
 });

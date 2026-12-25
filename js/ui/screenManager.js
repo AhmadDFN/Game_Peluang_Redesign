@@ -1,4 +1,4 @@
-import { getState, subscribe } from "../core/gameState.js?v=nw3";
+import { getState, subscribe } from "../core/gameState.js?v=nw4";
 
 let currentScreen = null;
 let transitionTimer = null;

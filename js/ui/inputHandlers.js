@@ -1,4 +1,4 @@
-import { playClick, playHover } from "../core/audioEngine.js?v=nw3";
+import { playClick, playHover } from "../core/audioEngine.js?v=nw4";
 
 export const initInputHandlers = (handler) => {
   document.addEventListener("pointerover", (event) => {
@@ -15,6 +15,11 @@ export const initInputHandlers = (handler) => {
     if (event.key === "Escape") {
       if (document.querySelector("dialog[open]")) return;
       event.preventDefault(); handler("go-back");
+      return;
+    }
+    const onSplash = document.querySelector('[data-screen="splash-unipma"].is-active, [data-screen="splash-game"].is-active');
+    if (onSplash && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault(); handler("skip-splash");
     }
   });
 };

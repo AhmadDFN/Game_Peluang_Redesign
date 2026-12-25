@@ -4,7 +4,8 @@
 .probify-emblem { width: clamp(7rem, 20vw, 10rem); filter: drop-shadow(0 0 1.5rem rgba(212, 175, 55, 0.26)); }
 .hero-grid > .hero-brand { display: grid; justify-items: center; gap: var(--space-3); }
 .hero-brand .probify-emblem { width: clamp(7rem, 18vw, 9rem); }
-.splash-skip { margin-top: var(--space-6); }
+.splash-skip { margin-top: var(--space-6); color: var(--color-text-muted); font-size: var(--font-size-xs); letter-spacing: 0.08em; }
+.splash-screen[data-action] { cursor: pointer; }
 .splash-skip-corner { position: absolute; top: var(--space-5); right: var(--space-5); z-index: var(--z-header); min-height: 2.25rem; padding: 0.45rem 0.8rem; font-size: var(--font-size-xs); }
 .splash-institution { color: var(--color-text-muted); font-size: var(--font-size-xs); letter-spacing: 0.16em; line-height: 1.8; text-align: center; text-transform: uppercase; }
 .splash-institution p { margin: 0; }

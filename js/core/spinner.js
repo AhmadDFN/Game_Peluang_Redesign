@@ -36,5 +36,5 @@ export const explainSpinnerPair = (first, second) => {
 export const SPINNER_QUIZ_QUESTIONS = Object.freeze({
   mudah: { question: 'Berapa peluang Abimanyu muncul dalam satu putaran?', numerator: 1, denominator: 12, answer: '1/12', reason: 'n(S) = 12 sektor; Abimanyu menempati satu sektor.' },
   normal: { question: 'Berapa peluang muncul salah satu dari lima Pandawa?', numerator: 5, denominator: 12, answer: '5/12', reason: 'Pandawa: Yudhistira, Bima, Arjuna, Nakula, Sadewa — lima sektor dari dua belas → 5/12.' },
-  sukar: { question: 'Berapa peluang wayang yang sama muncul dua kali berturut-turut?', numerator: 1, denominator: 144, answer: '1/144', reason: 'Dua putaran: n(S) = 12 × 12 = 144; hanya satu pasangan yang cocok.' }
+  sukar: { question: 'Berapa peluang wayang yang sama muncul dua kali berturut-turut?', numerator: 12, denominator: 144, answer: '1/12', reason: 'n(S) = 12 × 12 = 144 pasangan; pasangan kembar ada 12 (W1W1 … W12W12) → 12/144 = 1/12.' }
 });

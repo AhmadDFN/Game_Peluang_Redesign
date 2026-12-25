@@ -67,13 +67,16 @@ test('kuis spinner memakai bank soal sendiri dengan penilaian peluang', () => {
   assert.equal(submitQuizAnswer(progress, 'mudah', '1/2', quizQuestionsFor(3)).correct, false);
 });
 
-test('jawaban kuis tidak dinilai dari kecocokan dugaan dan kesalahan tetap selesai', () => {
+test('jawaban salah tidak menuntaskan tingkat dan boleh dicoba ulang', () => {
   assert.deepEqual(Object.keys(QUIZ_QUESTIONS), ['mudah', 'normal', 'sukar']);
   const progress = { quizCompleted: ['mudah', 'normal'], bossPassed: false };
-  const result = submitQuizAnswer(progress, 'sukar', '1/2');
-  assert.equal(result.correct, false);
-  assert.deepEqual(result.progress.quizCompleted, ['mudah', 'normal', 'sukar']);
-  assert.equal(submitQuizAnswer(progress, 'sukar', '0').correct, true);
+  const wrong = submitQuizAnswer(progress, 'sukar', '1/2');
+  assert.equal(wrong.correct, false);
+  assert.deepEqual(wrong.progress.quizCompleted, ['mudah', 'normal']);
+  assert.equal(submitQuizAnswer(progress, 'sukar', '1/2').progress.quizCompleted.includes('sukar'), false);
+  const fixed = submitQuizAnswer(progress, 'sukar', '0');
+  assert.equal(fixed.correct, true);
+  assert.deepEqual(fixed.progress.quizCompleted, ['mudah', 'normal', 'sukar']);
   for (const level of [1, 2, 3]) {
     assert.equal(submitQuizAnswer({ quizCompleted: [] }, 'mudah', '0.5').correct, true, `Level ${level} harus dapat dimainkan tanpa prasyarat kuis`);
   }

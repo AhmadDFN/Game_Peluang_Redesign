@@ -1,0 +1,161 @@
+{
+ "results": [
+  {
+   "name": "Splash UNIPMA \u2192 game \u2192 menu",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": "total \u00b14 dtk, tanpa console error"
+  },
+  {
+   "name": "Menu \u2192 Kredit",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Dialog info level buka/tutup (Escape)",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Level 1 \u2192 buku teori (countdown 5 dtk) \u2192 pilih mode",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Mode Belajar Mandiri",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Belajar Mandiri: lempar koin \u2192 Polya",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Refresh di tengah permainan",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": "kembali ke splash, tidak crash"
+  },
+  {
+   "name": "Kuis: input kosong diblokir",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": "required attr"
+  },
+  {
+   "name": "Kuis: jawaban salah (abc) \u2192 feedback",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar"
+  },
+  {
+   "name": "Kuis: jawaban benar (1/2) \u2192 feedback",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+  },
+  {
+   "name": "Kuis: tombol Lanjut muncul setelah benar",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Spam click 8x pada Lempar Koin",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": "cek uncaught"
+  },
+  {
+   "name": "Tidak ada horizontal overflow",
+   "viewport": "desktop",
+   "status": "PASS",
+   "note": "{\"sw\": 1280, \"cw\": 1280}"
+  },
+  {
+   "name": "Splash UNIPMA \u2192 game \u2192 menu",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": "total \u00b14 dtk, tanpa console error"
+  },
+  {
+   "name": "Menu \u2192 Kredit",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Dialog info level buka/tutup (Escape)",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Level 1 \u2192 buku teori (countdown 5 dtk) \u2192 pilih mode",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Mode Belajar Mandiri",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Belajar Mandiri: lempar koin \u2192 Polya",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Refresh di tengah permainan",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": "kembali ke splash, tidak crash"
+  },
+  {
+   "name": "Kuis: input kosong diblokir",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": "required attr"
+  },
+  {
+   "name": "Kuis: jawaban salah (abc) \u2192 feedback",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": "Belum tepat. Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar"
+  },
+  {
+   "name": "Kuis: jawaban benar (1/2) \u2192 feedback",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": "Benar! Jawaban: 1/2. S={A,G}; satu hasil adalah Gambar."
+  },
+  {
+   "name": "Kuis: tombol Lanjut muncul setelah benar",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Spam click 8x pada Lempar Koin",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": "cek uncaught"
+  },
+  {
+   "name": "Tidak ada horizontal overflow",
+   "viewport": "mobile",
+   "status": "PASS",
+   "note": "{\"sw\": 390, \"cw\": 390}"
+  }
+ ],
+ "events": []
+}

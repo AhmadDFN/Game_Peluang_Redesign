@@ -1,6 +1,6 @@
 import { MAX_PACKAGES, GAME_MODE } from './constants.js?v=nw6';
-import { evaluateContest, isCorrectProbability, isTossOutcome, isOutcomeFor, DICE_QUIZ_QUESTIONS } from './mathEngine.js?v=nw5';
-import { SPINNER_QUIZ_QUESTIONS } from './spinner.js?v=nw5';
+import { evaluateContest, isCorrectProbability, isTossOutcome, isOutcomeFor, DICE_QUIZ_QUESTIONS } from './mathEngine.js?v=nw6';
+import { SPINNER_QUIZ_QUESTIONS } from './spinner.js?v=nw6';
 
 const coin = (value) => value === 'A' || value === 'G';
 
@@ -49,7 +49,9 @@ export function submitQuizAnswer(progress, level, answer, questions = QUIZ_QUEST
   const levels = Object.keys(questions);
   if (levels.slice(0, levels.indexOf(level)).some((required) => !progress.quizCompleted.includes(required))) throw new Error('Selesaikan tingkat sebelumnya.');
   const question = questions[level];
-  return { correct: isCorrectProbability(answer, question.numerator, question.denominator), question,
-    progress: { ...progress, quizCompleted: levels.filter((item) => progress.quizCompleted.includes(item) || item === level) } };
+  const correct = isCorrectProbability(answer, question.numerator, question.denominator);
+  // Tingkat baru tuntas setelah jawaban benar; jawaban salah boleh dicoba ulang.
+  return { correct, question,
+    progress: { ...progress, quizCompleted: correct ? levels.filter((item) => progress.quizCompleted.includes(item) || item === level) : [...progress.quizCompleted] } };
 }
 

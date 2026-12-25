@@ -1,7 +1,7 @@
 import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=nw6";
-import { QUIZ_QUESTIONS } from "../core/gameFlow.js?v=nw4";
-import { SPINNER_WAYANG } from "../core/spinner.js?v=nw5";
-import { getState, subscribe } from "../core/gameState.js?v=nw3";
+import { QUIZ_QUESTIONS } from "../core/gameFlow.js?v=nw5";
+import { SPINNER_WAYANG } from "../core/spinner.js?v=nw6";
+import { getState, subscribe } from "../core/gameState.js?v=nw4";
 
 const wayangImgSrc = (index) => `./assets/images/wayang/w${String(index + 1).padStart(2, '0')}.webp?v=nw1`;
 const wayangImage = (index, name, className = 'wayang-art-img') =>
@@ -290,7 +290,6 @@ const formatOutcome = (value, session) => session.activeLevel === 3 ? SPINNER_WA
 const renderLearningPanel = (state) => {
   const session = state.session;
   const fmt = (value) => formatOutcome(value, session);
-  if (session.mode === 'quiz') return '';
   if (session.mode !== 'quiz' && session.friendMode !== 'contest' && (session.phase === 'learning' || session.phase === 'polya')) {
     const { results } = session;
     return `<div class="learning-history-float" aria-label="Riwayat hasil lemparan">
@@ -300,7 +299,7 @@ const renderLearningPanel = (state) => {
   }
   if (session.phase === 'guess' || session.phase === 'quiz-ready' || session.phase === 'question') return `<section class="learning-panel" aria-live="polite">
     <h2>Uji Pemahaman · ${session.quizLevel || 'Mudah'}</h2>
-    ${session.phase === 'guess' ? `<p>Duga hasil sebelum ${spinnerLevel(session) ? 'memutar' : diceLevel(session) ? 'lempar dadu' : 'melempar'}. Dugaan tidak dinilai.</p>${spinnerLevel(session) ? spinnerGuessSelect(session) : guessLabels(session).map((label, i) => button(label, i === 0 ? 'guess-A' : 'guess-G')).join('')}` : `<p>Dugaan: ${spinnerLevel(session) ? (session.guess === null ? '—' : SPINNER_WAYANG[session.guess].name) : isNumberLevel(session) ? (session.guess === 'A' ? 'Ganjil' : 'Genap') : (session.guess === 'A' ? 'Angka' : 'Gambar')}. ${session.phase === 'question' ? 'Jawab pertanyaan pada pop-up.' : ` ${spinnerLevel(session) ? 'Putar spinner' : diceLevel(state.session) ? 'Lempar dadu' : 'Lempar koin'} untuk melihat hasil.`}</p>${session.phase === 'question' ? button('Lihat pertanyaan', 'open-quiz-question') : ''}`}
+    ${session.phase === 'guess' ? `<p>Duga hasil sebelum ${spinnerLevel(session) ? 'memutar' : diceLevel(session) ? 'lempar dadu' : 'melempar'}. Dugaan tidak dinilai.</p>` : `<p>Dugaan: ${spinnerLevel(session) ? (session.guess === null ? '—' : SPINNER_WAYANG[session.guess].name) : isNumberLevel(session) ? (session.guess === 'A' ? 'Ganjil' : 'Genap') : (session.guess === 'A' ? 'Angka' : 'Gambar')}. ${session.phase === 'question' ? 'Jawab pertanyaan pada pop-up.' : ` ${spinnerLevel(session) ? 'Putar spinner' : diceLevel(state.session) ? 'Lempar dadu' : 'Lempar koin'} untuk melihat hasil.`}${guessActualNote(session)}</p>`}
   </section>`;
   if (session.friendMode === 'contest') {
     const { target, a, b, tieCount, winner, history } = session.contest;
@@ -353,7 +352,27 @@ const spinnerGuessSelect = (session) => `<select class="spinner-guess-select" da
     <option value="" ${session.guess === null ? 'selected' : ''} disabled>Pilih wayang…</option>
     ${SPINNER_WAYANG.map((wayang, index) => `<option value="${index}" ${session.guess === index ? 'selected' : ''}>${wayang.name}</option>`).join('')}
   </select>`;
-const guessLabels = (session) => isNumberLevel(session) ? ['Duga Ganjil', 'Duga Genap'] : ['Duga Angka (A)', 'Duga Gambar (G)'];
+// Dugaan tidak mengubah skor; teks ini hanya membandingkan dugaan dengan hasil lemparan.
+const guessActualNote = (session) => {
+  if (session.mode !== GAME_MODE.QUIZ || session.guess === null || session.guess === undefined || session.phase !== 'question') return '';
+  const result = session.results?.[0];
+  if (result === null || result === undefined) return '';
+  let guessText, actualText, matches;
+  if (spinnerLevel(session)) {
+    guessText = SPINNER_WAYANG[session.guess]?.name ?? '—';
+    actualText = SPINNER_WAYANG[result]?.name ?? '—';
+    matches = session.guess === result;
+  } else if (diceLevel(session)) {
+    guessText = session.guess === 'A' ? 'Ganjil' : 'Genap';
+    actualText = `mata ${result} (${result % 2 ? 'ganjil' : 'genap'})`;
+    matches = (session.guess === 'A') === (result % 2 === 1);
+  } else {
+    guessText = session.guess === 'A' ? 'Angka' : 'Gambar';
+    actualText = result === 'A' ? 'Angka' : 'Gambar';
+    matches = session.guess === result;
+  }
+  return ` Hasil: ${actualText}; dugaan ${guessText} ${matches ? 'sesuai' : 'tidak sesuai'} (tidak dinilai).`;
+};
 const diceLevel = (session) => session.activeLevel === 2;
 const renderCoinGate = (state) => `<div class="coin-gate-shell ${spinnerLevel(state.session) ? 'is-spinner-level' : ''}">
   <header class="coin-gate-header">
@@ -383,7 +402,7 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell ${spinnerLevel(st
     <button class="button button-secondary button-icon-only" type="button" data-action="go-formula-book" aria-label="Buka buku teori" title="Buka buku teori">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
     </button>
-    ${state.session.hintOpen ? `<p class="learning-hint">${spinnerLevel(state.session) ? 'Spinner punya dua belas sektor sama besar: S = {W1, …, W12}, n(S) = 12. Jika E adalah satu wayang, n(E) = 1. Maka P(E) = 1/12.' : diceLevel(state.session) ? 'Dadu punya enam sisi: S = {1, 2, 3, 4, 5, 6}, n(S) = 6. Jika E adalah satu mata, n(E) = 1. Maka P(E) = 1/6.' : 'Koin punya dua sisi: S = {A, G}, n(S) = 2. Jika E adalah muncul Angka, n(E) = 1. Maka P(E) = n(E)/n(S) = 1/2.'}</p>` : ''}
+    ${state.session.hintOpen ? `<p class="learning-hint">${spinnerLevel(state.session) ? 'Spinner punya dua belas sektor sama besar: S = {W1, …, W12}, n(S) = 12. Jika E adalah satu wayang, n(E) = 1. Maka P(E) = 1/12.' : diceLevel(state.session) ? 'Dadu dimainkan dua lemparan berpasangan: S = {(1,1), …, (6,6)}, n(S) = 6 × 6 = 36. Jika E satu pasangan tertentu, n(E) = 1, maka P(E) = 1/36.' : 'Koin punya dua sisi: S = {A, G}, n(S) = 2. Jika E adalah muncul Angka, n(E) = 1. Maka P(E) = n(E)/n(S) = 1/2.'}</p>` : ''}
   </div>
 
   <div class="coin-arena kelir-stage ${spinnerLevel(state.session) ? 'spinner-arena-stage' : diceLevel(state.session) ? 'dice-arena-stage' : ''}" data-coin-arena>
@@ -417,7 +436,7 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell ${spinnerLevel(st
 
     <div class="arena-controls-float ${canTossCoin(state.session) || state.session.phase === 'polya' || (state.session.mode === 'quiz' && (state.session.phase === 'guess' || state.session.phase === 'quiz-ready' || state.session.phase === 'question')) ? '' : 'is-audio-only'} ${!spinnerLevel(state.session) && state.session.mode === 'quiz' && state.session.phase === 'guess' ? 'has-guess' : ''}">
       ${canTossCoin(state.session) ? button(spinnerLevel(state.session) ? 'Putar Spinner' : diceLevel(state.session) ? 'Lempar Dadu' : 'Lempar Koin', 'toss-coin', 'button-primary') : state.session.phase === 'polya' ? button('Pembuktian', 'reopen-polya', 'button-primary') : state.session.mode === 'quiz' && state.session.phase === 'guess' ? (spinnerLevel(state.session) ? spinnerGuessSelect(state.session) : isNumberLevel(state.session) ? `${button('Duga Ganjil', 'guess-A', 'button-primary')}${button('Duga Genap', 'guess-G', 'button-primary')}` : `${button('Duga A', 'guess-A', 'button-primary')}${button('Duga G', 'guess-G', 'button-primary')}`) : state.session.mode === 'quiz' && state.session.phase === 'question' ? button('Pertanyaan', 'open-quiz-question', 'button-primary') : ''}
-      <button class="button button-secondary redesign-audio" type="button" data-action="toggle-mute" aria-label="Bisukan suara" aria-pressed="${state.app.isMuted}">${audioIcon(state.app.isMuted)}</button>
+      <button class="button button-secondary redesign-audio" type="button" data-action="toggle-mute" aria-label="${state.app.isMuted ? 'Aktifkan suara' : 'Bisukan suara'}" aria-pressed="${state.app.isMuted}">${audioIcon(state.app.isMuted)}</button>
     </div>
   </div>
   ${renderLearningPanel(state)}
@@ -431,7 +450,7 @@ const renderCoinGate = (state) => `<div class="coin-gate-shell ${spinnerLevel(st
           <ol><li><strong>Memahami masalah:</strong> E adalah tepat urutan ${item.outcome} yang baru muncul.</li>
           <li><strong>Menyusun rencana:</strong> S = {${item.nS === 144 ? 'W1W1, …, W12W12' : item.nS === 36 ? '11, 12, …, 66' : item.nS === 4 ? 'AA, AG, GA, GG' : 'seluruh hasil mungkin'}}; cocok: {${item.matchingSamples.join(', ')}}.</li>
           <li><strong>Melaksanakan rencana:</strong> n(E) = ${item.nE}, n(S) = ${item.nS}; P(E) = n(E)/n(S) = ${item.fraction} = ${item.percentage}%.</li>
-          <li><strong>Memeriksa kembali:</strong> ${item.outcome} satu titik sampel; urutan lain tetap mungkin, tetapi bukan E.</li></ol></article>`).join('') : ''}
+          <li><strong>Memeriksa kembali:</strong> ${item.nS === 144 ? 'dua belas sektor dikali dua belas menghasilkan 144 pasangan sama mungkin; satu di antaranya adalah E, sehingga P(E) = 1/144.' : `${item.outcome} adalah satu titik sampel dari ${item.nS}; hasil lain tetap mungkin, tetapi bukan E.`}</li></ol></article>`).join('') : ''}
       </div>
     </div>` : ''}
   </div>`;
