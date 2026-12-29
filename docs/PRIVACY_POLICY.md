@@ -13,13 +13,13 @@ Probify tidak mengumpulkan, menyimpan, membagikan, atau menjual data pribadi pen
 Aplikasi menyimpan data berikut di penyimpanan lokal perangkat (localStorage / WebView), hanya untuk membuat game berfungsi:
 
 - Preferensi suara (aktif/nonaktif).
-- Riwayat hasil kuis dan progres belajar.
+- Riwayat kegiatan dan progres belajar. Riwayat bisa dihapus dari layar Riwayat Belajar.
 
 Data ini tidak dikirim ke mana pun, tidak dapat diakses oleh pengembang, dan hilang jika aplikasi dihapus atau data aplikasi dibersihkan.
 
 ## Izin
 
-Aplikasi tidak meminta izin apa pun: tidak kamera, tidak mikrofon, tidak lokasi, tidak kontak.
+Aplikasi hanya memakai izin getar, yang bisa dimatikan di layar Riwayat Belajar. Aplikasi tidak meminta izin lain: tidak kamera, tidak mikrofon, tidak lokasi, tidak kontak.
 
 ## Anak-anak
 

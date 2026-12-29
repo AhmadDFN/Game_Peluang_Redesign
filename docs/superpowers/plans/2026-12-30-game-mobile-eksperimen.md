@@ -27,22 +27,22 @@
 ### Task 1: Mesin eksperimen
 **Files:** Create `js/core/experiment.js`; Test `tests/experiment.test.mjs`
 **Produces:** `MAX_TRIALS`, `EXPERIMENT_EVENTS[level] → [{id,label,numerator,denominator,matches}]`, `runTrials(level, results, count, random) → results[]`, `summarize(results, event) → {n,count,value}`, `frequencySeries(results, event, maxPoints=120) → [{n,value}]`, `yMaxFor(series, event) → number`
-- [ ] Tes gagal, implementasi, tes lulus, commit
+- [x] Tes gagal, implementasi, tes lulus, commit
 
 ### Task 2: Progres, bintang, riwayat
 **Files:** Create `js/core/progress.js`; Modify `js/core/storage.js`, `js/core/gameState.js`; Test `tests/stars.test.mjs`, `tests/progress.test.mjs`, `tests/session.test.mjs`
 **Produces:** `progress = {quizByLevel, learned:number[], trials:{1,2,3}, history:[{id,at,level,kind,detail}]}`, `starsFor(progress, level) → {learn,experiment,quiz,total}`, `markLearned(progress, level)`, `recordTrials(progress, level, n)`, `recordHistory(progress, entry)`, `clearHistory(progress)`
-- [ ] Tes gagal, implementasi, tes lulus, commit
+- [x] Tes gagal, implementasi, tes lulus, commit
 
 ### Task 3: Getaran
 **Files:** Create `js/core/haptics.js`; Modify `storage.js`, `AndroidManifest.xml`; Test `tests/haptics.test.mjs`
 **Produces:** `setVibration(on)`, `vibrateLanding(nav, reducedMotion) → boolean`; preferensi `isVibrationOn` (default true)
-- [ ] Tes gagal, implementasi, tes lulus, commit
+- [x] Tes gagal, implementasi, tes lulus, commit
 
 ### Task 4: Layar dan alur
 **Files:** Modify `renderers.js`, `gameController.js`, `constants.js`, `index.html`, `css/redesign.css`; Create `css/experiment.css`, `js/ui/chart.js`; Test `tests/renderer.test.mjs`, `tests/chart.test.mjs`
 **Produces:** `SCREEN.EXPERIMENT='experiment'`, `SCREEN.HISTORY='history'`; `frequencyChart(series, event, n) → string SVG`; `nearestPoint(series, n)`
-- [ ] Tes gagal, implementasi, tes lulus, commit
+- [x] Tes gagal, implementasi, tes lulus, commit
 
 ### Task 5: Verifikasi dan dokumen
 - [ ] Uji ketuk dan 10 ukuran layar; perbarui README, ARCHITECTURE, kebijakan privasi; reviewer; push branch

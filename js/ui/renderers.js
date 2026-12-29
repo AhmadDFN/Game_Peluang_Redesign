@@ -1,6 +1,10 @@
 import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=r110";
 import { lastOutcome } from "../core/gameFlow.js?v=r110";
 import { SPINNER_WAYANG } from "../core/spinner.js?v=r110";
+import { EXPERIMENT_EVENTS, MAX_TRIALS, frequencySeries, summarize } from "../core/experiment.js?v=r110";
+import { starsFor } from "../core/progress.js?v=r110";
+import { frequencyChart } from "./chart.js?v=r110";
+import { escapeHtml, formatNumber, formatPercent } from "./format.js?v=r110";
 import { getState, subscribe } from "../core/gameState.js?v=r110";
 
 const wayangImage = (index, className = 'wayang-art-img') =>
@@ -13,6 +17,9 @@ const ICONS = {
   eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
   book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
   bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1v.2h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/>',
+  table: '<path d="M3 5h18v14H3zM3 10h18M3 15h18M10 5v14"/>',
+  chart: '<path d="M4 4v16h16M7 15l4-5 3 3 5-7"/>',
+  reset: '<path d="M4 4v6h6M4.5 10A8 8 0 1 1 4 14"/>',
   sound: '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>',
   muted: '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>'
 };
@@ -184,11 +191,11 @@ const renderMainMenu = () => `
   <div class="redesign-home">
     <div class="redesign-masthead">
       <div class="redesign-brand">${probifyLogo()} <span>${GAME_TITLE}</span></div>
-      <span class="redesign-kicker">Teori Peluang · SMA</span>
+      <span class="redesign-kicker">UNIPMA</span>
     </div>
     <div class="redesign-hero">
       <div class="redesign-intro">
-        <p class="redesign-kicker">Probability + Simplify</p>
+        <p class="redesign-kicker">Teori Peluang · SMA</p>
         <h1 id="main-menu-title" tabindex="-1">Panggung <em>Peluang</em></h1>
         <p>Lempar koin, dadu, dan putar spinner wayang untuk memahami ruang sampel dan peluang.</p>
       </div>
@@ -198,43 +205,60 @@ const renderMainMenu = () => `
         <div class="redesign-medal redesign-medal-g">${coinSideSvg("back", "home")}</div>
         <div class="redesign-medal redesign-medal-a">${coinSideSvg("front", "home")}</div>
       </div>
-      <div class="redesign-home-actions">${button("Mulai Bermain", "go-level-select", "button-primary")}</div>
     </div>
-    <div class="redesign-footer"><span>${CAMPUS_NAME}</span>${button("Kredit", "go-credits", "button-quiet")}</div>
+    <div class="redesign-home-actions">
+      <div class="redesign-home-links">${button("Riwayat Belajar", "go-history")}${button("Kredit", "go-credits")}</div>
+      ${button("Mulai Bermain", "go-level-select", "button-primary")}
+    </div>
   </div>`;
 
-const modeCard = (action, title, description, primary = false) => `
-  <button class="choice-card ${primary ? 'is-primary' : ''}" type="button" data-action="${action}">
-    <span class="choice-text"><strong>${title}</strong><span>${description}</span></span>${icon(ICONS.next)}
+const starMark = (earned) => `<span class="star ${earned ? 'is-earned' : ''}" aria-hidden="true">${earned ? '★' : '☆'}</span>`;
+const starRow = (progress, level) => {
+  const stars = starsFor(progress, level);
+  return `<span class="star-row" role="img" aria-label="${stars.total} dari 3 bintang">${[stars.learn, stars.experiment, stars.quiz].map(starMark).join('')}</span>`;
+};
+
+const modeCard = (action, title, description, earned) => `
+  <button class="choice-card" type="button" data-action="${action}">
+    <span class="choice-text"><strong>${title}</strong><span>${description}</span></span>
+    ${earned === undefined ? '' : `<span class="star-row" role="img" aria-label="${earned ? 'Bintang sudah didapat' : 'Bintang belum didapat'}">${starMark(earned)}</span>`}${icon(ICONS.next)}
   </button>`;
 
-const renderModeSelect = (state) => {
-  const { session } = state;
-  const text = textFor(session);
+const PENDING_TITLE = { solo: 'Belajar Mandiri', friends: 'Belajar Bergantian' };
+const renderPackageSheet = (session) => {
   const limit = maxPackagesFor(session.activeLevel);
   const count = Math.min(session.packageCount, limit);
-  return `<div class="screen-flow">
-    ${screenHeader('mode-select-title', `Level ${session.activeLevel || 1} · ${text.arena}`, 'Pilih Mode')}
-    ${button(`${icon(ICONS.book)} Buku Teori ${text.book}`, 'go-formula-book')}
-    <h2 class="section-title">Belajar</h2>
-    <div class="count-stepper" role="group" aria-labelledby="count-label">
-      <div><strong id="count-label">Jumlah paket</strong><span>1 paket = dua ${text.trial} · maksimum ${limit}</span></div>
-      <div class="stepper-controls">
-        <button class="btn-icon" type="button" data-action="count-dec" aria-label="Kurangi jumlah paket" ${count <= 1 ? 'aria-disabled="true"' : ''}>−</button>
-        <output aria-live="polite" data-package-count>${count}</output>
-        <button class="btn-icon" type="button" data-action="count-inc" aria-label="Tambah jumlah paket" ${count >= limit ? 'aria-disabled="true"' : ''}>+</button>
+  return `<div class="sheet-backdrop" data-action="close-sheet" data-action-self>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <h2 id="sheet-title">${PENDING_TITLE[session.pendingMode]}</h2>
+      <div class="count-stepper" role="group" aria-labelledby="count-label">
+        <div><strong id="count-label">Jumlah paket</strong><span>1 paket = dua ${textFor(session).trial} · maksimum ${limit}</span></div>
+        <div class="stepper-controls">
+          <button class="btn-icon" type="button" data-action="count-dec" aria-label="Kurangi jumlah paket" ${count <= 1 ? 'aria-disabled="true"' : ''}>−</button>
+          <output aria-live="polite" data-package-count>${count}</output>
+          <button class="btn-icon" type="button" data-action="count-inc" aria-label="Tambah jumlah paket" ${count >= limit ? 'aria-disabled="true"' : ''}>+</button>
+        </div>
       </div>
-    </div>
-    <div class="choice-grid">
-      ${modeCard('select-mode-solo', 'Belajar Mandiri', 'Bergantian dengan Komputer, lalu pembuktian Polya.', true)}
-      ${modeCard('select-mode-friends', 'Belajar Bergantian', 'Dua pemain bergantian di satu perangkat.')}
-    </div>
-    <h2 class="section-title">Tantangan</h2>
-    <div class="choice-grid">
-      ${modeCard('select-mode-contest', 'Kompetisi Teman', 'Siapa yang hasilnya sama dengan target?')}
-      ${modeCard('select-mode-quiz', 'Uji Pemahaman', 'Tiga soal, dari mudah sampai sukar.')}
+      <div class="sheet-actions">${button('Batal', 'close-sheet')}${button('Mulai', 'start-learning', 'button-primary')}</div>
     </div>
   </div>`;
+};
+
+const renderModeSelect = ({ session, progress }) => {
+  const level = session.activeLevel || 1;
+  const text = textFor(session);
+  const stars = starsFor(progress, level);
+  return `<div class="screen-flow" ${session.pendingMode ? 'inert' : ''}>
+    ${screenHeader('mode-select-title', `Level ${level} · ${text.arena}`, 'Pilih Mode', iconButton('book', 'go-formula-book', `Buku Teori ${text.book}`))}
+    <div class="choice-grid">
+      ${modeCard('select-mode-solo', 'Belajar Mandiri', 'Bergantian dengan Komputer.', stars.learn)}
+      ${modeCard('select-mode-friends', 'Belajar Bergantian', 'Dua pemain, satu perangkat.', stars.learn)}
+      ${modeCard('select-mode-experiment', 'Eksperimen Frekuensi', 'Coba sampai ribuan kali, lihat grafiknya.', stars.experiment)}
+      ${modeCard('select-mode-quiz', 'Uji Pemahaman', 'Tiga soal, mudah sampai sukar.', stars.quiz)}
+      ${modeCard('select-mode-contest', 'Kompetisi Teman', 'Siapa yang mendapat target?')}
+    </div>
+  </div>
+  ${session.pendingMode ? renderPackageSheet(session) : ''}`;
 };
 
 const dieLevelSvg = () => `<svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="16" fill="#131A2A" stroke="#D4AF37" stroke-width="4"/><g fill="#F5D061"><circle cx="31" cy="31" r="7"/><circle cx="69" cy="31" r="7"/><circle cx="50" cy="50" r="7"/><circle cx="31" cy="69" r="7"/><circle cx="69" cy="69" r="7"/></g></svg>`;
@@ -247,21 +271,21 @@ const spinnerLevelSvg = () => {
   return `<svg viewBox="0 0 100 100">${Array.from({ length: 12 }, (_, index) => wedge(index)).join('')}<circle cx="50" cy="50" r="9" fill="#131A2A" stroke="#F5D061" stroke-width="3"/></svg>`;
 };
 
-const levelCard = (level, art, description) => `
+const levelCard = (level, art, description, progress) => `
   <button class="choice-card level-card" type="button" data-action="select-level-${level}">
     <span class="level-art" aria-hidden="true">${art}</span>
-    <span class="choice-text"><span class="redesign-kicker">Level ${level}</span><strong>${LEVEL_TEXT[level].arena}</strong><span>${description}</span></span>
+    <span class="choice-text"><span class="redesign-kicker">Level ${level}</span><strong>${LEVEL_TEXT[level].arena}</strong><span>${description}</span>${starRow(progress, level)}</span>
     ${icon(ICONS.next)}
   </button>`;
 
-const renderLevelSelect = () => `
+const renderLevelSelect = ({ progress }) => `
   <div class="screen-flow">
     ${screenHeader("level-select-title", "Langkah 1 dari 2", "Pilih Level",
       '<button class="btn-icon" type="button" data-action="show-level-info" aria-label="Buka petunjuk level" aria-haspopup="dialog">?</button>')}
     <div class="level-list">
-      ${levelCard(1, coinSideSvg("front", "level"), 'Kenali sisi Angka dan Gambar lewat lemparan koin.')}
-      ${levelCard(2, dieLevelSvg(), 'Dua lemparan dadu berurutan, 36 kemungkinan hasil.')}
-      ${levelCard(3, spinnerLevelSvg(), 'Putar dua belas wayang; peluang tiap wayang 1/12.')}
+      ${levelCard(1, coinSideSvg("front", "level"), 'Kenali sisi Angka dan Gambar lewat lemparan koin.', progress)}
+      ${levelCard(2, dieLevelSvg(), 'Dua lemparan dadu berurutan, 36 kemungkinan hasil.', progress)}
+      ${levelCard(3, spinnerLevelSvg(), 'Putar dua belas wayang; peluang tiap wayang 1/12.', progress)}
     </div>
   </div>`;
 
@@ -281,7 +305,7 @@ const BOOK_PAGES = {
 const renderBookFooter = ({ app, session }) => {
   const remaining = Math.ceil(((session.bookCountdownUntil ?? 0) - Date.now()) / 1000);
   if (remaining > 0) return `<button class="button button-primary" type="button" data-action="leave-book" aria-disabled="true">Baca dulu… <span class="book-countdown-number" role="status" aria-label="Buku wajib dibaca, lanjut dalam ${remaining} detik">${remaining}</span></button>`;
-  const label = app.bookReturn === SCREEN.COIN_GATE ? 'Kembali ke permainan' : app.bookIntro ? 'Lanjut Pilih Mode' : 'Kembali ke Pilih Mode';
+  const label = app.bookReturn !== SCREEN.MODE_SELECT ? 'Kembali ke permainan' : app.bookIntro ? 'Lanjut Pilih Mode' : 'Kembali ke Pilih Mode';
   return button(label, 'leave-book', 'button-primary');
 };
 
@@ -354,7 +378,7 @@ const arenaMessage = (session) => {
   const { target, tieCount, winner, history } = session.contest;
   switch (session.phase) {
     case 'learning': return session.turn === 'A' ? 'Giliran Pemain A.' : `Giliran ${opponentName(session)}.`;
-    case 'polya': return `Semua ${text.trial} selesai. Pelajari pembuktiannya.`;
+    case 'polya': return `Semua ${text.trial} selesai. ${session.newStar ? '★ Bintang Belajar didapat!' : 'Pelajari pembuktiannya.'}`;
     case 'target': return history.length ? 'Dua kali seri. Komputer mengundi target baru…' : 'Komputer sedang mengundi target…';
     case 'contest-a': return `${tieCount ? `Seri ${tieCount} dari 2. ` : ''}Giliran Pemain A: dapatkan ${outcomeName(target, session)}!`;
     case 'contest-b': return `Giliran Pemain B: dapatkan ${outcomeName(target, session)}!`;
@@ -475,7 +499,68 @@ const renderCoinGate = ({ session, app }) => {
   ${session.polyaOpen ? renderPolyaModal(session) : ''}`;
 };
 
+// ─── Eksperimen Frekuensi: memakai kerangka arena yang sama ───────────────────
+export const experimentData = ({ activeLevel, experiment }) => {
+  const events = EXPERIMENT_EVENTS[activeLevel || 1];
+  const event = events.find((item) => item.id === experiment.event) ?? events[0];
+  return { events, event, total: experiment.results.length, series: frequencySeries(experiment.results, event) };
+};
+
+const experimentTable = ({ results, checkpoints }, event) => `<div class="experiment-table" tabindex="0" role="region" aria-label="Tabel frekuensi relatif">
+  <table><thead><tr><th scope="col">Percobaan</th><th scope="col">Muncul</th><th scope="col">Frekuensi relatif</th></tr></thead>
+  <tbody>${checkpoints.map((n) => { const part = summarize(results.slice(0, n), event); return `<tr><td>${formatNumber(n)}</td><td>${formatNumber(part.count)}</td><td>${formatPercent(part.value)}</td></tr>`; }).join('') || '<tr><td colspan="3">Belum ada percobaan.</td></tr>'}</tbody></table></div>`;
+
+const experimentMessage = (session, event, summary) => {
+  if (session.newStar) return '★ Bintang Eksperimen didapat!';
+  if (!summary.n) return `Menurutmu, seberapa sering ${escapeHtml(event.label)} muncul?`;
+  const gap = Math.abs(summary.value - event.numerator / event.denominator) * 100;
+  return `Selisih ${gap.toFixed(1).replace('.', ',')} poin persen dari peluang teoretis. ${summary.n < 1000 ? 'Tambah percobaan!' : 'Makin banyak percobaan, garis makin stabil.'}`;
+};
+
+const renderExperiment = ({ session }) => {
+  const { experiment } = session;
+  const { events, event, total, series } = experimentData(session);
+  const summary = summarize(experiment.results, event);
+  const theory = event.numerator / event.denominator;
+  const full = total >= MAX_TRIALS ? 'aria-disabled="true"' : '';
+  return `<div class="arena-layout">
+    ${screenHeader('experiment-title', `Level ${session.activeLevel || 1} · ${textFor(session).book}`, 'Eksperimen',
+      `${iconButton(experiment.table ? 'chart' : 'table', 'toggle-experiment-table', experiment.table ? 'Tampilkan grafik' : 'Tampilkan tabel')}${iconButton('reset', 'reset-experiment', 'Ulang dari nol', total ? '' : 'aria-disabled="true"')}`)}
+    <div class="arena-tools">
+      <div class="event-picker" role="group" aria-label="Pilih kejadian">${events.map((item) => button(escapeHtml(item.label), `experiment-event-${item.id}`, 'event-chip', `aria-pressed="${item === event}"`)).join('')}</div>
+    </div>
+    <div class="scoreboard is-contest" role="group" aria-label="Ringkasan percobaan">
+      <div class="score-card"><h2>Muncul</h2><p>${formatNumber(summary.count)} dari ${formatNumber(total)}</p></div>
+      <div class="score-card is-active"><h2>Frekuensi relatif</h2><p>${summary.value === null ? '—' : formatPercent(summary.value)}</p></div>
+      <div class="score-target"><h2>Teoretis</h2><p>${event.numerator}/${event.denominator} = ${formatPercent(theory)}</p></div>
+    </div>
+    <div class="coin-arena is-chart">
+      ${experiment.table ? experimentTable(experiment, event) : `<p class="chart-legend"><span class="key-line">Frekuensi relatif</span><span class="key-reference">Peluang teoretis</span></p>
+      <div class="chart-frame">${frequencyChart(series, event, total)}</div>
+      <p class="chart-readout" data-chart-readout></p>`}
+    </div>
+    <p class="arena-message" role="status">${experimentMessage(session, event, summary)}</p>
+    <div class="arena-controls">${[10, 100, 1000].map((count) => button(`${formatNumber(count)}×`, `run-${count}`, 'button-primary', full)).join('')}</div>
+  </div>`;
+};
+
+// ─── Riwayat ──────────────────────────────────────────────────────────────────
+const HISTORY_TITLE = { belajar: 'Belajar', kompetisi: 'Kompetisi Teman', kuis: 'Uji Pemahaman', eksperimen: 'Eksperimen' };
+const historyDate = (at) => new Date(at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+
+const renderHistory = ({ app, progress }) => `<div class="screen-flow">
+    ${screenHeader('history-title', 'Tersimpan di perangkat ini', 'Riwayat Belajar')}
+    ${progress.history.length ? `<ol class="history-list">${progress.history.map((entry) => `<li><strong>${LEVEL_TEXT[entry.level].arena} · ${HISTORY_TITLE[entry.kind]}</strong><span>${escapeHtml(entry.detail)}</span><time>${historyDate(entry.at)}</time></li>`).join('')}</ol>`
+      : '<p class="empty-state">Belum ada kegiatan. Selesaikan satu sesi belajar, kuis, kompetisi, atau eksperimen.</p>'}
+    <div class="history-settings">
+      <button class="choice-card" type="button" role="switch" aria-checked="${app.isVibrationOn !== false}" data-action="toggle-vibration"><span class="choice-text"><strong>Getaran</strong><span>Bergetar saat koin, dadu, atau spinner berhenti.</span></span><span class="switch" aria-hidden="true"></span></button>
+      ${progress.history.length ? button('Hapus riwayat', 'ask-clear-history') : ''}
+    </div>
+  </div>`;
+
 const VIEWS = {
+  [SCREEN.EXPERIMENT]: renderExperiment,
+  [SCREEN.HISTORY]: renderHistory,
   [SCREEN.MAIN_MENU]: renderMainMenu,
   [SCREEN.MODE_SELECT]: renderModeSelect,
   [SCREEN.LEVEL_SELECT]: renderLevelSelect,

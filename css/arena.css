@@ -9,7 +9,7 @@
   min-height: 100%;
 }
 /* Tinggi pasti dibutuhkan agar alat peraga dapat mengikuti sisa ruang. */
-#coin-gate .page-content { display: grid; }
+#coin-gate .page-content, #experiment .page-content { display: grid; }
 .arena-layout > .app-header { grid-area: header; }
 
 .arena-tools { grid-area: tools; display: flex; align-items: center; gap: 6px; }
@@ -161,7 +161,7 @@
 
 /* Ponsel mendatar: arena di kiri, informasi dan tombol di kanan. */
 @media (orientation: landscape) and (max-height: 540px) {
-  #coin-gate .page-content { max-width: 1000px; }
+  #coin-gate .page-content, #experiment .page-content { max-width: 1000px; }
   .arena-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr) auto; grid-template-areas: "arena header" "arena tools" "arena score" "arena message" "arena controls"; gap: 8px 16px; }
   .coin-arena { min-height: 240px; }
   .app-header h1 { font-size: 1.35rem; }

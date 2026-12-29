@@ -6,8 +6,8 @@ const createSession = () => ({
   phase: "idle", results: [], turn: "A", tossIndex: 0, tossing: false,
   polyaOpen: false, hintOpen: false, guess: null, quizLevel: null, quizFeedback: null, quizAttempts: 0, quizAsked: 0, quizCorrect: 0, quizSummaryShown: false, bookCountdownUntil: null,
   contest: { target: null, a: null, b: null, tieCount: 0, winner: null, history: [] },
-  tossResult: null, pendingMode: null,
-  experiment: { event: null, results: [], checkpoints: [] }
+  tossResult: null, pendingMode: null, newStar: false,
+  experiment: { id: 0, event: null, results: [], checkpoints: [], table: false }
 });
 const createInitialState = () => ({
   app: { screen: SCREEN.SPLASH_UNIPMA, splashStartedAt: Date.now(), isMuted: false, isVibrationOn: true },
