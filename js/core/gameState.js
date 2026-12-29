@@ -1,15 +1,17 @@
-import { SCREEN } from "./constants.js?v=r102";
+import { SCREEN } from "./constants.js?v=r110";
+import { emptyProgress } from "./storage.js?v=r110";
 
 const createSession = () => ({
   activeLevel: null, mode: null, friendMode: null, packageCount: 1,
   phase: "idle", results: [], turn: "A", tossIndex: 0, tossing: false,
   polyaOpen: false, hintOpen: false, guess: null, quizLevel: null, quizFeedback: null, quizAttempts: 0, quizAsked: 0, quizCorrect: 0, quizSummaryShown: false, bookCountdownUntil: null,
   contest: { target: null, a: null, b: null, tieCount: 0, winner: null, history: [] },
-  tossResult: null
+  tossResult: null, pendingMode: null,
+  experiment: { event: null, results: [], checkpoints: [] }
 });
 const createInitialState = () => ({
-  app: { screen: SCREEN.SPLASH_UNIPMA, splashStartedAt: Date.now(), isMuted: false },
-  session: createSession(), progress: { quizByLevel: { 1: [], 2: [], 3: [] } }
+  app: { screen: SCREEN.SPLASH_UNIPMA, splashStartedAt: Date.now(), isMuted: false, isVibrationOn: true },
+  session: createSession(), progress: emptyProgress()
 });
 
 let state = createInitialState();

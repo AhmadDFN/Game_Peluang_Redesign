@@ -1,7 +1,7 @@
-import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=r102";
-import { lastOutcome } from "../core/gameFlow.js?v=r102";
-import { SPINNER_WAYANG } from "../core/spinner.js?v=r102";
-import { getState, subscribe } from "../core/gameState.js?v=r102";
+import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=r110";
+import { lastOutcome } from "../core/gameFlow.js?v=r110";
+import { SPINNER_WAYANG } from "../core/spinner.js?v=r110";
+import { getState, subscribe } from "../core/gameState.js?v=r110";
 
 const wayangImage = (index, className = 'wayang-art-img') =>
   `<img class="${className}" src="./assets/images/wayang/w${String(index + 1).padStart(2, '0')}.webp?v=nw1" alt="${SPINNER_WAYANG[index].name}" decoding="async">`;

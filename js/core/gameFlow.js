@@ -1,6 +1,6 @@
-import { MAX_PACKAGES, GAME_MODE } from './constants.js?v=r102';
-import { evaluateContest, isCorrectProbability, isOutcomeFor, DICE_QUIZ_QUESTIONS } from './mathEngine.js?v=r102';
-import { SPINNER_QUIZ_QUESTIONS } from './spinner.js?v=r102';
+import { MAX_PACKAGES, GAME_MODE } from './constants.js?v=r110';
+import { evaluateContest, isCorrectProbability, isOutcomeFor, DICE_QUIZ_QUESTIONS } from './mathEngine.js?v=r110';
+import { SPINNER_QUIZ_QUESTIONS } from './spinner.js?v=r110';
 
 export function startLearning(packageCount, mode, maxPackages = MAX_PACKAGES) {
   const limit = Number.isInteger(maxPackages) && maxPackages > 0 ? Math.min(maxPackages, MAX_PACKAGES) : MAX_PACKAGES;

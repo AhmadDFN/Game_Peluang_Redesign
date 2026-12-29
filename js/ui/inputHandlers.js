@@ -1,4 +1,4 @@
-import { playClick, playHover } from "../core/audioEngine.js?v=r102";
+import { playClick, playHover } from "../core/audioEngine.js?v=r110";
 
 export const initInputHandlers = (handler) => {
   document.addEventListener("pointerover", (event) => {
