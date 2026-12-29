@@ -1,5 +1,6 @@
 .screen { visibility: hidden; transform: translateY(100%); }
-.screen.is-active { visibility: visible; transform: translateY(0); }
+/* Tanpa transform, elemen fixed di dalam layar tetap mengikuti jendela, bukan isi yang digulir. */
+.screen.is-active { visibility: visible; transform: none; }
 .screen.is-exiting-forward,.screen.is-exiting-back { visibility: visible; z-index: 2; }
 .screen.is-entering-forward,.screen.is-entering-back { z-index: 1; }
 .screen.is-entering-forward,.screen.is-entering-back { animation: stage-fade-in 220ms ease-out both; }

@@ -7,12 +7,13 @@
     <meta name="description" content="Probify — game edukasi teori peluang untuk jenjang SMA." />
     <title>Probify — Probability + Simplify</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B0F19' stroke='%23D4AF37' stroke-width='4'/%3E%3Cpath d='M32 10 L46 34 L38 52 L26 52 L18 34 Z' fill='%23D4AF37'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="./css/theme.css?v=r102" />
-    <link rel="stylesheet" href="./css/base.css?v=r102" />
-    <link rel="stylesheet" href="./css/components.css?v=r102" />
-    <link rel="stylesheet" href="./css/animations.css?v=r102" />
-    <link rel="stylesheet" href="./css/redesign.css?v=r102" />
-    <link rel="stylesheet" href="./css/arena.css?v=r102" />
+    <link rel="stylesheet" href="./css/theme.css?v=r110" />
+    <link rel="stylesheet" href="./css/base.css?v=r110" />
+    <link rel="stylesheet" href="./css/components.css?v=r110" />
+    <link rel="stylesheet" href="./css/animations.css?v=r110" />
+    <link rel="stylesheet" href="./css/redesign.css?v=r110" />
+    <link rel="stylesheet" href="./css/arena.css?v=r110" />
+    <link rel="stylesheet" href="./css/experiment.css?v=r110" />
   </head>
   <body>
     <div id="app" class="app-shell">
@@ -61,6 +62,14 @@
           <div class="page-content" data-render="formula-book"></div>
         </section>
 
+        <section id="experiment" class="screen page-screen" data-screen="experiment" aria-labelledby="experiment-title" hidden>
+          <div class="page-content" data-render="experiment"></div>
+        </section>
+
+        <section id="history" class="screen page-screen" data-screen="history" aria-labelledby="history-title" hidden>
+          <div class="page-content" data-render="history"></div>
+        </section>
+
         <section id="credits" class="screen page-screen" data-screen="credits" aria-labelledby="credits-title" hidden>
           <div class="page-content" data-render="credits"></div>
         </section>
@@ -82,12 +91,19 @@
       <dialog id="level-info" class="app-dialog" aria-labelledby="level-info-title" aria-describedby="level-info-description">
         <form method="dialog" class="dialog-content">
           <h2 id="level-info-title">Petunjuk level</h2>
-          <p id="level-info-description">Semua level dapat dimainkan langsung. Uji Pemahaman bersifat opsional dan tidak mengunci level mana pun.</p>
+          <p id="level-info-description">Semua level dapat dimainkan langsung. Tiap level punya tiga bintang: selesaikan satu sesi belajar, capai 100 percobaan di Eksperimen Frekuensi, dan tuntaskan Uji Pemahaman. Bintang tidak mengunci apa pun.</p>
           <button class="button button-primary">Mengerti</button>
+        </form>
+      </dialog>
+      <dialog id="clear-history" class="app-dialog" aria-labelledby="clear-history-title">
+        <form method="dialog" class="dialog-content">
+          <h2 id="clear-history-title">Hapus riwayat?</h2>
+          <p>Daftar kegiatan di perangkat ini akan dihapus. Bintang tetap ada.</p>
+          <div class="sheet-actions"><button class="button">Batal</button><button class="button button-primary" data-action="clear-history">Hapus</button></div>
         </form>
       </dialog>
     </div>
 
-    <script type="module" src="./js/core/gameController.js?v=r102"></script>
+    <script type="module" src="./js/core/gameController.js?v=r110"></script>
   </body>
 </html>

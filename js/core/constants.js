@@ -11,7 +11,9 @@ export const SCREEN = Object.freeze({
   LEVEL_SELECT: "level-select",
   COIN_GATE: "coin-gate",
   FORMULA_BOOK: "formula-book",
-  CREDITS: "credits"
+  CREDITS: "credits",
+  EXPERIMENT: "experiment",
+  HISTORY: "history"
 });
 
 export const GAME_MODE = Object.freeze({ LEARNING_SOLO: "learning-solo", LEARNING_FRIENDS: "learning-friends", QUIZ: "quiz" });

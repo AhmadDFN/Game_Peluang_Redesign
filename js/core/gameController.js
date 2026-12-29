@@ -1,14 +1,19 @@
-import { GAME_MODE, SCREEN, SPLASH_DURATION_MS, maxPackagesFor } from './constants.js?v=r102';
-import { loadPreferences, loadProgress, savePreferences, saveProgress } from './storage.js?v=r102';
-import { playCoinPhase, setMuted } from './audioEngine.js?v=r102';
-import { getState, resetSession, updateState } from './gameState.js?v=r102';
-import { startLearning, advanceLearning, startContest, advanceContest, quizQuestionsFor, firstQuizLevel, nextQuizLevel, submitQuizAnswer } from './gameFlow.js?v=r102';
-import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=r102';
-import { drawSpinner, explainSpinnerPair } from './spinner.js?v=r102';
-import { initInputHandlers } from '../ui/inputHandlers.js?v=r102';
-import { initRenderers } from '../ui/renderers.js?v=r102';
-import { initScreenManager } from '../ui/screenManager.js?v=r102';
-import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=r102';
+import { GAME_MODE, SCREEN, SPLASH_DURATION_MS, maxPackagesFor } from './constants.js?v=r110';
+import { loadPreferences, loadProgress, savePreferences, saveProgress } from './storage.js?v=r110';
+import { playCoinPhase, setMuted } from './audioEngine.js?v=r110';
+import { getState, resetSession, updateState } from './gameState.js?v=r110';
+import { startLearning, advanceLearning, startContest, advanceContest, quizQuestionsFor, firstQuizLevel, nextQuizLevel, submitQuizAnswer } from './gameFlow.js?v=r110';
+import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=r110';
+import { runTrials, summarize, EXPERIMENT_EVENTS } from './experiment.js?v=r110';
+import { clearHistory, markLearned, recordHistory, recordTrials, starsFor } from './progress.js?v=r110';
+import { setVibration, vibrateLanding } from './haptics.js?v=r110';
+import { initChartCursor } from '../ui/chart.js?v=r110';
+import { formatNumber, formatPercent } from '../ui/format.js?v=r110';
+import { drawSpinner, explainSpinnerPair } from './spinner.js?v=r110';
+import { initInputHandlers } from '../ui/inputHandlers.js?v=r110';
+import { experimentData, initRenderers } from '../ui/renderers.js?v=r110';
+import { initScreenManager } from '../ui/screenManager.js?v=r110';
+import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=r110';
 
 const BOOK_COUNTDOWN_MS = 5000;
 // Jeda agar pemain sempat melihat hasil sebelum lemparan berikutnya atau pop-up muncul.
@@ -32,6 +37,16 @@ const updateSession = (updater) => updateState((state) => ({ ...state, session: 
 const updateApp = (patch) => updateState((state) => ({ ...state, app: { ...state.app, ...patch } }));
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Menyimpan kemajuan; mengembalikan true bila ada bintang baru di level aktif.
+const saveMilestone = (change) => {
+  const { progress, session } = getState();
+  const next = change(progress);
+  saveProgress(next);
+  updateState((state) => ({ ...state, progress: next }));
+  return starsFor(next, session.activeLevel).total > starsFor(progress, session.activeLevel).total;
+};
+const historyEntry = (kind, detail, id = Date.now()) => ({ id, at: Date.now(), level: getState().session.activeLevel, kind, detail });
+
 const later = (ms, callback) => {
   const owner = run;
   window.setTimeout(() => {
@@ -49,7 +64,7 @@ const leaveGame = () => {
 
 const goBack = () => {
   const { screen, bookReturn, bookIntro } = getState().app;
-  if (screen === SCREEN.COIN_GATE) return leaveGame();
+  if (screen === SCREEN.COIN_GATE || screen === SCREEN.EXPERIMENT) return leaveGame();
   if (screen === SCREEN.FORMULA_BOOK) {
     stopBookCountdown();
     goTo(bookIntro ? SCREEN.LEVEL_SELECT : bookReturn, 'back');
@@ -118,6 +133,55 @@ const startGame = (mode, friendMode = null) => {
   if (friendMode === 'contest') later(600, () => toss(true));
 };
 
+const openSheet = (pendingMode) => {
+  updateSession((session) => ({ ...session, pendingMode, packageCount: Math.min(session.packageCount, maxPackagesFor(session.activeLevel)) }));
+  document.querySelector('[data-action="start-learning"]')?.focus({ preventScroll: true });
+};
+const closeSheet = () => {
+  const { pendingMode } = getState().session;
+  updateSession((session) => ({ ...session, pendingMode: null }));
+  document.querySelector(`[data-action="select-mode-${pendingMode}"]`)?.focus({ preventScroll: true });
+};
+const startLearningMode = () => {
+  const { pendingMode } = getState().session;
+  if (pendingMode === 'solo') startGame(GAME_MODE.LEARNING_SOLO);
+  else if (pendingMode === 'friends') startGame(GAME_MODE.LEARNING_FRIENDS, 'learn');
+};
+
+// ─── Eksperimen Frekuensi ────────────────────────────────────────────────────
+const emptyExperiment = (event) => ({ id: Date.now(), event, results: [], checkpoints: [], table: false });
+const updateExperiment = (patch) => updateSession((session) => ({ ...session, newStar: false, experiment: { ...session.experiment, ...patch } }));
+
+const startExperiment = () => {
+  run += 1;
+  const { activeLevel, packageCount } = getState().session;
+  resetSession();
+  updateSession((session) => ({ ...session, activeLevel, packageCount, experiment: emptyExperiment(EXPERIMENT_EVENTS[activeLevel][0].id) }));
+  goTo(SCREEN.EXPERIMENT);
+};
+
+// Satu entri riwayat per eksperimen; diperbarui saat percobaan bertambah atau kejadian diganti.
+const recordExperiment = () => {
+  const { session } = getState();
+  const { id, results } = session.experiment;
+  if (!results.length) return false;
+  const { event } = experimentData(session);
+  const detail = `${formatNumber(results.length)} percobaan · ${event.label} ${formatPercent(summarize(results, event).value)}`;
+  return saveMilestone((progress) => recordHistory(recordTrials(progress, session.activeLevel, results.length), historyEntry('eksperimen', detail, id)));
+};
+
+const runExperiment = (count) => {
+  const { session, app } = getState();
+  const { experiment, activeLevel } = session;
+  if (app.screen !== SCREEN.EXPERIMENT) return;
+  const results = runTrials(activeLevel, experiment.results, count);
+  if (results.length === experiment.results.length) return;
+  updateExperiment({ results, checkpoints: [...experiment.checkpoints, results.length] });
+  playCoinPhase('coinImpact');
+  vibrateLanding(navigator, reducedMotion());
+  if (recordExperiment()) updateSession((current) => ({ ...current, newStar: true }));
+};
+
 const startQuizLevel = (quizLevel) => updateSession((session) => ({
   ...session, phase: 'guess', guess: null, results: [], quizLevel, quizFeedback: null, quizAttempts: 0, quizAsked: session.quizAsked + 1
 }));
@@ -153,10 +217,15 @@ const explainPackages = ({ activeLevel, packageCount, results }) => Array.from({
 });
 
 function finishToss(outcome) {
+  vibrateLanding(navigator, reducedMotion());
   const session = { ...getState().session, tossing: false };
   if (session.phase === 'learning') {
     const next = { ...advanceLearning(session, outcome), polyaOpen: false };
     if (next.phase === 'polya') next.explanations = explainPackages(next);
+    if (next.phase === 'polya') {
+      const name = next.mode === GAME_MODE.LEARNING_SOLO ? 'Mandiri' : 'Bergantian';
+      next.newStar = saveMilestone((progress) => recordHistory(markLearned(progress, next.activeLevel), historyEntry('belajar', `${name} · ${next.packageCount} paket`)));
+    }
     updateSession(() => next);
     if (next.phase === 'polya') later(RESULT_PAUSE_MS, () => setPolyaOpen(true));
     else if (systemTurn(next)) later(RESULT_PAUSE_MS, () => toss(true));
@@ -165,6 +234,7 @@ function finishToss(outcome) {
     later(RESULT_PAUSE_MS, showQuizQuestion);
   } else {
     const next = advanceContest(session, outcome);
+    if (next.phase === 'winner') saveMilestone((progress) => recordHistory(progress, historyEntry('kompetisi', `Pemain ${next.contest.winner} menang`)));
     updateSession(() => next);
     if (systemTurn(next)) later(RESULT_PAUSE_MS, () => toss(true));
   }
@@ -218,21 +288,28 @@ const submitQuiz = () => {
   const nextProgress = { ...progress, quizByLevel: { ...progress.quizByLevel, [level]: result.progress.quizCompleted } };
   saveProgress(nextProgress);
   const attempts = session.quizAttempts + 1;
+  const newStar = starsFor(nextProgress, level).quiz && !starsFor(progress, level).quiz;
   updateState((state) => ({ ...state, progress: nextProgress, session: { ...state.session,
+    newStar: state.session.newStar || newStar,
     quizAttempts: attempts,
     quizFeedback: result.correct ? 'correct' : attempts === 1 ? 'hint' : 'answer',
     quizCorrect: state.session.quizCorrect + (result.correct && attempts === 1 ? 1 : 0)
   } }));
+  // Dicatat saat soal terakhir benar, bukan saat ringkasan dibuka, karena ringkasan bisa dilewati.
+  if (result.correct && !nextQuizLevel(quizQuestionsFor(level), session.quizLevel)) {
+    const { quizCorrect, quizAsked } = getState().session;
+    saveMilestone((current) => recordHistory(current, historyEntry('kuis', `Benar pada percobaan pertama ${quizCorrect} dari ${quizAsked}`)));
+  }
   renderQuizDialog();
   if (result.correct) quizPart('[data-quiz-next]').focus();
   else quizPart('input').select();
 };
 
 const showQuizSummary = () => {
-  const { quizCorrect, quizAsked } = getState().session;
+  const { quizCorrect, quizAsked, newStar } = getState().session;
   updateSession((session) => ({ ...session, quizSummaryShown: true }));
   quizPart('[data-question]').textContent = 'Semua soal selesai!';
-  quizPart('[data-quiz-feedback]').textContent = `Benar pada percobaan pertama: ${quizCorrect} dari ${quizAsked} soal.`;
+  quizPart('[data-quiz-feedback]').textContent = `Benar pada percobaan pertama: ${quizCorrect} dari ${quizAsked} soal.${newStar ? ' ★ Bintang Kuis didapat!' : ''}`;
   quizPart('[data-quiz-fields]').hidden = true;
   quizPart('[data-quiz-submit]').hidden = true;
   quizPart('[data-quiz-next]').textContent = 'Kembali ke Pilih Mode';
@@ -258,7 +335,8 @@ const dismissOverlay = () => {
     else dialog.close();
     return true;
   }
-  const { polyaOpen, hintOpen } = getState().session;
+  const { polyaOpen, hintOpen, pendingMode } = getState().session;
+  if (pendingMode) { closeSheet(); return true; }
   if (polyaOpen) { setPolyaOpen(false); return true; }
   if (hintOpen) { updateSession((session) => ({ ...session, hintOpen: false })); return true; }
   return false;
@@ -291,13 +369,36 @@ const ACTIONS = {
   'toggle-mute': () => {
     const isMuted = !getState().app.isMuted;
     setMuted(isMuted);
-    savePreferences({ isMuted });
+    savePreferences({ isMuted, isVibrationOn: getState().app.isVibrationOn });
     updateApp({ isMuted });
   },
+  'go-history': () => goTo(SCREEN.HISTORY),
+  'toggle-vibration': () => {
+    const isVibrationOn = !getState().app.isVibrationOn;
+    setVibration(isVibrationOn);
+    savePreferences({ isMuted: getState().app.isMuted, isVibrationOn });
+    updateApp({ isVibrationOn });
+    vibrateLanding(navigator, reducedMotion());
+  },
+  'ask-clear-history': () => document.getElementById('clear-history')?.showModal(),
+  'clear-history': () => {
+    const progress = clearHistory(getState().progress);
+    saveProgress(progress);
+    updateState((state) => ({ ...state, progress }));
+    // Tombol pembuka dialog sudah hilang; fokus dipindahkan setelah dialog tertutup.
+    window.setTimeout(() => document.getElementById('history-title')?.focus(), 0);
+  },
+  'close-sheet': closeSheet,
+  'start-learning': startLearningMode,
+  'select-mode-experiment': startExperiment,
+  'toggle-experiment-table': () => updateExperiment({ table: !getState().session.experiment.table }),
+  'reset-experiment': () => updateExperiment({ ...emptyExperiment(getState().session.experiment.event), table: getState().session.experiment.table }),
+  ...Object.fromEntries(Object.values(EXPERIMENT_EVENTS).flat().map(({ id }) => [`experiment-event-${id}`, () => { updateExperiment({ event: id }); recordExperiment(); }])),
+  ...Object.fromEntries([10, 100, 1000].map((count) => [`run-${count}`, () => runExperiment(count)])),
   'count-dec': () => changeCount(-1),
   'count-inc': () => changeCount(1),
-  'select-mode-solo': () => startGame(GAME_MODE.LEARNING_SOLO),
-  'select-mode-friends': () => startGame(GAME_MODE.LEARNING_FRIENDS, 'learn'),
+  'select-mode-solo': () => openSheet('solo'),
+  'select-mode-friends': () => openSheet('friends'),
   'select-mode-contest': () => startGame(GAME_MODE.LEARNING_FRIENDS, 'contest'),
   'select-mode-quiz': () => startGame(GAME_MODE.QUIZ),
   'inspect-coin': toggleInspect,
@@ -336,11 +437,13 @@ const initHardwareBack = () => {
 const init = () => {
   const preferences = loadPreferences();
   setMuted(preferences.isMuted);
-  updateState((state) => ({ ...state, progress: loadProgress(), app: { ...state.app, isMuted: preferences.isMuted } }));
+  setVibration(preferences.isVibrationOn);
+  updateState((state) => ({ ...state, progress: loadProgress(), app: { ...state.app, isMuted: preferences.isMuted, isVibrationOn: preferences.isVibrationOn } }));
   initScreenManager();
   initRenderers();
   initInputHandlers(handleAction);
   initCoinTilt();
+  initChartCursor(() => experimentData(getState().session));
   initHardwareBack();
   document.addEventListener('change', (event) => {
     const value = event.target.closest('[data-guess-select]')?.value;

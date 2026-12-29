@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getState, updateState, resetSession } from '../js/core/gameState.js';
+import { emptyProgress } from '../js/core/storage.js';
 import { GAME_MODE, MAX_PACKAGES, SCREEN } from '../js/core/constants.js';
 
 test('sesi awal tidak memuat duel Komputer dan membatasi jumlah paket', () => {
@@ -11,7 +12,7 @@ test('sesi awal tidak memuat duel Komputer dan membatasi jumlah paket', () => {
   assert.equal(GAME_MODE.QUIZ, 'quiz');
   assert.equal(SCREEN.COIN_GATE, 'coin-gate');
   assert.equal(state.session.packageCount, 1);
-  assert.deepEqual(state.progress, { quizByLevel: { 1: [], 2: [], 3: [] } });
+  assert.deepEqual(state.progress, emptyProgress());
 });
 
 test('reset sesi menjaga progres dan layar saat ini', () => {

@@ -9,7 +9,7 @@
   min-height: 100%;
 }
 /* Tinggi pasti dibutuhkan agar alat peraga dapat mengikuti sisa ruang. */
-#coin-gate .page-content { display: grid; }
+#coin-gate .page-content, #experiment .page-content { display: grid; }
 .arena-layout > .app-header { grid-area: header; }
 
 .arena-tools { grid-area: tools; display: flex; align-items: center; gap: 6px; }
@@ -161,8 +161,8 @@
 
 /* Ponsel mendatar: arena di kiri, informasi dan tombol di kanan. */
 @media (orientation: landscape) and (max-height: 540px) {
-  #coin-gate .page-content { max-width: 1000px; }
-  .arena-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr) auto; grid-template-areas: "arena header" "arena tools" "arena score" "arena message" "arena controls"; gap: 8px 16px; }
+  #coin-gate .page-content, #experiment .page-content { max-width: 1000px; }
+  .arena-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto auto auto minmax(min-content, 1fr) auto; grid-template-areas: "arena header" "arena tools" "arena score" "arena message" "arena controls"; gap: 8px 16px; }
   .coin-arena { min-height: 240px; }
   .app-header h1 { font-size: 1.35rem; }
 }
@@ -171,4 +171,12 @@
   .is-tossing .coin-stage, .is-tossing .coin-3d, .coin-arena.is-impact, .coin-shadow.airborne,
   .dalang-hand.is-flicking, .dalang-hand.is-flicking *, .dice-cube-scene.is-rolling .dice-cube { animation: none !important; }
   .is-spinning .spinner-needle { animation-duration: .12s; }
+}
+
+@media (orientation: landscape) and (max-width: 620px) {
+  .arena-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+  .arena-layout .app-header { gap: 6px; }
+  .arena-layout .app-header h1 { font-size: 1.1rem; }
+  .arena-layout .redesign-kicker { letter-spacing: 0; }
+  .score-card, .score-target { min-height: 50px; }
 }

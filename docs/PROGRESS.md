@@ -4,6 +4,12 @@ Ringkasan terkini: tiga arena memakai sistem sesi berpasangan, semua level terbu
 
 Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap berisi rencana/usulan, bukan fitur yang sudah disetujui.
 
+## 2026-12-30 · Branch `superpower` (belum dirilis)
+
+- Eksperimen Frekuensi, bintang per level, Riwayat Belajar, dan getaran.
+- Pilih mode dulu, lalu jumlah paket di lembar bawah. Tombol utama menu ada di tepi bawah.
+- Spec: [desain](superpowers/specs/2026-12-30-game-mobile-eksperimen-design.md). `main` dan situs live tidak berubah.
+
 ## 2026-12-29 · Versi 1.0.2: perbaikan bug, satu kerangka arena, dan Android
 
 - Bug: koin menunjukkan sisi hasil; pop-up Polya tidak tertutup saat isinya ditekan; lemparan dari sesi yang ditinggalkan tidak masuk ke sesi baru; hitung mundur tidak mengembalikan gulir buku; pindah layar cepat tidak membuat tampilan tertinggal.
