@@ -10,7 +10,8 @@ Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap ber
 - Kuis: progres per level, jawaban bulat diterima, petunjuk pada salah pertama dan pembahasan pada salah kedua, ringkasan tanpa kolom jawaban, soal dadu sesuai dengan dua lemparan.
 - Tampilan: `layout.css` dihapus; `arena.css` memberi satu kerangka untuk tiga arena. Diperiksa di Chromium emulasi pada 10 ukuran layar (320×568 sampai 1366×768).
 - Android: plugin `@capacitor/app` untuk tombol kembali, margin edge-to-edge, orientasi tegak, cadangan otomatis dimatikan, kebijakan privasi di dalam aplikasi.
-- Batas: belum dibangun dengan Gradle dan belum diuji di perangkat fisik.
+- Verifikasi: APK debug 1.0.2 berhasil dibangun dengan Gradle; situs live dicek setelah deploy (isi berkas sama dengan `main`, 16 skenario ketukan lulus).
+- Batas: AAB rilis belum dibuat dan aplikasi belum diuji di perangkat fisik.
 
 ## 2026-12-24 · Finalisasi dokumentasi
 
