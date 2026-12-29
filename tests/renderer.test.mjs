@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getState } from '../js/core/gameState.js';
-import * as controllerState from '../js/core/gameState.js?v=nw4';
+import * as controllerState from '../js/core/gameState.js?v=r102';
 import { initScreenManager } from '../js/ui/screenManager.js';
-import { renderAll } from '../js/ui/renderers.js?v=nw31';
+import { renderAll } from '../js/ui/renderers.js?v=r102';
 
 test('screen manager menerima transisi dari instance state yang dipakai controller', () => {
   const screens = ['splash-unipma', 'splash-game'].map((id) => ({
@@ -42,13 +42,12 @@ test('panel belajar menampilkan hasil lemparan kedua pemain saat fase learning',
     renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session,
       mode: 'learning-solo', phase: 'learning', packageCount: 2, turn: 'A', results: ['A', 'G']
     } });
-    assert.match(target.innerHTML, /learning-history-float/);
-    assert.match(target.innerHTML, /learning-history-card/);
-    assert.equal((target.innerHTML.match(/class="learning-panel learning-history-card"/g) || []).length, 2);
+    assert.equal((target.innerHTML.match(/class="score-card/g) || []).length, 2);
+    assert.match(target.innerHTML, /Paket 2 dari 2/);
     assert.match(target.innerHTML, /Pemain A/);
     assert.match(target.innerHTML, /Komputer/);
-    assert.match(target.innerHTML, /A/);
-    assert.match(target.innerHTML, /G/);
+    assert.match(target.innerHTML, /class="outcome-chip">A</);
+    assert.match(target.innerHTML, /class="outcome-chip">G</);
   } finally { globalThis.document = prior; }
 });
 
@@ -69,7 +68,7 @@ test('kredit menampilkan identitas programmer dan owner dengan data yang diberik
   } finally { globalThis.document = prior; }
 });
 
-test('kompetisi menampilkan hasil A/B dalam kartu samping dan mempertahankan status permainan', () => {
+test('kompetisi menampilkan hasil A/B di papan skor dan mempertahankan status permainan', () => {
   const target = { innerHTML: '', querySelector() { return null; }, contains() { return false; } };
   const prior = globalThis.document;
   globalThis.document = {
@@ -80,18 +79,22 @@ test('kompetisi menampilkan hasil A/B dalam kartu samping dan mempertahankan sta
     const state = getState();
     renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session,
       mode: 'learning-friends', friendMode: 'contest', phase: 'contest-b',
-      contest: { target: 'AG', a: 'AG', b: 'GA', tieCount: 1, winner: null, history: [] }
+      contest: { target: 'A', a: 'G', b: null, tieCount: 1, winner: null, history: [] }
     } });
-    assert.equal((target.innerHTML.match(/class="learning-panel learning-history-card"/g) || []).length, 2);
+    assert.equal((target.innerHTML.match(/class="score-card/g) || []).length, 2);
     assert.match(target.innerHTML, /Pemain A/);
     assert.match(target.innerHTML, /Pemain B/);
-    assert.match(target.innerHTML, /AG/);
-    assert.match(target.innerHTML, /GA/);
-    assert.match(target.innerHTML, /Target sistem/);
-    assert.match(target.innerHTML, /Seri berturut-turut: 1 \/ 2/);
+    assert.match(target.innerHTML, /class="outcome-chip">G</);
+    assert.match(target.innerHTML, /class="score-target"><h2>Target<\/h2><p>Angka \(A\)/);
+    assert.match(target.innerHTML, /Hasil: Gambar \(G\)/);
     renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session,
-      mode: 'learning-friends', friendMode: 'contest', phase: 'contest-result',
-      contest: { target: 'AG', a: 'AG', b: 'GA', tieCount: 0, winner: 'A', history: [{ a: 'AG', b: 'GA', result: 'A' }] }
+      mode: 'learning-friends', friendMode: 'contest', phase: 'contest-a',
+      contest: { target: 'A', a: null, b: null, tieCount: 1, winner: null, history: [{ target: 'A', a: 'G', b: 'G', result: 'tie' }] }
+    } });
+    assert.match(target.innerHTML, /Seri 1 dari 2/);
+    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session,
+      mode: 'learning-friends', friendMode: 'contest', phase: 'winner',
+      contest: { target: 'A', a: 'A', b: 'G', tieCount: 0, winner: 'A', history: [{ target: 'A', a: 'A', b: 'G', result: 'A' }] }
     } });
     assert.match(target.innerHTML, /Pemain A menang/);
     assert.match(target.innerHTML, /Coba Lagi/);
@@ -107,19 +110,19 @@ test('semua level dapat dimainkan langsung; kuis tetap opsional dan spinner mema
   };
   try {
     const state = getState();
-    renderAll({ ...state, app: { ...state.app, screen: 'mode-select' }, session: { ...state.session, activeLevel: 2, mode: null }, progress: { quizCompleted: [], bossPassed: false } });
+    renderAll({ ...state, app: { ...state.app, screen: 'mode-select' }, session: { ...state.session, activeLevel: 2, mode: null }, progress: { quizByLevel: { 1: [], 2: [], 3: [] } } });
     assert.match(targets.get('mode-select').innerHTML, /Buku Teori Dadu/);
     assert.match(targets.get('mode-select').innerHTML, /data-action="select-mode-solo"/);
     assert.match(targets.get('mode-select').innerHTML, /data-action="select-mode-quiz"/);
     assert.match(targets.get('mode-select').innerHTML, /data-action="select-mode-friends"/);
     assert.match(targets.get('mode-select').innerHTML, /data-action="select-mode-contest"/);
-    assert.match(targets.get('mode-select').innerHTML, /Kejadian n \(1–3\)/);
+    assert.match(targets.get('mode-select').innerHTML, /1 paket = dua lemparan · maksimum 3/);
     assert.doesNotMatch(targets.get('mode-select').innerHTML, /Tantang Soal Boss|terkunci/);
-    renderAll({ ...state, app: { ...state.app, screen: 'level-select' }, progress: { quizCompleted: [], bossPassed: false } });
-    assert.match(targets.get('level-select').innerHTML, /Level 2 · Permainan terbuka/);
-    assert.match(targets.get('level-select').innerHTML, /Level 3 · Permainan terbuka/);
+    renderAll({ ...state, app: { ...state.app, screen: 'level-select' }, progress: { quizByLevel: { 1: [], 2: [], 3: [] } } });
+    assert.match(targets.get('level-select').innerHTML, /data-action="select-level-2"/);
+    assert.match(targets.get('level-select').innerHTML, /data-action="select-level-3"/);
     assert.doesNotMatch(targets.get('level-select').innerHTML, /terkunci|Boss diperlukan/);
-    renderAll({ ...state, app: { ...state.app, screen: 'mode-select' }, session: { ...state.session, activeLevel: 3, mode: null }, progress: { quizCompleted: [], bossPassed: false } });
+    renderAll({ ...state, app: { ...state.app, screen: 'mode-select' }, session: { ...state.session, activeLevel: 3, mode: null }, progress: { quizByLevel: { 1: [], 2: [], 3: [] } } });
     assert.match(targets.get('mode-select').innerHTML, /Buku Teori Spinner/);
     assert.match(targets.get('mode-select').innerHTML, /data-action="select-mode-solo"/);
     assert.doesNotMatch(targets.get('mode-select').innerHTML, /Level 3 belum dapat dimainkan/);
@@ -131,23 +134,23 @@ test('semua level dapat dimainkan langsung; kuis tetap opsional dan spinner mema
     const countdownState = { ...state, app: { ...state.app, screen: 'formula-book', bookReturn: 'mode-select' }, session: { ...state.session, activeLevel: 3, bookCountdownUntil: Date.now() + 4000 } };
     renderAll(countdownState);
     const countdownMarkup = targets.get('formula-book').innerHTML;
-    assert.match(countdownMarkup, /role="status" aria-label="Buku wajib dibaca, lanjut dalam [1-5] detik">[1-5]<\/div>/);
+    assert.match(countdownMarkup, /role="status" aria-label="Buku wajib dibaca, lanjut dalam [1-5] detik">[1-5]<\/span>/);
     assert.equal((countdownMarkup.match(/Buku wajib dibaca, lanjut dalam/g) || []).length, 1);
     assert.equal((countdownMarkup.match(/class="book-countdown-number"/g) || []).length, 1);
     assert.match(countdownMarkup, /12 sektor/);
-    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'learning', packageCount: 1, results: [], turn: 'A', spinnerResult: null, spinnerSpinning: false } });
+    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'learning', packageCount: 1, results: [], turn: 'A' } });
     assert.match(targets.get('coin-gate').innerHTML, /Arena Spinner/);
     assert.match(targets.get('coin-gate').innerHTML, /data-spinner-wheel/);
     assert.match(targets.get('coin-gate').innerHTML, /Putar Spinner/);
-    assert.match(targets.get('coin-gate').innerHTML, /Level 3 · Belajar Peluang/);
+    assert.match(targets.get('coin-gate').innerHTML, /Level 3 · Belajar Mandiri/);
     assert.equal((targets.get('coin-gate').innerHTML.match(/class="spinner-sector/g) || []).length, 12);
     assert.doesNotMatch(targets.get('coin-gate').innerHTML, /data-coin-row|dalang-hand/);
-    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'polya', packageCount: 1, results: [3, 7], turn: 'A', spinnerResult: 7, spinnerSpinning: false, explanations: [] } });
+    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, activeLevel: 3, mode: 'learning-solo', phase: 'polya', packageCount: 1, results: [3, 7], turn: 'A', explanations: [] } });
     assert.match(targets.get('coin-gate').innerHTML, /Hasil: Krisna/);
     assert.equal((targets.get('coin-gate').innerHTML.match(/spinner-sector is-target/g) || []).length, 1);
     assert.match(targets.get('coin-gate').innerHTML, /--needle-final:210deg/);
-    assert.match(targets.get('coin-gate').innerHTML, /<p>W4<\/p>/);
-    assert.match(targets.get('coin-gate').innerHTML, /<p>W8<\/p>/);
+    assert.match(targets.get('coin-gate').innerHTML, /outcome-thumb" src="[^"]*w04\.webp/);
+    assert.match(targets.get('coin-gate').innerHTML, /outcome-thumb" src="[^"]*w08\.webp/);
   } finally { globalThis.document = prior; }
 });
 
@@ -157,13 +160,13 @@ test('arena dadu memakai layar yang sama dan menunjukkan kubus enam sisi', () =>
   globalThis.document = { querySelector: (selector) => selector === '[data-screen="coin-gate"] [data-render]' ? target : null, activeElement: null };
   try {
     const state = getState();
-    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, activeLevel: 2, mode: 'learning-solo', phase: 'learning', packageCount: 1, results: [], turn: 'A', dieResult: 5, dieRolling: false } });
+    renderAll({ ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, activeLevel: 2, mode: 'learning-solo', phase: 'learning', packageCount: 1, results: [5], turn: 'B' } });
     assert.match(target.innerHTML, /Arena Dadu/);
-    assert.match(target.innerHTML, /Level 2 · Belajar Peluang/);
+    assert.match(target.innerHTML, /Level 2 · Belajar Mandiri/);
     assert.match(target.innerHTML, /data-dice-scene/);
     assert.equal((target.innerHTML.match(/class="dice-cube-face dice-face-/g) || []).length, 6);
     assert.match(target.innerHTML, /show-5/);
-    assert.match(target.innerHTML, /Lempar Dadu/);
+    assert.match(target.innerHTML, /Dadu menunjukkan 5/);
     assert.doesNotMatch(target.innerHTML, /data-coin-row|dalang-hand|data-spinner-wheel/);
   } finally { globalThis.document = prior; }
 });
@@ -180,11 +183,50 @@ test('renderer tidak mengingat markup yang dilewati saat animasi masih aktif', (
   globalThis.document = { querySelector: (selector) => selector === '[data-screen="coin-gate"] [data-render]' ? target : null, activeElement: null };
   try {
     const state = getState();
-    const quiz = { ...state, session: { ...state.session, mode: 'quiz', phase: 'guess', quizLevel: 'normal' } };
+    const quiz = { ...state, app: { ...state.app, screen: 'coin-gate' }, session: { ...state.session, mode: 'quiz', phase: 'guess', quizLevel: 'normal', tossing: true } };
     renderAll(quiz);
     assert.equal(target.innerHTML, '<p>old</p>');
     tossing = false;
-    renderAll(quiz);
+    renderAll({ ...quiz, session: { ...quiz.session, tossing: false } });
     assert.match(target.innerHTML, /Duga A/);
   } finally { globalThis.document = prior; }
+});
+
+const renderScreen = (screen, session, app = {}) => {
+  const target = { innerHTML: '', querySelector() { return null; }, contains() { return false; } };
+  const prior = globalThis.document;
+  globalThis.document = { querySelector: (selector) => selector === `[data-screen="${screen}"] [data-render]` ? target : null, activeElement: null };
+  try {
+    const state = getState();
+    renderAll({ ...state, app: { ...state.app, screen, ...app }, session: { ...state.session, ...session } });
+    return target.innerHTML;
+  } finally { globalThis.document = prior; }
+};
+
+test('koin menghadapkan sisi yang sama dengan hasil lemparan', () => {
+  const play = (results) => renderScreen('coin-gate', { activeLevel: 1, mode: 'learning-friends', friendMode: 'learn', phase: 'learning', packageCount: 2, turn: 'A', results });
+  assert.match(play([]), /--coin-face-angle:0deg/);
+  assert.match(play(['G', 'A']), /--coin-face-angle:0deg/);
+  assert.match(play(['A', 'G']), /--coin-face-angle:180deg/);
+  assert.match(play(['A', 'G']), /Hasil: Gambar \(G\)/);
+});
+
+test('tombol lempar nonaktif saat animasi berjalan dan saat giliran Komputer', () => {
+  const base = { activeLevel: 2, mode: 'learning-solo', phase: 'learning', packageCount: 1, results: [], turn: 'A' };
+  const disabled = /data-action="toss-coin" aria-disabled="true"/;
+  assert.doesNotMatch(renderScreen('coin-gate', base), disabled);
+  assert.match(renderScreen('coin-gate', { ...base, tossing: true, tossResult: 3 }), disabled);
+  assert.match(renderScreen('coin-gate', { ...base, turn: 'B', results: [2] }), disabled);
+});
+
+test('hasil dadu tidak terbaca sebelum dadu berhenti', () => {
+  const html = renderScreen('coin-gate', { activeLevel: 2, mode: 'learning-friends', friendMode: 'learn', phase: 'learning', packageCount: 1, results: [], turn: 'A', tossing: true, tossResult: 3 });
+  assert.match(html, /Dadu sedang dilempar…/);
+  assert.doesNotMatch(html, /Hasil: Mata 3|Dadu menunjukkan 3/);
+});
+
+test('latar pembuktian Polya hanya menutup bila latarnya sendiri yang ditekan', () => {
+  const html = renderScreen('coin-gate', { activeLevel: 1, mode: 'learning-solo', phase: 'polya', packageCount: 1, results: ['A', 'G'], polyaOpen: true, explanations: [{ outcome: 'AG', matchingSamples: ['AG'], nE: 1, nS: 4, fraction: '1/4', percentage: 25 }] });
+  assert.match(html, /data-action="close-polya" data-action-self/);
+  assert.match(html, /= 1\/4 = 25%/);
 });

@@ -1,47 +1,66 @@
-import { GAME_MODE, MAX_PACKAGES, SCREEN, SPLASH_DURATION_MS, maxPackagesFor } from './constants.js?v=nw6';
-import { loadPreferences, loadProgress, savePreferences, saveProgress } from './storage.js?v=nw2';
-import { setMuted } from './audioEngine.js?v=nw4';
-import { getState, resetSession, updateState } from './gameState.js?v=nw4';
-import { startLearning, advanceLearning, startContest, advanceContest, QUIZ_QUESTIONS, quizQuestionsFor, submitQuizAnswer } from './gameFlow.js?v=nw5';
-import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=nw6';
-import { drawSpinner, explainSpinnerGuess, explainSpinnerPair, SPINNER_WAYANG } from './spinner.js?v=nw6';
-import { initInputHandlers } from '../ui/inputHandlers.js?v=nw3';
-import { initRenderers } from '../ui/renderers.js?v=nw31';
-import { initScreenManager } from '../ui/screenManager.js?v=nw3';
-import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=nw2';
+import { GAME_MODE, SCREEN, SPLASH_DURATION_MS, maxPackagesFor } from './constants.js?v=r102';
+import { loadPreferences, loadProgress, savePreferences, saveProgress } from './storage.js?v=r102';
+import { playCoinPhase, setMuted } from './audioEngine.js?v=r102';
+import { getState, resetSession, updateState } from './gameState.js?v=r102';
+import { startLearning, advanceLearning, startContest, advanceContest, quizQuestionsFor, firstQuizLevel, nextQuizLevel, submitQuizAnswer } from './gameFlow.js?v=r102';
+import { drawCoin, drawDie, explainOutcome, explainDiePair } from './mathEngine.js?v=r102';
+import { drawSpinner, explainSpinnerPair } from './spinner.js?v=r102';
+import { initInputHandlers } from '../ui/inputHandlers.js?v=r102';
+import { initRenderers } from '../ui/renderers.js?v=r102';
+import { initScreenManager } from '../ui/screenManager.js?v=r102';
+import { animateCoinToss, initCoinTilt } from '../levels/coinGate.js?v=r102';
 
-let busy = false;
-let bookReturn = SCREEN.MODE_SELECT;
-const BOOK_AUTO_OPEN_COUNTDOWN_MS = 5000;
-let bookCountdownTimer = null;
+const BOOK_COUNTDOWN_MS = 5000;
+// Jeda agar pemain sempat melihat hasil sebelum lemparan berikutnya atau pop-up muncul.
+const RESULT_PAUSE_MS = 1000;
+// Harus sama dengan durasi animasi di css/arena.css.
+const DICE_ROLL_MS = 720;
+const SPINNER_SPIN_MS = 3400;
+const TOSSABLE_PHASES = ['learning', 'target', 'contest-a', 'contest-b', 'quiz-ready'];
+
 let bookCountdownInterval = null;
+// Naik setiap kali permainan dimulai atau ditinggalkan; timer dari permainan lama menjadi tidak berlaku.
+let run = 0;
 
 const goTo = (screen, direction = 'forward') => {
-  const state = getState();
   if (getState().app.screen === screen) return;
   const quizDialog = document.getElementById('quiz-dialog');
   if (quizDialog?.open && screen !== SCREEN.COIN_GATE) quizDialog.close();
   updateState((state) => ({ ...state, app: { ...state.app, screen, transitionDirection: direction } }));
 };
 const updateSession = (updater) => updateState((state) => ({ ...state, session: updater(state.session) }));
+const updateApp = (patch) => updateState((state) => ({ ...state, app: { ...state.app, ...patch } }));
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const later = (ms, callback) => {
+  const owner = run;
+  window.setTimeout(() => {
+    if (owner === run && getState().app.screen === SCREEN.COIN_GATE) callback();
+  }, ms);
+};
+
+const leaveGame = () => {
+  run += 1;
+  const { activeLevel, packageCount } = getState().session;
+  goTo(SCREEN.MODE_SELECT, 'back');
+  resetSession();
+  updateSession((session) => ({ ...session, activeLevel, packageCount }));
+};
+
 const goBack = () => {
-  const screen = getState().app.screen;
-  if (screen === SCREEN.COIN_GATE) {
-    busy = false;
-    const level = getState().session.activeLevel;
-    resetSession();
-    updateSession((session) => ({ ...session, activeLevel: level }));
-    return goTo(SCREEN.MODE_SELECT, 'back');
+  const { screen, bookReturn, bookIntro } = getState().app;
+  if (screen === SCREEN.COIN_GATE) return leaveGame();
+  if (screen === SCREEN.FORMULA_BOOK) {
+    stopBookCountdown();
+    goTo(bookIntro ? SCREEN.LEVEL_SELECT : bookReturn, 'back');
+    return resumeSystemTurn();
   }
-  if (screen === SCREEN.FORMULA_BOOK) return goTo(bookReturn, 'back');
   if (screen === SCREEN.MODE_SELECT) return goTo(SCREEN.LEVEL_SELECT, 'back');
-  if (screen === SCREEN.LEVEL_SELECT || screen === SCREEN.CREDITS) return goTo(SCREEN.MAIN_MENU, 'back');
   if (screen !== SCREEN.MAIN_MENU) return goTo(SCREEN.MAIN_MENU, 'back');
 };
 
 const openBook = () => {
-  bookReturn = getState().app.screen;
-  updateState((state) => ({ ...state, app: { ...state.app, bookReturn } }));
+  updateApp({ bookReturn: getState().app.screen, bookIntro: false });
   goTo(SCREEN.FORMULA_BOOK);
 };
 
@@ -50,319 +69,292 @@ const bookCountdownActive = () => {
   return Boolean(until) && Date.now() < until;
 };
 
-const finishBookCountdown = () => {
-  bookCountdownTimer = null;
-  if (bookCountdownInterval) { window.clearInterval(bookCountdownInterval); bookCountdownInterval = null; }
-  updateSession((session) => ({ ...session, bookCountdownUntil: null }));
-};
+function stopBookCountdown() {
+  if (bookCountdownInterval) window.clearInterval(bookCountdownInterval);
+  bookCountdownInterval = null;
+  if (getState().session.bookCountdownUntil) updateSession((session) => ({ ...session, bookCountdownUntil: null }));
+}
 
 const startBookCountdown = () => {
-  updateSession((session) => ({ ...session, bookCountdownUntil: Date.now() + BOOK_AUTO_OPEN_COUNTDOWN_MS }));
-  if (bookCountdownTimer) window.clearTimeout(bookCountdownTimer);
-  if (bookCountdownInterval) window.clearInterval(bookCountdownInterval);
-  bookCountdownTimer = window.setTimeout(finishBookCountdown, BOOK_AUTO_OPEN_COUNTDOWN_MS);
+  stopBookCountdown();
+  updateSession((session) => ({ ...session, bookCountdownUntil: Date.now() + BOOK_COUNTDOWN_MS }));
   bookCountdownInterval = window.setInterval(() => {
-    if (!bookCountdownActive()) { finishBookCountdown(); return; }
+    if (!bookCountdownActive()) return stopBookCountdown();
     updateSession((session) => ({ ...session }));
   }, 250);
 };
 
-const enterModeSelect = () => {
-  updateSession((session) => ({ ...session, bookCountdownUntil: null }));
-  bookReturn = SCREEN.MODE_SELECT;
-  updateState((state) => ({ ...state, app: { ...state.app, bookReturn } }));
-  goTo(SCREEN.MODE_SELECT, 'back');
-};
-
 const enterLevel = (level) => {
+  run += 1;
   resetSession();
   updateSession((session) => ({ ...session, activeLevel: level }));
-  bookReturn = SCREEN.MODE_SELECT;
-  updateState((state) => ({ ...state, app: { ...state.app, bookReturn } }));
-  goTo(SCREEN.FORMULA_BOOK);
+  updateApp({ bookReturn: SCREEN.MODE_SELECT, bookIntro: true });
   startBookCountdown();
+  goTo(SCREEN.FORMULA_BOOK);
 };
 
-const startGame = () => {
-  const { activeLevel, mode, friendMode, packageCount } = getState().session;
-  if (!mode) return;
-  if (activeLevel === 3) {
-    updateSession((session) => ({ ...session, spinnerResult: null, spinnerSpinning: false }));
-  }
+const leaveBook = () => {
+  if (bookCountdownActive()) return;
+  const { bookReturn, bookIntro } = getState().app;
+  goTo(bookReturn, bookIntro ? 'forward' : 'back');
+  resumeSystemTurn();
+};
+
+const completedQuiz = () => getState().progress.quizByLevel[getState().session.activeLevel] ?? [];
+
+const startGame = (mode, friendMode = null) => {
+  run += 1;
+  const { activeLevel, packageCount } = getState().session;
+  resetSession();
+  updateSession((session) => ({ ...session, activeLevel, packageCount, mode, friendMode }));
   if (mode === GAME_MODE.QUIZ) {
-    const next = Object.keys(quizQuestionsFor(activeLevel)).find((level) => !getState().progress.quizCompleted.includes(level));
-    updateSession((session) => ({ ...session, phase: 'guess', guess: null, quizLevel: next || 'sukar', quizFeedback: null }));
+    startQuizLevel(firstQuizLevel(quizQuestionsFor(activeLevel), completedQuiz()));
   } else if (friendMode === 'contest') {
     updateSession((session) => ({ ...session, ...startContest() }));
   } else {
-    updateSession((session) => ({ ...session, ...startLearning(packageCount, mode, maxPackagesFor(activeLevel)) }));
+    updateSession((session) => ({ ...session, ...startLearning(Math.min(packageCount, maxPackagesFor(activeLevel)), mode, maxPackagesFor(activeLevel)) }));
   }
   goTo(SCREEN.COIN_GATE);
-  if (friendMode === 'contest') window.setTimeout(() => { if (getState().app.screen === SCREEN.COIN_GATE) playCoin(true); }, 360);
+  if (friendMode === 'contest') later(600, () => toss(true));
+};
+
+const startQuizLevel = (quizLevel) => updateSession((session) => ({
+  ...session, phase: 'guess', guess: null, results: [], quizLevel, quizFeedback: null, quizAttempts: 0, quizAsked: session.quizAsked + 1
+}));
+
+const systemTurn = (session) => session.phase === 'target'
+  || (session.phase === 'learning' && session.mode === GAME_MODE.LEARNING_SOLO && session.turn === 'B');
+
+// Bila buku dibuka saat giliran Komputer, lemparannya dilanjutkan setelah pemain kembali.
+const resumeSystemTurn = () => {
+  if (getState().app.screen === SCREEN.COIN_GATE && systemTurn(getState().session)) later(600, () => toss(true));
+};
+
+function toss(fromSystem = false) {
+  const { session, app } = getState();
+  if (session.tossing || app.screen !== SCREEN.COIN_GATE || !TOSSABLE_PHASES.includes(session.phase)) return;
+  if (fromSystem !== systemTurn(session)) return;
+  const owner = run;
+  const outcome = session.activeLevel === 3 ? drawSpinner() : session.activeLevel === 2 ? drawDie() : drawCoin();
+  const complete = () => { if (owner === run) finishToss(outcome); };
+  updateSession((current) => ({ ...current, tossing: true, hintOpen: false, tossResult: outcome }));
+  if (session.activeLevel === 2 || session.activeLevel === 3) {
+    playCoinPhase('coinLaunch');
+    const duration = session.activeLevel === 3 ? SPINNER_SPIN_MS : DICE_ROLL_MS;
+    later(reducedMotion() ? 120 : duration, () => { playCoinPhase('coinImpact'); complete(); });
+  } else if (!animateCoinToss([outcome], complete)) {
+    updateSession((current) => ({ ...current, tossing: false }));
+  }
+}
+
+const explainPackages = ({ activeLevel, packageCount, results }) => Array.from({ length: packageCount }, (_, i) => {
+  const pair = results.slice(i * 2, i * 2 + 2);
+  return activeLevel === 3 ? explainSpinnerPair(...pair) : activeLevel === 2 ? explainDiePair(...pair) : explainOutcome(pair.join(''));
+});
+
+function finishToss(outcome) {
+  const session = { ...getState().session, tossing: false };
+  if (session.phase === 'learning') {
+    const next = { ...advanceLearning(session, outcome), polyaOpen: false };
+    if (next.phase === 'polya') next.explanations = explainPackages(next);
+    updateSession(() => next);
+    if (next.phase === 'polya') later(RESULT_PAUSE_MS, () => setPolyaOpen(true));
+    else if (systemTurn(next)) later(RESULT_PAUSE_MS, () => toss(true));
+  } else if (session.phase === 'quiz-ready') {
+    updateSession(() => ({ ...session, phase: 'question', results: [outcome] }));
+    later(RESULT_PAUSE_MS, showQuizQuestion);
+  } else {
+    const next = advanceContest(session, outcome);
+    updateSession(() => next);
+    if (systemTurn(next)) later(RESULT_PAUSE_MS, () => toss(true));
+  }
+}
+
+const setPolyaOpen = (polyaOpen) => {
+  if (getState().session.phase !== 'polya') return;
+  updateSession((session) => ({ ...session, polyaOpen }));
+  document.querySelector(polyaOpen ? '.polya-modal-close' : '[data-action="reopen-polya"]')?.focus({ preventScroll: true });
+};
+
+// ─── Dialog kuis ─────────────────────────────────────────────────────────────
+const quizPart = (selector) => document.getElementById('quiz-dialog').querySelector(selector);
+
+const feedbackText = (feedback, question) => {
+  if (!feedback) return '';
+  if (feedback === 'correct') return `Benar! Jawaban: ${question.answer}. ${question.reason}`;
+  if (feedback === 'hint') return `Belum tepat. Petunjuk: ${question.hint}`;
+  return `Belum tepat. Jawaban: ${question.answer}. ${question.reason} Tulis jawaban ini untuk melanjutkan.`;
+};
+
+const renderQuizDialog = () => {
+  const { quizLevel, activeLevel, quizFeedback } = getState().session;
+  const question = quizQuestionsFor(activeLevel)[quizLevel];
+  const correct = quizFeedback === 'correct';
+  quizPart('[data-question]').textContent = question.question;
+  quizPart('[data-quiz-feedback]').textContent = feedbackText(quizFeedback, question);
+  quizPart('[data-quiz-fields]').hidden = false;
+  quizPart('input').readOnly = correct;
+  quizPart('[data-quiz-submit]').hidden = correct;
+  quizPart('[data-quiz-next]').hidden = !correct;
+  quizPart('[data-quiz-next]').textContent = nextQuizLevel(quizQuestionsFor(activeLevel), quizLevel) ? 'Soal berikutnya' : 'Lihat ringkasan';
 };
 
 const showQuizQuestion = () => {
   const dialog = document.getElementById('quiz-dialog');
-  const level = getState().session.activeLevel;
-  const questions = quizQuestionsFor(level);
-  const question = questions[getState().session.quizLevel];
-  const feedback = getState().session.quizFeedback;
-  dialog.querySelector('[data-question]').textContent = question.question;
-  dialog.querySelector('[data-quiz-feedback]').textContent = feedback ? `${feedback.correct ? 'Benar!' : 'Belum tepat.'} Jawaban: ${question.answer}. ${question.reason}` : '';
-  const nextButton = dialog.querySelector('[data-quiz-next]');
-  nextButton.hidden = !feedback;
-  nextButton.textContent = 'Lanjut';
-  if (!feedback) dialog.querySelector('input').value = '';
+  if (dialog.open || getState().session.phase !== 'question') return;
+  if (!getState().session.quizFeedback) quizPart('input').value = '';
+  renderQuizDialog();
   dialog.showModal();
-  (feedback ? nextButton : dialog.querySelector('input')).focus();
-};
-
-function playCoin(fromSystem = false) {
-  const current = getState().session;
-  if (busy || getState().app.screen !== SCREEN.COIN_GATE || !['learning', 'target', 'contest-a', 'contest-b', 'quiz-ready'].includes(current.phase)) return;
-  if (!fromSystem && (current.phase === 'target' || (current.phase === 'learning' && current.mode === GAME_MODE.LEARNING_SOLO && current.turn === 'B'))) return;
-  const spinnerLevel = current.activeLevel === 3;
-  const diceLevel = current.activeLevel === 2;
-  const coin = document.querySelector('[data-coin]');
-  if (coin?.classList.contains('is-inspecting')) {
-    coin.classList.remove('is-inspecting');
-    const btn = document.querySelector('[data-action="inspect-coin"]');
-    if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Lihat kedua sisi'; }
-  }
-  busy = true;
-  const outcome = spinnerLevel ? drawSpinner() : diceLevel ? drawDie() : drawCoin();
-  const started = spinnerLevel
-    ? animateSpinnerToss(outcome, () => finishToss(outcome))
-    : diceLevel
-      ? animateDiceToss(outcome, () => finishToss(outcome))
-      : animateCoinToss([outcome], () => finishToss(outcome));
-  if (!started) busy = false;
-}
-
-function finishToss(outcome) {
-  busy = false;
-  if (getState().app.screen !== SCREEN.COIN_GATE) return;
-  const session = getState().session;
-  if (session.phase === 'learning') {
-    const next = advanceLearning(session, outcome);
-    if (next.phase === 'polya') next.explanations = Array.from({ length: next.packageCount }, (_, i) => {
-      const pair = next.results.slice(i * 2, i * 2 + 2);
-      return session.activeLevel === 3 ? explainSpinnerPair(...pair) : session.activeLevel === 2 ? explainDiePair(...pair) : explainOutcome(pair.join(''));
-    });
-    updateSession(() => next);
-    if (next.phase === 'learning') {
-      updateSession((s) => ({ ...s, turnNotice: true }));
-      window.setTimeout(() => { if (getState().app.screen === SCREEN.COIN_GATE) updateSession((s) => ({ ...s, turnNotice: false })); }, 1400);
-    }
-    if (next.phase === 'learning' && next.mode === GAME_MODE.LEARNING_SOLO && next.turn === 'B') {
-      window.setTimeout(() => { if (getState().app.screen === SCREEN.COIN_GATE) playCoin(true); }, 360);
-    }
-  } else if (session.phase === 'quiz-ready') {
-    updateSession((s) => ({ ...s, phase: 'question', results: [outcome] }));
-    showQuizQuestion();
-  } else {
-    const next = advanceContest(session, outcome);
-    updateSession(() => next);
-    if (next.phase === 'target') window.setTimeout(() => { if (getState().app.screen === SCREEN.COIN_GATE) playCoin(true); }, 360);
-  }
-}
-
-const animateSpinnerToss = (result, onComplete) => {
-  const wheel = document.querySelector('[data-spinner-wheel]');
-  if (!wheel || wheel.classList.contains('is-spinning')) return false;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const label = document.querySelector('[data-coin-result]');
-  if (label) label.textContent = 'Wayang sedang diputar…';
-  updateSession((session) => ({ ...session, spinnerResult: result, spinnerSpinning: true }));
-  // Durasi harus sama dengan transition roda di redesign.css (3.4s) agar hasil baru muncul setelah roda berhenti.
-  window.setTimeout(() => {
-    updateSession((session) => ({ ...session, spinnerSpinning: false }));
-    if (getState().app.screen === SCREEN.COIN_GATE) onComplete();
-  }, reduced ? 120 : 3400);
-  return true;
-};
-
-const animateDiceToss = (result, onComplete) => {
-  const scene = document.querySelector('[data-dice-scene]');
-  if (!scene || scene.classList.contains('is-rolling')) return false;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const label = document.querySelector('[data-coin-result]');
-  if (label) label.textContent = 'Dadu sedang dilempar…';
-  updateSession((session) => ({ ...session, dieResult: result, dieRolling: true }));
-  // Durasi harus sama dengan animasi dice-tumble di redesign.css (720ms).
-  window.setTimeout(() => {
-    updateSession((session) => ({ ...session, dieRolling: false }));
-    if (getState().app.screen === SCREEN.COIN_GATE) onComplete();
-  }, reduced ? 120 : 720);
-  return true;
+  quizPart(getState().session.quizFeedback === 'correct' ? '[data-quiz-next]' : 'input').focus();
 };
 
 const submitQuiz = () => {
-  const dialog = document.getElementById('quiz-dialog');
-  if (!dialog.open) return;
-  const session = getState().session;
-  const feedback = dialog.querySelector('[data-quiz-feedback]');
-  // Jawaban benar mengunci dialog; jawaban salah boleh dicoba ulang.
-  if (session.quizFeedback?.correct) return;
-  if (session.quizFeedback) {
-    updateSession((state) => ({ ...state, session: { ...state.session, quizFeedback: null } }));
-    feedback.textContent = '';
-  }
-  const answer = dialog.querySelector('input').value;
-  if (!answer.trim()) { feedback.textContent = 'Isi jawaban terlebih dahulu.'; return; }
-  const result = submitQuizAnswer(getState().progress, session.quizLevel, answer, quizQuestionsFor(session.activeLevel));
-  saveProgress(result.progress);
-  updateState((state) => ({ ...state, progress: result.progress, session: { ...state.session, quizFeedback: result, quizCorrect: (state.session.quizCorrect || 0) + (result.correct ? 1 : 0) } }));
-  feedback.textContent = `${result.correct ? 'Benar!' : 'Belum tepat.'} Jawaban: ${result.question.answer}. ${result.question.reason}${result.correct ? '' : ' Perbaiki jawaban lalu periksa lagi.'}`;
-  dialog.querySelector('[data-quiz-next]').hidden = false;
-  dialog.querySelector('[data-quiz-next]').focus();
+  const { session, progress } = getState();
+  if (!document.getElementById('quiz-dialog').open || session.phase !== 'question' || session.quizFeedback === 'correct') return;
+  const answer = quizPart('input').value;
+  if (!answer.trim()) { quizPart('[data-quiz-feedback]').textContent = 'Isi jawaban terlebih dahulu.'; return; }
+  const level = session.activeLevel;
+  const result = submitQuizAnswer({ quizCompleted: progress.quizByLevel[level] }, session.quizLevel, answer, quizQuestionsFor(level));
+  const nextProgress = { ...progress, quizByLevel: { ...progress.quizByLevel, [level]: result.progress.quizCompleted } };
+  saveProgress(nextProgress);
+  const attempts = session.quizAttempts + 1;
+  updateState((state) => ({ ...state, progress: nextProgress, session: { ...state.session,
+    quizAttempts: attempts,
+    quizFeedback: result.correct ? 'correct' : attempts === 1 ? 'hint' : 'answer',
+    quizCorrect: state.session.quizCorrect + (result.correct && attempts === 1 ? 1 : 0)
+  } }));
+  renderQuizDialog();
+  if (result.correct) quizPart('[data-quiz-next]').focus();
+  else quizPart('input').select();
 };
 
-const handleAction = (action) => {
-  if (action === 'go-back' || action === 'go-main-menu') {
-    if (getState().app.screen === SCREEN.FORMULA_BOOK) {
-      if (bookCountdownActive()) return;
-      return bookReturn === SCREEN.MODE_SELECT ? enterModeSelect() : goTo(bookReturn, 'back');
-    }
-    return goBack();
-  }
-  if (action === 'skip-splash') return skipSplash();
-  if (action === 'go-level-select') return goTo(SCREEN.LEVEL_SELECT);
-  if (action === 'go-credits') return goTo(SCREEN.CREDITS);
-  if (action === 'show-level-info') return document.getElementById('level-info')?.showModal();
-  if (action === 'select-level-1') return enterLevel(1);
-  if (action === 'select-level-2') {
-    return enterLevel(2);
-  }
-  if (action === 'select-level-3') return enterLevel(3);
-  if (action === 'go-formula-book') { if (!busy) return openBook(); return; }
-  if (action === 'start-game') {
-    if (getState().app.screen === SCREEN.FORMULA_BOOK) {
-      if (bookCountdownActive()) return;
-      return bookReturn === SCREEN.MODE_SELECT ? enterModeSelect() : goTo(bookReturn, 'back');
-    }
-    return startGame();
-  }
-  if (action === 'toggle-mute') {
-    const isMuted = !getState().app.isMuted;
-    setMuted(isMuted); savePreferences({ isMuted });
-    return updateState((state) => ({ ...state, app: { ...state.app, isMuted } }));
-  }
-  if (action.startsWith('set-count-')) {
-    const value = action === 'set-count-custom' ? Number(document.querySelector('[data-count-input]')?.value) : Number(action.slice(10));
-    const limit = maxPackagesFor(getState().session.activeLevel);
-    if (!Number.isInteger(value) || value < 1 || value > limit) {
-      document.querySelector('[data-count-error]').textContent = `Masukkan bilangan bulat 1 sampai ${limit}.`;
-      return;
-    }
-    return updateSession((session) => ({ ...session, packageCount: value, customCount: action === 'set-count-custom' }));
-  }
-  if (action === 'select-mode-solo') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_SOLO, friendMode: null })); return startGame(); }
-  if (action === 'select-mode-friends') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_FRIENDS, friendMode: 'learn' })); return startGame(); }
-  if (action === 'select-mode-contest') { updateSession((s) => ({ ...s, mode: GAME_MODE.LEARNING_FRIENDS, friendMode: 'contest' })); return startGame(); }
-  if (action === 'select-mode-quiz') { updateSession((s) => ({ ...s, mode: GAME_MODE.QUIZ, friendMode: null, quizCorrect: 0, quizSummaryShown: false })); return startGame(); }
-  if (action === 'inspect-coin') {
-    if (busy) return;
-    const coin = document.querySelector('[data-coin]');
-    const btn = document.querySelector('[data-action="inspect-coin"]');
-    const inspecting = coin?.classList.toggle('is-inspecting');
-    if (btn) btn.setAttribute('aria-pressed', String(inspecting));
-    return;
-  }
-  if (action === 'show-coin-hint') return updateSession((s) => ({ ...s, hintOpen: !s.hintOpen }));
-  if (action === 'close-polya') return updateSession((s) => ({ ...s, polyaOpen: false }));
-  if (action === 'reopen-polya') return updateSession((s) => ({ ...s, polyaOpen: true }));
-  if (action === 'guess-A' || action === 'guess-G') return updateSession((s) => s.phase === 'guess' ? { ...s, guess: action.at(-1), phase: 'quiz-ready' } : s);
-  if (action.startsWith('guess-spinner-')) {
-    const value = Number(action.slice('guess-spinner-'.length));
-    if (!Number.isInteger(value) || value < 0 || value >= 12) return;
-    return updateSession((s) => s.phase === 'guess' ? { ...s, guess: value, phase: 'quiz-ready' } : s);
-  }
-  if (action === 'toss-coin') return playCoin();
-  if (action === 'open-quiz-question' && getState().session.phase === 'question') return showQuizQuestion();
-  if (action === 'quiz-next') {
-    const dialog = document.getElementById('quiz-dialog');
-    const questions = quizQuestionsFor(getState().session.activeLevel);
-    const next = Object.keys(questions).find((level) => !getState().progress.quizCompleted.includes(level));
-    if (next) {
-      dialog.close();
-      return updateSession((s) => ({ ...s, quizLevel: next, quizFeedback: null, guess: null, results: [], phase: 'guess' }));
-    }
-    if (!getState().session.quizSummaryShown) {
-      const total = Object.keys(questions).length;
-      const correct = getState().session.quizCorrect || 0;
-      updateSession((s) => ({ ...s, quizSummaryShown: true }));
-      dialog.querySelector('[data-question]').textContent = 'Ringkasan Uji Pemahaman';
-      dialog.querySelector('[data-quiz-feedback]').textContent = `Semua tingkat selesai. Jawaban benar ${correct} dari ${total} tingkat. Klik tombol di bawah untuk kembali ke Pilih Mode.`;
-      dialog.querySelector('[data-quiz-next]').textContent = 'Kembali ke Pilih Mode';
-      dialog.querySelector('[data-quiz-next]').focus();
-      return;
-    }
-    dialog.close();
-    const finishedLevel = getState().session.activeLevel;
-    resetSession();
-    updateSession((s) => ({ ...s, activeLevel: finishedLevel }));
-    return goTo(SCREEN.MODE_SELECT, 'back');
-  }
-  if (action === 'contest-replay') { updateSession((s) => ({ ...s, ...startContest() })); return window.setTimeout(() => playCoin(true), 120); }
+const showQuizSummary = () => {
+  const { quizCorrect, quizAsked } = getState().session;
+  updateSession((session) => ({ ...session, quizSummaryShown: true }));
+  quizPart('[data-question]').textContent = 'Semua soal selesai!';
+  quizPart('[data-quiz-feedback]').textContent = `Benar pada percobaan pertama: ${quizCorrect} dari ${quizAsked} soal.`;
+  quizPart('[data-quiz-fields]').hidden = true;
+  quizPart('[data-quiz-submit]').hidden = true;
+  quizPart('[data-quiz-next]').textContent = 'Kembali ke Pilih Mode';
+  quizPart('[data-quiz-next]').focus();
 };
+
+const advanceQuiz = () => {
+  const { session } = getState();
+  if (session.quizFeedback !== 'correct') return;
+  const next = nextQuizLevel(quizQuestionsFor(session.activeLevel), session.quizLevel);
+  if (next) {
+    document.getElementById('quiz-dialog').close();
+    return startQuizLevel(next);
+  }
+  return session.quizSummaryShown ? leaveGame() : showQuizSummary();
+};
+
+// Menutup lapisan teratas. Mengembalikan true bila ada yang ditutup.
+const dismissOverlay = () => {
+  const dialog = document.querySelector('dialog[open]');
+  if (dialog) {
+    if (getState().session.quizSummaryShown && dialog.id === 'quiz-dialog') leaveGame();
+    else dialog.close();
+    return true;
+  }
+  const { polyaOpen, hintOpen } = getState().session;
+  if (polyaOpen) { setPolyaOpen(false); return true; }
+  if (hintOpen) { updateSession((session) => ({ ...session, hintOpen: false })); return true; }
+  return false;
+};
+
+const toggleInspect = () => {
+  if (getState().session.tossing) return;
+  const inspecting = document.querySelector('[data-coin]')?.classList.toggle('is-inspecting');
+  document.querySelector('[data-action="inspect-coin"]')?.setAttribute('aria-pressed', String(Boolean(inspecting)));
+};
+
+const changeCount = (step) => updateSession((session) => ({
+  ...session, packageCount: Math.max(1, Math.min(maxPackagesFor(session.activeLevel), session.packageCount + step))
+}));
+
+const guess = (value) => updateSession((session) => session.phase === 'guess' ? { ...session, guess: value, phase: 'quiz-ready' } : session);
+
+const ACTIONS = {
+  'dismiss': () => { if (!dismissOverlay()) goBack(); },
+  'go-back': goBack,
+  'skip-splash': () => { if ([SCREEN.SPLASH_UNIPMA, SCREEN.SPLASH_GAME].includes(getState().app.screen)) goTo(SCREEN.MAIN_MENU); },
+  'go-level-select': () => goTo(SCREEN.LEVEL_SELECT),
+  'go-credits': () => goTo(SCREEN.CREDITS),
+  'show-level-info': () => document.getElementById('level-info')?.showModal(),
+  'select-level-1': () => enterLevel(1),
+  'select-level-2': () => enterLevel(2),
+  'select-level-3': () => enterLevel(3),
+  'go-formula-book': () => { if (!getState().session.tossing) openBook(); },
+  'leave-book': leaveBook,
+  'toggle-mute': () => {
+    const isMuted = !getState().app.isMuted;
+    setMuted(isMuted);
+    savePreferences({ isMuted });
+    updateApp({ isMuted });
+  },
+  'count-dec': () => changeCount(-1),
+  'count-inc': () => changeCount(1),
+  'select-mode-solo': () => startGame(GAME_MODE.LEARNING_SOLO),
+  'select-mode-friends': () => startGame(GAME_MODE.LEARNING_FRIENDS, 'learn'),
+  'select-mode-contest': () => startGame(GAME_MODE.LEARNING_FRIENDS, 'contest'),
+  'select-mode-quiz': () => startGame(GAME_MODE.QUIZ),
+  'inspect-coin': toggleInspect,
+  'show-coin-hint': () => { if (!getState().session.tossing) updateSession((session) => ({ ...session, hintOpen: !session.hintOpen })); },
+  'close-polya': () => setPolyaOpen(false),
+  'reopen-polya': () => setPolyaOpen(true),
+  'guess-A': () => guess('A'),
+  'guess-G': () => guess('G'),
+  'toss-coin': () => toss(),
+  'open-quiz-question': showQuizQuestion,
+  'quiz-next': advanceQuiz,
+  'contest-replay': () => startGame(GAME_MODE.LEARNING_FRIENDS, 'contest')
+};
+const handleAction = (action) => ACTIONS[action]?.();
 
 const advanceSplash = () => {
-  const screen = getState().app.screen;
+  const { screen } = getState().app;
   if (screen === SCREEN.SPLASH_UNIPMA) {
     goTo(SCREEN.SPLASH_GAME);
     window.setTimeout(advanceSplash, SPLASH_DURATION_MS);
-    return;
-  }
-  if (screen === SCREEN.SPLASH_GAME) goTo(SCREEN.MAIN_MENU);
+  } else if (screen === SCREEN.SPLASH_GAME) goTo(SCREEN.MAIN_MENU);
 };
 
-// Klik/Enter pada layar splash mempercepat dua tahap splash sekaligus.
-const skipSplash = () => { advanceSplash(); advanceSplash(); };
-
-const startSplash = () => window.setTimeout(advanceSplash, SPLASH_DURATION_MS);
+// Tombol back Android (plugin @capacitor/app): tutup pop-up, mundur satu layar, atau keluar dari menu utama.
+const initHardwareBack = () => {
+  const app = window.Capacitor?.Plugins?.App;
+  if (!app?.addListener) return;
+  app.addListener('backButton', () => {
+    const { screen } = getState().app;
+    if (dismissOverlay()) return;
+    if (screen === SCREEN.MAIN_MENU || screen === SCREEN.SPLASH_UNIPMA || screen === SCREEN.SPLASH_GAME) app.exitApp();
+    else goBack();
+  });
+};
 
 const init = () => {
   const preferences = loadPreferences();
   setMuted(preferences.isMuted);
   updateState((state) => ({ ...state, progress: loadProgress(), app: { ...state.app, isMuted: preferences.isMuted } }));
-  initScreenManager(); initRenderers(); initInputHandlers(handleAction); initCoinTilt();
-  // Tombol back hardware Android: tutup modal dulu, lalu kembali ke layar sebelumnya.
-  // Di layar utama (tanpa riwayat) biarkan default Capacitor agar aplikasi keluar.
-  const capacitor = window.Capacitor;
-  if (capacitor?.Listeners?.addListener) {
-    capacitor.Listeners.addListener('backButton', ({ canGoBack }) => {
-      if (!canGoBack) return;
-      document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
-      handleAction('go-back');
-    });
-  }
+  initScreenManager();
+  initRenderers();
+  initInputHandlers(handleAction);
+  initCoinTilt();
+  initHardwareBack();
   document.addEventListener('change', (event) => {
-    const select = event.target.closest('[data-guess-select]');
-    if (!select || !select.value) return;
-    handleAction(`guess-spinner-${select.value}`);
+    const value = event.target.closest('[data-guess-select]')?.value;
+    if (value) guess(Number(value));
   });
-  const quizDialog = document.getElementById('quiz-dialog');
-  quizDialog.addEventListener('cancel', (event) => {
-  event.preventDefault();
-  quizDialog.close();
-  const session = getState().session;
-  if (getState().app.screen === SCREEN.COIN_GATE && session.phase === 'question' && !session.quizFeedback) goBack();
-});
-  const quizInput = quizDialog.querySelector('input');
-  quizInput.addEventListener('input', () => {
-    // Mengetik jawaban baru membuka kesempatan periksa ulang setelah jawaban salah.
-    if (!getState().session.quizFeedback || getState().session.quizFeedback.correct) return;
-    updateSession((state) => ({ ...state, session: { ...state.session, quizFeedback: null } }));
-    quizDialog.querySelector('[data-quiz-feedback]').textContent = '';
-  });
-document.getElementById('quiz-form').addEventListener('submit', (event) => { event.preventDefault(); submitQuiz(); });
+  // Escape pada dialog kuis: tutup saja; tombol "Buka Pertanyaan" di arena membukanya lagi.
+  document.getElementById('quiz-dialog').addEventListener('cancel', (event) => { event.preventDefault(); dismissOverlay(); });
+  document.getElementById('quiz-form').addEventListener('submit', (event) => { event.preventDefault(); submitQuiz(); });
   window.addEventListener('beforeunload', (event) => {
-    if (getState().session.phase === 'idle') return;
+    if (getState().app.screen !== SCREEN.COIN_GATE) return;
     event.preventDefault();
     event.returnValue = '';
   });
-  startSplash();
+  window.setTimeout(advanceSplash, SPLASH_DURATION_MS);
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

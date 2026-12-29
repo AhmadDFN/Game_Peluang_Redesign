@@ -37,3 +37,10 @@ test('kompetisi hanya menang ketika tepat satu pemain memenuhi target', () => {
   assert.equal(evaluateContest('A', 'A', 'A'), 'tie');
   assert.equal(evaluateContest('A', 'G', 'G'), 'tie');
 });
+
+test('jawaban desimal dan persen boleh dibulatkan wajar, tetapi tidak terlalu kasar', () => {
+  for (const [text, n, d] of [['8,33%', 1, 12], ['8,3%', 1, 12], ['0,0833', 1, 12], ['0,083', 1, 12], ['41,67%', 5, 12], ['0,417', 5, 12], ['2,78%', 1, 36], ['16,7%', 1, 6], ['100%', 1, 1], ['0%', 0, 1]])
+    assert.equal(isCorrectProbability(text, n, d), true, text);
+  for (const [text, n, d] of [['8%', 1, 12], ['0,08', 1, 12], ['8,34%', 1, 12], ['3%', 1, 36], ['0,3', 1, 4], ['99,9%', 1, 1], ['0,1%', 0, 1], ['9/100', 1, 12]])
+    assert.equal(isCorrectProbability(text, n, d), false, text);
+});

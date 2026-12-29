@@ -1,6 +1,6 @@
 {
   "name": "probify-android",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "description": "Probify Android wrapper (Capacitor) untuk rilis Play Store",
   "scripts": {
@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@capacitor/android": "^7",
+    "@capacitor/app": "^7.1.2",
     "@capacitor/cli": "^7",
     "@capacitor/core": "^7"
   },

@@ -1,11 +1,11 @@
 // Menyalin file statis web app Probify ke www/ untuk dibungkus Capacitor.
-// Hanya index.html, css/, js/, dan assets/ — bukan docs/, tests/, android/, atau node_modules/.
+// Hanya index.html, privacy.html, css/, js/, dan assets/ — bukan docs/, tests/, android/, atau node_modules/.
 const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const target = path.join(root, "www");
-const items = ["index.html", "css", "js", "assets"];
+const items = ["index.html", "privacy.html", "css", "js", "assets"];
 
 fs.rmSync(target, { recursive: true, force: true });
 fs.mkdirSync(target, { recursive: true });

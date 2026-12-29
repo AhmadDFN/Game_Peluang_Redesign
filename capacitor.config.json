@@ -2,6 +2,10 @@
   "appId": "id.web.ahmaddanyfn.probify",
   "appName": "Probify",
   "webDir": "www",
+  "backgroundColor": "#0B0F19",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
   "server": {
     "androidScheme": "https"
   }

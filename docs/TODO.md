@@ -46,6 +46,9 @@ Pembagian kerja: "Anda" = hanya bisa dilakukan pemilik akun/identitas; "Hermes" 
 - [x] Keystore `android/app/release.keystore` (di-gitignore); password di `~/.probify-keystore.env` — **cadangkan dua file ini, tanpa keduanya tidak bisa update app**.
 - [ ] Uji install APK debug di emulator/perangkat — emulator API 36 sedang disiapkan.
 
+- [ ] AAB 1.0.2 (versionCode 3): konfigurasi sudah siap, tetapi AAB belum dibuat karena keystore hanya ada di komputer pemilik. Jalankan `npm install`, lalu `bash scripts/build-aab.sh`. Jangan unggah `store/probify-1.0.1-release.aab`: isinya versi lama.
+- [ ] Uji AAB 1.0.2 di ponsel: tombol kembali, status bar dan bar gestur, papan ketik pada kuis, dan orientasi tegak.
+
 ### 3. Kepatuhan listing — SIAP DIISI
 - [x] Privacy policy: `docs/PRIVACY_POLICY.md`, live di `https://ahmaddanyfn.me/privacy.html` (HTTP 200).
 - [x] Teks listing lengkap id+en, data safety, IARC, deklarasi iklan: `docs/PLAY_STORE_LISTING.md`.
@@ -63,4 +66,4 @@ Batasan: saya tidak bisa membuat akun, bayar $25, atau tekan tombol submit di Pl
 
 - [x] Pemilik memeriksa tampilan dan flow dan menyatakan aman.
 - [x] Dokumentasi aktif diselaraskan.
-- [ ] Koreksi materi kuis spinner Sukar dan jalankan tes ulang; lihat [catatan serah terima](SERAH_TERIMA.md).
+- [x] Koreksi materi kuis spinner Sukar dan jalankan tes ulang; lihat [catatan serah terima](SERAH_TERIMA.md).

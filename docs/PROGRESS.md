@@ -4,6 +4,14 @@ Ringkasan terkini: tiga arena memakai sistem sesi berpasangan, semua level terbu
 
 Status di bawah mencatat pekerjaan yang benar-benar sudah dilakukan; roadmap berisi rencana/usulan, bukan fitur yang sudah disetujui.
 
+## 2026-12-29 · Versi 1.0.2: perbaikan bug, satu kerangka arena, dan Android
+
+- Bug: koin menunjukkan sisi hasil; pop-up Polya tidak tertutup saat isinya ditekan; lemparan dari sesi yang ditinggalkan tidak masuk ke sesi baru; hitung mundur tidak mengembalikan gulir buku; pindah layar cepat tidak membuat tampilan tertinggal.
+- Kuis: progres per level, jawaban bulat diterima, petunjuk pada salah pertama dan pembahasan pada salah kedua, ringkasan tanpa kolom jawaban, soal dadu sesuai dengan dua lemparan.
+- Tampilan: `layout.css` dihapus; `arena.css` memberi satu kerangka untuk tiga arena. Diperiksa di Chromium emulasi pada 10 ukuran layar (320×568 sampai 1366×768).
+- Android: plugin `@capacitor/app` untuk tombol kembali, margin edge-to-edge, orientasi tegak, cadangan otomatis dimatikan, kebijakan privasi di dalam aplikasi.
+- Batas: belum dibangun dengan Gradle dan belum diuji di perangkat fisik.
+
 ## 2026-12-24 · Finalisasi dokumentasi
 
 - Pemilik menyatakan tampilan dan flow aman.

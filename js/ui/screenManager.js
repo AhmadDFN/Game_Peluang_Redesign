@@ -1,4 +1,4 @@
-import { getState, subscribe } from "../core/gameState.js?v=nw4";
+import { getState, subscribe } from "../core/gameState.js?v=r102";
 
 let currentScreen = null;
 let transitionTimer = null;
@@ -7,11 +7,12 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 
 export const showScreen = (screenId, direction = "forward") => {
   const next = document.querySelector(`[data-screen="${screenId}"]`);
-  if (!next || screenId === currentScreen) return;
+  // Selesaikan dulu transisi yang masih berjalan agar currentScreen selalu sesuai dengan layar yang tampil.
   if (pendingFinish) {
     clearTimeout(transitionTimer);
     pendingFinish();
   }
+  if (!next || screenId === currentScreen) return;
   const previous = currentScreen && document.querySelector(`[data-screen="${currentScreen}"]`);
   const finish = () => {
     document.querySelectorAll("[data-screen]").forEach((screen) => {
@@ -29,6 +30,7 @@ export const showScreen = (screenId, direction = "forward") => {
   };
   pendingFinish = finish;
   next.hidden = false;
+  next.scrollTop = 0;
   next.inert = false;
   if (previous) previous.inert = true;
   next.classList.add("is-active");

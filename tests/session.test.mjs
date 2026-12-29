@@ -11,13 +11,13 @@ test('sesi awal tidak memuat duel Komputer dan membatasi jumlah paket', () => {
   assert.equal(GAME_MODE.QUIZ, 'quiz');
   assert.equal(SCREEN.COIN_GATE, 'coin-gate');
   assert.equal(state.session.packageCount, 1);
-  assert.deepEqual(state.progress, { quizCompleted: [], bossPassed: false });
+  assert.deepEqual(state.progress, { quizByLevel: { 1: [], 2: [], 3: [] } });
 });
 
 test('reset sesi menjaga progres dan layar saat ini', () => {
-  updateState((state) => ({ ...state, app: { ...state.app, screen: SCREEN.MODE_SELECT }, progress: { quizCompleted: ['mudah'], bossPassed: false }, session: { ...state.session, results: ['AG'] } }));
+  updateState((state) => ({ ...state, app: { ...state.app, screen: SCREEN.MODE_SELECT }, progress: { quizByLevel: { 1: ['mudah'], 2: [], 3: [] } }, session: { ...state.session, results: ['AG'] } }));
   resetSession();
   assert.equal(getState().app.screen, SCREEN.MODE_SELECT);
-  assert.deepEqual(getState().progress.quizCompleted, ['mudah']);
+  assert.deepEqual(getState().progress.quizByLevel[1], ['mudah']);
   assert.deepEqual(getState().session.results, []);
 });

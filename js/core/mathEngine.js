@@ -34,9 +34,17 @@ export function parseProbability(text) {
   return Number(value);
 }
 
+// Pecahan harus tepat. Desimal/persen boleh dibulatkan (8,33% untuk 1/12) asalkan
+// pembulatannya benar pada digit terakhir dan selisihnya tidak lebih dari 1%.
 export function isCorrectProbability(text, numerator, denominator) {
   const answer = parseProbability(text);
-  return answer !== null && Number.isFinite(answer) && Number.isFinite(numerator) && Number.isFinite(denominator) && denominator > 0 && Math.abs(answer - numerator / denominator) < 1e-10;
+  if (answer === null || !Number.isFinite(answer) || !Number.isFinite(numerator) || !Number.isFinite(denominator) || denominator <= 0) return false;
+  const expected = numerator / denominator;
+  const error = Math.abs(answer - expected);
+  if (error < 1e-10) return true;
+  if (text.includes('/')) return false;
+  const decimals = (text.replaceAll(/\s+/g, '').match(/[.,](\d+)/)?.[1].length ?? 0) + (text.includes('%') ? 2 : 0);
+  return error <= 0.5 * 10 ** -decimals + 1e-12 && error <= expected * 0.01 && answer < 1;
 }
 
 function draw(random) {
@@ -58,7 +66,7 @@ export const explainDiePair = (first, second) => {
   if (![first, second].every((value) => Number.isInteger(value) && value >= 1 && value <= 6)) throw new RangeError('Mata dadu harus 1 sampai 6.');
   return {
     outcome: `${first} lalu ${second}`,
-    matchingSamples: [`${first}-${second}`],
+    matchingSamples: [`(${first},${second})`],
     nE: 1,
     nS: 36,
     fraction: '1/36',
@@ -67,7 +75,7 @@ export const explainDiePair = (first, second) => {
 };
 
 export const DICE_QUIZ_QUESTIONS = Object.freeze({
-  mudah: { question: 'Berapa peluang kedua dadu menunjukkan mata sama dalam satu lemparan berpasangan?', numerator: 6, denominator: 36, answer: '1/6', reason: 'n(S) = 36 pasangan; pasangan kembar ada 6: (1,1) … (6,6) → 6/36 = 1/6.' },
-  normal: { question: 'Berapa peluang muncul pasangan mata 4 lalu 6?', numerator: 1, denominator: 36, answer: '1/36', reason: 'n(S) = 36 pasangan; hanya pasangan (4,6) yang cocok → 1/36.' },
-  sukar: { question: 'Berapa peluang kedua dadu berdua bermata genap?', numerator: 9, denominator: 36, answer: '1/4', reason: 'Mata genap: 2, 4, 6 → n(E) = 3 × 3 = 9 pasangan dari 36 → 9/36 = 1/4.' }
+  mudah: { question: 'Berapa peluang muncul mata genap dalam satu lemparan dadu?', numerator: 3, denominator: 6, answer: '1/2', hint: 'Hitung dulu berapa mata genap di antara enam sisi dadu.', reason: 'n(S) = 6; mata genap ada tiga: 2, 4, 6 → 3/6 = 1/2.' },
+  normal: { question: 'Jika dadu dilempar dua kali, berapa peluang muncul mata 4 lalu 6?', numerator: 1, denominator: 36, answer: '1/36', hint: 'Dua lemparan punya 6 × 6 pasangan hasil. Berapa pasangan yang tepat (4,6)?', reason: 'n(S) = 36 pasangan; hanya pasangan (4,6) yang cocok → 1/36.' },
+  sukar: { question: 'Jika dadu dilempar dua kali, berapa peluang kedua matanya genap?', numerator: 9, denominator: 36, answer: '1/4', hint: 'Tiap lemparan punya tiga mata genap. Kalikan untuk mendapat banyak pasangan genap dari 36.', reason: 'Mata genap: 2, 4, 6 → n(E) = 3 × 3 = 9 pasangan dari 36 → 9/36 = 1/4.' }
 });

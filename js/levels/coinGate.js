@@ -1,4 +1,4 @@
-import { playCoinPhase } from "../core/audioEngine.js?v=nw4";
+import { playCoinPhase } from "../core/audioEngine.js?v=r102";
 
 function burst(canvas, count, yRatio) {
   const ctx = canvas?.getContext("2d");
@@ -48,13 +48,13 @@ export function animateCoinToss(outcomes, onComplete = () => {}) {
     // Kelipatan 360deg untuk A, +180deg untuk G (presisi penuh)
     const spins = 6 * 360;
     coin.style.setProperty("--coin-final-turn", v === "G" ? `${spins + 180}deg` : `${spins}deg`);
-    coin.style.setProperty("--coin-face-angle", v === "G" ? "180deg" : "0deg");
     row.append(coin);
   });
   const label = arena.querySelector("[data-coin-result]");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const later = (ms, fn) => window.setTimeout(() => { if (arena.isConnected) fn(); }, reduced ? Math.min(ms, 120) : ms);
 
+  arena.querySelector("[data-coin]")?.classList.remove("is-inspecting");
   arena.classList.add("is-tossing", "is-charging");
   arena.classList.remove("blencong-glow");
   label.textContent = "Koin sedang dilempar…";
@@ -63,6 +63,8 @@ export function animateCoinToss(outcomes, onComplete = () => {}) {
   later(220, () => {
     arena.classList.remove("is-charging");
     arena.classList.add("is-launched", "blencong-glow");
+    // Sisi akhir dipasang saat koin sudah berputar agar hasil tidak terlihat sebelum lemparan.
+    row.querySelectorAll?.(".coin-stage").forEach((coin, index) => coin.style.setProperty("--coin-face-angle", outcomes[index] === "G" ? "180deg" : "0deg"));
     const hand = arena.querySelector(".hand-rig, .dalang-hand");
     if (hand) hand.classList.add("is-flicking");
     const shadow = arena.querySelector(".coin-shadow");
