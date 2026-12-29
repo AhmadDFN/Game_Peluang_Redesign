@@ -274,3 +274,8 @@ test('riwayat menampilkan kegiatan dengan aman dan keadaan kosong', () => {
   assert.match(html, /&lt;img src=x&gt;/);
   assert.match(html, /role="switch" aria-checked="true"/);
 });
+
+test('tabel eksperimen menaruh hasil terbaru di baris pertama', () => {
+  const html = renderScreen('experiment', { activeLevel: 1, experiment: { id: 1, event: 'angka', results: ['A', 'G', 'A', 'A'], checkpoints: [2, 4], table: true } });
+  assert.ok(html.indexOf('<td>4</td>') < html.indexOf('<td>2</td>'));
+});

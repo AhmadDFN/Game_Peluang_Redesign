@@ -69,3 +69,11 @@ export const initChartCursor = (getData) => {
   document.addEventListener('pointerdown', move);
   document.addEventListener('pointermove', move);
 };
+
+// SVG mengecil dan membesar bersama wadahnya; ukuran huruf dihitung balik agar selalu 13 px di layar.
+const TICK_PX = 13;
+export const fitChartText = () => {
+  const svg = document.querySelector('.screen.is-active [data-chart], [data-render="experiment"] [data-chart]');
+  const scale = svg?.getScreenCTM()?.a;
+  if (scale) svg.style.setProperty('--tick-size', `${(TICK_PX / scale).toFixed(2)}px`);
+};

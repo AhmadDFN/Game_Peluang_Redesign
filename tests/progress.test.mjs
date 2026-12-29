@@ -50,6 +50,6 @@ test('bintang dan riwayat tersimpan; data rusak dibuang', () => {
   const progress = { ...emptyProgress(), learned: [1, 3], trials: { 1: 100, 2: 0, 3: 10000 }, history: [entry] };
   saveProgress(progress, memory);
   assert.deepEqual(loadProgress(memory), progress);
-  const broken = '{"quizByLevel":{},"learned":[1,1,9,"2"],"trials":{"1":"x","2":-4,"3":99999},"history":[null,{"id":1},{"id":5,"at":1700000000000,"level":2,"kind":"eksperimen","detail":"100 percobaan"},{"id":6,"at":1e99,"level":1,"kind":"kuis","detail":"x"}]}';
+  const broken = '{"quizByLevel":{},"learned":[1,1,9,"2"],"trials":{"1":"x","2":-4,"3":99999},"history":[null,{"id":1},{"id":5,"at":1700000000000,"level":2,"kind":"eksperimen","detail":"100 percobaan"},{"id":6,"at":1e99,"level":1,"kind":"kuis","detail":"x"},{"id":7,"at":null,"level":1,"kind":"kuis","detail":"x"}]}';
   assert.deepEqual(loadProgress(storage(broken)), { ...emptyProgress(), learned: [1], trials: { 1: 0, 2: 0, 3: 10000 }, history: [entry] });
 });

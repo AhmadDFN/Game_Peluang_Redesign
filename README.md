@@ -6,7 +6,7 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?logo=javascript&logoColor=black)
-![Tests](https://img.shields.io/badge/Tests-68%20passing-D4AF37)
+![Tests](https://img.shields.io/badge/Tests-69%20passing-D4AF37)
 
 > Dibuat untuk pembelajaran matematika di lingkungan Universitas PGRI Madiun (UNIPMA).
 
@@ -87,7 +87,7 @@ Tes memakai test runner bawaan Node.js (tanpa dependensi tambahan):
 node --test
 ```
 
-Suite mencakup mesin matematika, alur permainan, spinner, sesi, penyimpanan progres, renderer, dan animasi. Hasil terakhir: 68 tes lulus, 0 gagal.
+Suite mencakup mesin matematika, alur permainan, spinner, sesi, penyimpanan progres, renderer, dan animasi. Hasil terakhir: 69 tes lulus, 0 gagal.
 
 ## Struktur proyek
 
@@ -148,7 +148,7 @@ Selesai dan terverifikasi:
 - Tiga arena (koin, dadu, spinner) dan lima mode berfungsi.
 - Semua level terbuka tanpa prasyarat; kuis opsional.
 - Buku teori wajib dengan hitung mundur 5 detik sebelum lanjut.
-- 68 tes otomatis lulus.
+- 69 tes otomatis lulus.
 - Deployment live di <https://ahmaddanyfn.me> terverifikasi 25 Desember 2026.
 
 Belum selesai:

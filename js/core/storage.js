@@ -10,7 +10,7 @@ const MAX_DATE_MS = 8.64e15;
 export const emptyProgress = () => ({ quizByLevel: { 1: [], 2: [], 3: [] }, learned: [], trials: { 1: 0, 2: 0, 3: 0 }, history: [] });
 const byLevel = (read) => Object.fromEntries(ACTIVE_LEVELS.map((level) => [level, read(level)]));
 const sanitizeTrials = (value) => Number.isInteger(value) && value > 0 ? Math.min(value, MAX_TRIALS) : 0;
-const isHistoryEntry = (entry) => Boolean(entry) && Number.isFinite(entry.id) && Math.abs(entry.at) <= MAX_DATE_MS
+const isHistoryEntry = (entry) => Boolean(entry) && Number.isFinite(entry.id) && Number.isFinite(entry.at) && Math.abs(entry.at) <= MAX_DATE_MS
   && ACTIVE_LEVELS.includes(entry.level) && HISTORY_KINDS.includes(entry.kind) && typeof entry.detail === "string";
 // Hanya awalan berurutan (mudah, normal, sukar) yang sah.
 const sanitize = (list) => {

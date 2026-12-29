@@ -160,6 +160,16 @@ const startExperiment = () => {
   goTo(SCREEN.EXPERIMENT);
 };
 
+// Satu entri riwayat per eksperimen; diperbarui saat percobaan bertambah atau kejadian diganti.
+const recordExperiment = () => {
+  const { session } = getState();
+  const { id, results } = session.experiment;
+  if (!results.length) return false;
+  const { event } = experimentData(session);
+  const detail = `${formatNumber(results.length)} percobaan · ${event.label} ${formatPercent(summarize(results, event).value)}`;
+  return saveMilestone((progress) => recordHistory(recordTrials(progress, session.activeLevel, results.length), historyEntry('eksperimen', detail, id)));
+};
+
 const runExperiment = (count) => {
   const { session, app } = getState();
   const { experiment, activeLevel } = session;
@@ -169,10 +179,7 @@ const runExperiment = (count) => {
   updateExperiment({ results, checkpoints: [...experiment.checkpoints, results.length] });
   playCoinPhase('coinImpact');
   vibrateLanding(navigator, reducedMotion());
-  const { event } = experimentData(getState().session);
-  const detail = `${formatNumber(results.length)} percobaan · ${event.label} ${formatPercent(summarize(results, event).value)}`;
-  const newStar = saveMilestone((progress) => recordHistory(recordTrials(progress, activeLevel, results.length), historyEntry('eksperimen', detail, experiment.id)));
-  if (newStar) updateSession((current) => ({ ...current, newStar: true }));
+  if (recordExperiment()) updateSession((current) => ({ ...current, newStar: true }));
 };
 
 const startQuizLevel = (quizLevel) => updateSession((session) => ({
@@ -288,6 +295,11 @@ const submitQuiz = () => {
     quizFeedback: result.correct ? 'correct' : attempts === 1 ? 'hint' : 'answer',
     quizCorrect: state.session.quizCorrect + (result.correct && attempts === 1 ? 1 : 0)
   } }));
+  // Dicatat saat soal terakhir benar, bukan saat ringkasan dibuka, karena ringkasan bisa dilewati.
+  if (result.correct && !nextQuizLevel(quizQuestionsFor(level), session.quizLevel)) {
+    const { quizCorrect, quizAsked } = getState().session;
+    saveMilestone((current) => recordHistory(current, historyEntry('kuis', `Benar pada percobaan pertama ${quizCorrect} dari ${quizAsked}`)));
+  }
   renderQuizDialog();
   if (result.correct) quizPart('[data-quiz-next]').focus();
   else quizPart('input').select();
@@ -295,7 +307,6 @@ const submitQuiz = () => {
 
 const showQuizSummary = () => {
   const { quizCorrect, quizAsked, newStar } = getState().session;
-  saveMilestone((progress) => recordHistory(progress, historyEntry('kuis', `Benar pada percobaan pertama ${quizCorrect} dari ${quizAsked}`)));
   updateSession((session) => ({ ...session, quizSummaryShown: true }));
   quizPart('[data-question]').textContent = 'Semua soal selesai!';
   quizPart('[data-quiz-feedback]').textContent = `Benar pada percobaan pertama: ${quizCorrect} dari ${quizAsked} soal.${newStar ? ' ★ Bintang Kuis didapat!' : ''}`;
@@ -374,13 +385,15 @@ const ACTIONS = {
     const progress = clearHistory(getState().progress);
     saveProgress(progress);
     updateState((state) => ({ ...state, progress }));
+    // Tombol pembuka dialog sudah hilang; fokus dipindahkan setelah dialog tertutup.
+    window.setTimeout(() => document.getElementById('history-title')?.focus(), 0);
   },
   'close-sheet': closeSheet,
   'start-learning': startLearningMode,
   'select-mode-experiment': startExperiment,
   'toggle-experiment-table': () => updateExperiment({ table: !getState().session.experiment.table }),
   'reset-experiment': () => updateExperiment({ ...emptyExperiment(getState().session.experiment.event), table: getState().session.experiment.table }),
-  ...Object.fromEntries(Object.values(EXPERIMENT_EVENTS).flat().map(({ id }) => [`experiment-event-${id}`, () => updateExperiment({ event: id })])),
+  ...Object.fromEntries(Object.values(EXPERIMENT_EVENTS).flat().map(({ id }) => [`experiment-event-${id}`, () => { updateExperiment({ event: id }); recordExperiment(); }])),
   ...Object.fromEntries([10, 100, 1000].map((count) => [`run-${count}`, () => runExperiment(count)])),
   'count-dec': () => changeCount(-1),
   'count-inc': () => changeCount(1),

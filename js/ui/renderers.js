@@ -3,7 +3,7 @@ import { lastOutcome } from "../core/gameFlow.js?v=r110";
 import { SPINNER_WAYANG } from "../core/spinner.js?v=r110";
 import { EXPERIMENT_EVENTS, MAX_TRIALS, frequencySeries, summarize } from "../core/experiment.js?v=r110";
 import { starsFor } from "../core/progress.js?v=r110";
-import { frequencyChart } from "./chart.js?v=r110";
+import { fitChartText, frequencyChart } from "./chart.js?v=r110";
 import { escapeHtml, formatNumber, formatPercent } from "./format.js?v=r110";
 import { getState, subscribe } from "../core/gameState.js?v=r110";
 
@@ -225,24 +225,23 @@ const modeCard = (action, title, description, earned) => `
   </button>`;
 
 const PENDING_TITLE = { solo: 'Belajar Mandiri', friends: 'Belajar Bergantian' };
-const renderPackageSheet = (session) => {
+const packageStepper = (session) => {
   const limit = maxPackagesFor(session.activeLevel);
   const count = Math.min(session.packageCount, limit);
-  return `<div class="sheet-backdrop" data-action="close-sheet" data-action-self>
+  return `<div><strong id="count-label">Jumlah paket</strong><span>1 paket = dua ${textFor(session).trial} · maksimum ${limit}</span></div>
+    <div class="stepper-controls">
+      <button class="btn-icon" type="button" data-action="count-dec" aria-label="Kurangi jumlah paket" ${count <= 1 ? 'aria-disabled="true"' : ''}>−</button>
+      <output aria-live="polite" data-package-count>${count}</output>
+      <button class="btn-icon" type="button" data-action="count-inc" aria-label="Tambah jumlah paket" ${count >= limit ? 'aria-disabled="true"' : ''}>+</button>
+    </div>`;
+};
+const renderPackageSheet = (session) => `<div class="sheet-backdrop" data-action="close-sheet" data-action-self>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       <h2 id="sheet-title">${PENDING_TITLE[session.pendingMode]}</h2>
-      <div class="count-stepper" role="group" aria-labelledby="count-label">
-        <div><strong id="count-label">Jumlah paket</strong><span>1 paket = dua ${textFor(session).trial} · maksimum ${limit}</span></div>
-        <div class="stepper-controls">
-          <button class="btn-icon" type="button" data-action="count-dec" aria-label="Kurangi jumlah paket" ${count <= 1 ? 'aria-disabled="true"' : ''}>−</button>
-          <output aria-live="polite" data-package-count>${count}</output>
-          <button class="btn-icon" type="button" data-action="count-inc" aria-label="Tambah jumlah paket" ${count >= limit ? 'aria-disabled="true"' : ''}>+</button>
-        </div>
-      </div>
+      <div class="count-stepper" role="group" aria-labelledby="count-label">${packageStepper(session)}</div>
       <div class="sheet-actions">${button('Batal', 'close-sheet')}${button('Mulai', 'start-learning', 'button-primary')}</div>
     </div>
   </div>`;
-};
 
 const renderModeSelect = ({ session, progress }) => {
   const level = session.activeLevel || 1;
@@ -508,7 +507,7 @@ export const experimentData = ({ activeLevel, experiment }) => {
 
 const experimentTable = ({ results, checkpoints }, event) => `<div class="experiment-table" tabindex="0" role="region" aria-label="Tabel frekuensi relatif">
   <table><thead><tr><th scope="col">Percobaan</th><th scope="col">Muncul</th><th scope="col">Frekuensi relatif</th></tr></thead>
-  <tbody>${checkpoints.map((n) => { const part = summarize(results.slice(0, n), event); return `<tr><td>${formatNumber(n)}</td><td>${formatNumber(part.count)}</td><td>${formatPercent(part.value)}</td></tr>`; }).join('') || '<tr><td colspan="3">Belum ada percobaan.</td></tr>'}</tbody></table></div>`;
+  <tbody>${[...checkpoints].reverse().map((n) => { const part = summarize(results.slice(0, n), event); return `<tr><td>${formatNumber(n)}</td><td>${formatNumber(part.count)}</td><td>${formatPercent(part.value)}</td></tr>`; }).join('') || '<tr><td colspan="3">Belum ada percobaan.</td></tr>'}</tbody></table></div>`;
 
 const experimentMessage = (session, event, summary) => {
   if (session.newStar) return '★ Bintang Eksperimen didapat!';
@@ -592,10 +591,14 @@ export const renderAll = (state) => {
     target.querySelector('.book-footer-actions').innerHTML = renderBookFooter(state);
   } else {
     const action = target.contains(document.activeElement) && document.activeElement.dataset.action;
-    target.innerHTML = html;
+    // Mengubah jumlah paket tidak membangun ulang lembar, agar animasi masuknya tidak terulang.
+    const stepper = screen === SCREEN.MODE_SELECT && state.session.pendingMode && target.querySelector('.count-stepper');
+    if (stepper) stepper.innerHTML = packageStepper(state.session);
+    else target.innerHTML = html;
     if (action) target.querySelector(`button[data-action="${action}"]`)?.focus({ preventScroll: true });
   }
   renderedMarkup.set(target, html);
+  fitChartText();
 };
 
-export const initRenderers = () => { renderAll(getState()); return subscribe(renderAll); };
+export const initRenderers = () => { window.addEventListener('resize', fitChartText); renderAll(getState()); return subscribe(renderAll); };

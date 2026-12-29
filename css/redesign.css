@@ -118,7 +118,7 @@
 }
 
 /* Tablet, desktop, dan ponsel mendatar */
-@media (min-width: 640px) {
+@media (min-width: 640px), (orientation: landscape) and (max-height: 540px) {
   .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .redesign-credits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .redesign-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; }
@@ -131,11 +131,13 @@
   .book-footer-actions, .redesign-credits ~ .button { align-self: center; }
   .book-footer-actions { width: min(100%, 360px); }
 }
-@media (min-width: 640px) and (max-height: 500px) {
+@media (orientation: landscape) and (max-height: 540px) {
   .level-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .level-card { flex-direction: column; justify-content: center; gap: 8px; text-align: center; }
   .level-card > svg { display: none; }
-  .level-art { width: 64px; }
+  .level-art { width: 56px; }
+  .level-card { min-height: 0; padding: 10px; }
+  .level-card .choice-text { justify-items: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

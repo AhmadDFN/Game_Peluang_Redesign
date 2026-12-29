@@ -1,6 +1,6 @@
 # Eksperimen Frekuensi dan Navigasi Mobile — Rencana
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Menambah eksperimen frekuensi relatif, bintang, riwayat, getaran, dan navigasi mode/level yang lebih ringkas.
 
@@ -45,4 +45,4 @@
 - [x] Tes gagal, implementasi, tes lulus, commit
 
 ### Task 5: Verifikasi dan dokumen
-- [ ] Uji ketuk dan 10 ukuran layar; perbarui README, ARCHITECTURE, kebijakan privasi; reviewer; push branch
+- [x] Uji ketuk dan 10 ukuran layar; perbarui README, ARCHITECTURE, kebijakan privasi; reviewer; push branch
