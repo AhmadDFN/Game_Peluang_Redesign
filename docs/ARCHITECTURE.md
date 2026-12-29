@@ -5,7 +5,7 @@ Frontend modular HTML/CSS/Vanilla JavaScript ES modules tanpa bundler/backend. A
 ## Berkas
 
 - `index.html`: shell splash, menu, pilihan level/mode, buku, arena koin/dadu/spinner, dan dialog Uji Pemahaman opsional.
-- `css/theme.css`: variabel tema Dark & Gold; `css/redesign.css` bersama `base.css`, `layout.css`, `components.css`, `animations.css`: layout, animasi, aksesibilitas.
+- `css/theme.css`: variabel tema Dark & Gold; `base.css` kerangka layar dan area aman; `components.css` tombol, kartu pilihan, dialog; `redesign.css` menu, buku, kredit; `arena.css` satu kerangka arena untuk koin, dadu, dan spinner; `animations.css` gerak.
 - `js/core/constants.js`: mode, layar, batas maksimal lima paket.
 - `js/core/mathEngine.js`: enumerasi A/G, peluang urutan, parsing jawaban ekuivalen, lempar koin/dadu terinjeksi random, penilaian hasil kompetisi. Pure; tanpa DOM/state global.
 - `js/core/spinner.js`: 12 tokoh wayang bernama sebagai satu sumber data, undian seragam, dan penjelasan peluang 1/12. Ganti label/ilustrasi wayang terpusat di sini.
@@ -20,6 +20,6 @@ Frontend modular HTML/CSS/Vanilla JavaScript ES modules tanpa bundler/backend. A
 
 ## Aturan state
 
-`session.activeLevel` 1/2/3, `mode`, `friendMode`, `packageCount` 1..5, `phase`, `results`, `turn`, `contest`, `quizLevel`, `dieResult`, `spinnerResult`, dan `spinnerSpinning`. `progress.quizCompleted` hanya riwayat latihan Uji Pemahaman; progres lama `bossPassed` tetap aman tersimpan tetapi tidak dipakai sebagai syarat apa pun. Reset sesi tidak menghapus progres.
+`session.activeLevel` 1/2/3, `mode`, `friendMode`, `packageCount` 1..5, `phase`, `results`, `turn`, `contest`, `quizLevel`, `tossing`, `tossResult`, `polyaOpen`, dan `hintOpen`. `progress.quizByLevel` menyimpan riwayat Uji Pemahaman per level dan tidak mengunci apa pun; format lama `quizCompleted` dipindahkan ke level 1 saat dimuat. Reset sesi tidak menghapus progres.
 
-Satu paket belajar pada setiap arena = tepat dua entri hasil. Batas paket: koin 5, dadu 3, spinner 3. Progres kuis disimpan bersama antarlevel. Penjelasan Polya dihasilkan setelah paket terakhir dari `explainOutcome()` per pasangan. Kontrol kompetisi menggunakan target hasil Komputer dan penghitung seri berturut-turut; dua seri memicu target baru. Kuis menilai nilai teoretis. Level 2 menggunakan mesin sesi berpasangan dengan n(S) = 36. Level 3 memakai mesin sesi yang sama dengan Level 1 (paket dua putaran, giliran, Polya, kuis, kompetisi) tetapi hasilnya indeks wayang dari `drawSpinner()` seragam 0..11; arena `coin-gate` menukar koin dengan roda spinner, dan `explainSpinnerPair()` menghasilkan pembuktian Polya dengan n(S) = 144.
+Satu paket belajar pada setiap arena = tepat dua entri hasil. Batas paket: koin 5, dadu 3, spinner 3. Progres kuis disimpan terpisah per level. Penjelasan Polya dihasilkan setelah paket terakhir dari `explainOutcome()` per pasangan. Kontrol kompetisi menggunakan target hasil Komputer dan penghitung seri berturut-turut; dua seri memicu target baru. Kuis menilai nilai teoretis. Level 2 menggunakan mesin sesi berpasangan dengan n(S) = 36. Level 3 memakai mesin sesi yang sama dengan Level 1 (paket dua putaran, giliran, Polya, kuis, kompetisi) tetapi hasilnya indeks wayang dari `drawSpinner()` seragam 0..11; arena `coin-gate` menukar koin dengan roda spinner, dan `explainSpinnerPair()` menghasilkan pembuktian Polya dengan n(S) = 144.

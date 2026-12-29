@@ -6,7 +6,7 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?logo=javascript&logoColor=black)
-![Tests](https://img.shields.io/badge/Tests-32%20passing-D4AF37)
+![Tests](https://img.shields.io/badge/Tests-44%20passing-D4AF37)
 
 > Dibuat untuk pembelajaran matematika di lingkungan Universitas PGRI Madiun (UNIPMA).
 
@@ -35,8 +35,8 @@ Tampilan memakai tema Panggung Peluang: latar gelap, aksen emas, dan 12 tokoh wa
 2. Pilih **Mulai Bermain**, lalu pilih level: Gerbang Koin, Arena Dadu, atau Arena Spinner.
 3. Buku Teori level itu terbuka otomatis dan wajib dibaca. Tombol lanjut baru aktif setelah hitung mundur 5 detik selesai.
 4. Pilih mode: **Belajar Mandiri**, **Belajar Bergantian**, **Kompetisi Teman**, atau **Uji Pemahaman**.
-5. Pada mode belajar, pilih jumlah paket (1 sampai 5). Setiap paket terdiri dari dua percobaan; setelah semua paket selesai, pembuktian Polya muncul per paket.
-6. Pada Kompetisi Teman, Komputer mengundi target (misalnya AG). Pemain A dan B masing-masing melakukan percobaan; tepat satu yang cocok target menang. Dua seri berturut-turut membuat Komputer mengundi target baru.
+5. Pada mode belajar, pilih jumlah paket (koin sampai 5, dadu dan spinner sampai 3). Setiap paket terdiri dari dua percobaan; setelah semua paket selesai, pembuktian Polya muncul per paket.
+6. Pada Kompetisi Teman, Komputer mengundi target (misalnya Gambar). Pemain A dan B masing-masing melakukan percobaan; tepat satu yang cocok target menang. Dua seri berturut-turut membuat Komputer mengundi target baru.
 7. Uji Pemahaman bersifat opsional: duga, lakukan satu percobaan, jawab pertanyaan di pop-up, lalu baca pembahasannya. Hasil kuis tidak membuka atau mengunci level mana pun.
 
 ## Level dan mode
@@ -44,7 +44,7 @@ Tampilan memakai tema Panggung Peluang: latar gelap, aksen emas, dan 12 tokoh wa
 | Level | Arena | Satu percobaan | Dua percobaan (satu paket) | Maks. paket |
 | --- | --- | ---: | ---: | ---: |
 | 1 | Gerbang Koin (A = Angka, G = Gambar) | n(S) = 2 | n(S) = 4 | 5 |
-| 2 | Arena Dadu (dua dadu dilempar berpasangan) | 6 sisi per dadu | n(S) = 36 | 3 |
+| 2 | Arena Dadu (satu dadu dilempar dua kali) | n(S) = 6 | n(S) = 36 | 3 |
 | 3 | Arena Spinner (12 wayang, W1 sampai W12) | n(S) = 12 | n(S) = 144 | 3 |
 
 Semua level terbuka dari awal; tidak ada prasyarat antarlevel. Pada Level 2 dan 3, sistem paket, giliran, Polya, kuis, dan kompetisi sama dengan Level 1; yang berubah hanya alat peraga dan ruang sampelnya.
@@ -85,7 +85,7 @@ Tes memakai test runner bawaan Node.js (tanpa dependensi tambahan):
 node --test
 ```
 
-Suite mencakup mesin matematika, alur permainan, spinner, sesi, penyimpanan progres, renderer, dan animasi. Hasil terakhir: 32 tes lulus, 0 gagal.
+Suite mencakup mesin matematika, alur permainan, spinner, sesi, penyimpanan progres, renderer, dan animasi. Hasil terakhir: 44 tes lulus, 0 gagal.
 
 ## Struktur proyek
 
@@ -95,7 +95,7 @@ Game_Peluang_Redesign/
 ├── .htaccess           # Cache-Control untuk js/css di Apache/Hostinger
 ├── css/
 │   ├── theme.css       # Token warna Dark & Gold
-│   └── …               # base, layout, components, animations, redesign
+│   └── …               # base, components, animations, redesign (menu), arena
 ├── js/
 │   ├── core/
 │   │   ├── constants.js     # Nama layar, mode, identitas, batas paket
@@ -111,9 +111,9 @@ Game_Peluang_Redesign/
 │   │   ├── inputHandlers.js # Aksi tombol
 │   │   └── screenManager.js # Pergantian layar dan fokus
 │   └── levels/
-│       └── coinGate.js      # Animasi koin, dadu, spinner
+│       └── coinGate.js      # Animasi koin
 ├── assets/images/      # Logo kampus dan 12 gambar wayang
-├── tests/              # 9 file tes Node
+├── tests/              # 10 file tes Node
 └── docs/               # GDD, arsitektur, aturan, progres, roadmap
 ```
 
@@ -141,13 +141,12 @@ Selesai dan terverifikasi:
 - Tiga arena (koin, dadu, spinner) dan empat mode berfungsi.
 - Semua level terbuka tanpa prasyarat; kuis opsional.
 - Buku teori wajib dengan hitung mundur 5 detik sebelum lanjut.
-- 32 tes otomatis lulus.
+- 44 tes otomatis lulus.
 - Deployment live di <https://ahmaddanyfn.me> terverifikasi 25 Desember 2026.
 
 Belum selesai:
 
 - Pengujian pada perangkat fisik dan audit aksesibilitas lengkap.
-- Redaksi soal kuis spinner tingkat Sukar masih perlu diputuskan (lihat [catatan serah terima](docs/SERAH_TERIMA.md)).
 
 ## Pengembang
 

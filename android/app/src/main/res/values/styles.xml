@@ -13,6 +13,11 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- Latar di belakang status bar dan bar gestur; ikon sistem berwarna terang. -->
+        <item name="android:windowBackground">@color/probifyBackground</item>
+        <item name="android:statusBarColor">@color/probifyBackground</item>
+        <item name="android:navigationBarColor">@color/probifyBackground</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
 

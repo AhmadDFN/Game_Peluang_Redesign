@@ -3,17 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0F19" />
     <meta name="description" content="Probify — game edukasi teori peluang untuk jenjang SMA." />
     <title>Probify — Probability + Simplify</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B0F19' stroke='%23D4AF37' stroke-width='4'/%3E%3Cpath d='M32 10 L46 34 L38 52 L26 52 L18 34 Z' fill='%23D4AF37'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="./css/theme.css?v=nw1" />
-    <link rel="stylesheet" href="./css/base.css?v=nw2" />
-    <link rel="stylesheet" href="./css/layout.css?v=nw2" />
-    <link rel="stylesheet" href="./css/components.css?v=nw3" />
-    <link rel="stylesheet" href="./css/animations.css?v=nw2" />
-    <link rel="stylesheet" href="./css/redesign.css?v=nw47" />
+    <link rel="stylesheet" href="./css/theme.css?v=r102" />
+    <link rel="stylesheet" href="./css/base.css?v=r102" />
+    <link rel="stylesheet" href="./css/components.css?v=r102" />
+    <link rel="stylesheet" href="./css/animations.css?v=r102" />
+    <link rel="stylesheet" href="./css/redesign.css?v=r102" />
+    <link rel="stylesheet" href="./css/arena.css?v=r102" />
   </head>
-  <body class="panggung-peluang">
+  <body>
     <div id="app" class="app-shell">
       <main id="screen-root" class="screen-root">
         <section id="splash-unipma" class="screen splash-screen" data-screen="splash-unipma" data-action="skip-splash" aria-labelledby="splash-unipma-title">
@@ -41,7 +42,7 @@
         </section>
 
         <section id="main-menu" class="screen page-screen" data-screen="main-menu" aria-labelledby="main-menu-title" hidden>
-          <div class="page-content page-content-centered" data-render="main-menu"></div>
+          <div class="page-content" data-render="main-menu"></div>
         </section>
 
         <section id="mode-select" class="screen page-screen" data-screen="mode-select" aria-labelledby="mode-select-title" hidden>
@@ -65,34 +66,28 @@
         </section>
       </main>
 
-      <dialog id="quiz-dialog" class="level-info-dialog learning-dialog" aria-labelledby="quiz-dialog-title">
-        <form id="quiz-form">
+      <dialog id="quiz-dialog" class="app-dialog" aria-labelledby="quiz-dialog-title">
+        <form id="quiz-form" class="dialog-content" novalidate>
           <h2 id="quiz-dialog-title">Uji Pemahaman</h2>
           <p data-question></p>
-          <label for="quiz-answer">Jawaban peluang</label>
-          <input id="quiz-answer" name="answer" type="text" autocomplete="off" placeholder="Contoh: 1/2 atau 50%" required />
+          <div class="quiz-fields" data-quiz-fields>
+            <label for="quiz-answer">Jawaban peluang</label>
+            <input id="quiz-answer" name="answer" type="text" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="Contoh: 1/2, 0,5, atau 50%" />
+          </div>
           <p data-quiz-feedback role="status" aria-live="polite"></p>
-          <button class="button button-primary" type="submit">Periksa Jawaban</button>
-          <button class="button button-secondary" type="button" data-quiz-next data-action="quiz-next" hidden>Lanjut</button>
+          <button class="button button-primary" type="submit" data-quiz-submit>Periksa Jawaban</button>
+          <button class="button button-primary" type="button" data-quiz-next data-action="quiz-next" hidden>Soal berikutnya</button>
         </form>
       </dialog>
-      <dialog id="level-info" class="level-info-dialog" aria-labelledby="level-info-title" aria-describedby="level-info-description">
-        <div class="level-info-content">
-          <form method="dialog">
-            <button class="btn-icon dialog-close" aria-label="Tutup informasi" title="Tutup">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 6L6 18M6 6l12 12"/>
-              </svg>
-            </button>
-          </form>
-          <p class="eyebrow">Petunjuk</p>
-          <h2 id="level-info-title">Pilih Level</h2>
+      <dialog id="level-info" class="app-dialog" aria-labelledby="level-info-title" aria-describedby="level-info-description">
+        <form method="dialog" class="dialog-content">
+          <h2 id="level-info-title">Petunjuk level</h2>
           <p id="level-info-description">Semua level dapat dimainkan langsung. Uji Pemahaman bersifat opsional dan tidak mengunci level mana pun.</p>
-          <form method="dialog"><button class="button button-primary">Mengerti</button></form>
-        </div>
+          <button class="button button-primary">Mengerti</button>
+        </form>
       </dialog>
     </div>
 
-    <script type="module" src="./js/core/gameController.js?v=nw30"></script>
+    <script type="module" src="./js/core/gameController.js?v=r102"></script>
   </body>
 </html>

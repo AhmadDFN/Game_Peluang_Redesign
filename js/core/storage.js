@@ -1,14 +1,17 @@
 const STORAGE_KEY = "probify.redesign.preferences";
 const PROGRESS_KEY = "probify.redesign.progress";
 const LEVELS = ["mudah", "normal", "sukar"];
-const emptyProgress = () => ({ quizCompleted: [], bossPassed: false });
+const ACTIVE_LEVELS = [1, 2, 3];
+export const emptyProgress = () => ({ quizByLevel: { 1: [], 2: [], 3: [] } });
+// Hanya awalan berurutan (mudah, normal, sukar) yang sah.
+const sanitize = (list) => {
+  const firstMissing = LEVELS.findIndex((level) => !Array.isArray(list) || !list.includes(level));
+  return LEVELS.slice(0, firstMissing === -1 ? LEVELS.length : firstMissing);
+};
 const normalizeProgress = (value) => {
-  const quizCompleted = [];
-  for (const level of LEVELS) {
-    if (!Array.isArray(value.quizCompleted) || !value.quizCompleted.includes(level)) break;
-    quizCompleted.push(level);
-  }
-  return { quizCompleted, bossPassed: value.bossPassed === true && quizCompleted.includes('sukar') };
+  // Versi lama menyimpan satu daftar untuk semua level; dipindahkan ke level 1 saja.
+  const source = value.quizByLevel ?? { 1: value.quizCompleted };
+  return { quizByLevel: Object.fromEntries(ACTIVE_LEVELS.map((level) => [level, sanitize(source[level])])) };
 };
 
 export const loadProgress = (storage) => {

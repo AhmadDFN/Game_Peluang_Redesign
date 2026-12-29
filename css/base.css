@@ -1,26 +1,49 @@
 * { box-sizing: border-box; }
 
-html { width: 100%; min-height: 100dvh; overflow-x: hidden; overflow-y: auto; background: var(--color-bg); }
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--color-bg); }
 
 body {
-  margin: 0;
-  width: 100%; min-height: 100dvh; height: auto; overflow-x: hidden; overflow-y: auto; user-select: none;
-  background: var(--color-bg);
-  color: var(--color-text);
+  color: var(--redesign-ink);
   font-family: var(--font-sans);
   font-size: var(--font-size-md);
   line-height: 1.5;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
-button, a { font: inherit; }
-button { cursor: pointer; }
-button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+button, a, input, select { font: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+input { user-select: text; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [tabindex="0"]:focus-visible {
   outline: 3px solid var(--color-gold-bright);
-  outline-offset: 4px;
+  outline-offset: 2px;
 }
+/* Judul menerima fokus lewat kode saat pindah layar (pembaca layar); bukan kontrol, jadi tanpa garis fokus. */
+[tabindex="-1"]:focus { outline: none; }
 
-img { max-width: 100%; display: block; }
-h1, h2, h3, p { margin-top: 0; }
-h1, h2, h3 { line-height: 1.15; }
-a { color: inherit; }
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.15; font-family: var(--font-display); }
 [hidden] { display: none !important; }
+
+/* ─── Kerangka layar: tiap .screen adalah satu-satunya area gulir ─────────── */
+.app-shell { height: 100%; background: radial-gradient(ellipse at 80% 14%, var(--redesign-halo), transparent 46%), var(--color-bg); }
+.screen-root { position: relative; height: 100%; overflow: hidden; }
+.screen {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--safe-top) + 12px) calc(var(--safe-right) + var(--gutter)) calc(var(--safe-bottom) + 12px) calc(var(--safe-left) + var(--gutter));
+}
+.page-content { height: 100%; width: 100%; max-width: var(--content-width); margin-inline: auto; }
+
+.splash-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; cursor: pointer; background: radial-gradient(circle at center, var(--color-surface) 0%, var(--color-bg) 58%); }
+.splash-content { display: grid; justify-items: center; gap: 12px; }
+.splash-logo { width: min(16rem, 60vw, 45vh); height: auto; }
+.splash-institution { color: var(--color-text-muted); font-size: var(--font-size-xs); letter-spacing: .14em; line-height: 1.8; }
+.splash-skip, .tagline { color: var(--color-text-muted); font-size: var(--font-size-sm); letter-spacing: .06em; }
+.game-wordmark { color: var(--color-gold-bright); font: 700 var(--font-size-xl)/1.2 var(--font-display); }
+.probify-emblem { width: clamp(6rem, 20vw, 9rem); }

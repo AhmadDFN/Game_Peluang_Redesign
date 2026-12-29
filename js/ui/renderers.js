@@ -1,16 +1,26 @@
-import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=nw6";
-import { QUIZ_QUESTIONS } from "../core/gameFlow.js?v=nw5";
-import { SPINNER_WAYANG } from "../core/spinner.js?v=nw6";
-import { getState, subscribe } from "../core/gameState.js?v=nw4";
+import { AUTHOR_TEXT, CAMPUS_NAME, GAME_MODE, GAME_TITLE, SCREEN, maxPackagesFor } from "../core/constants.js?v=r102";
+import { lastOutcome } from "../core/gameFlow.js?v=r102";
+import { SPINNER_WAYANG } from "../core/spinner.js?v=r102";
+import { getState, subscribe } from "../core/gameState.js?v=r102";
 
-const wayangImgSrc = (index) => `./assets/images/wayang/w${String(index + 1).padStart(2, '0')}.webp?v=nw1`;
-const wayangImage = (index, name, className = 'wayang-art-img') =>
-  `<img class="${className}" src="${wayangImgSrc(index)}" alt="${name}" loading="eager" decoding="async">`;
+const wayangImage = (index, className = 'wayang-art-img') =>
+  `<img class="${className}" src="./assets/images/wayang/w${String(index + 1).padStart(2, '0')}.webp?v=nw1" alt="${SPINNER_WAYANG[index].name}" decoding="async">`;
 
-const button = (label, action, className = "button-secondary") =>
-  `<button class="button ${className}" type="button" data-action="${action}">${label}</button>`;
-const backButton = () =>
-  `<button class="btn-icon btn-back screen-back" type="button" data-action="go-back" aria-label="Kembali"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>`;
+const icon = (paths, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const ICONS = {
+  back: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  next: '<path d="M9 6l6 6-6 6"/>',
+  eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1v.2h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/>',
+  sound: '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>',
+  muted: '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>'
+};
+const button = (label, action, className = "button-secondary", attributes = "") =>
+  `<button class="button ${className}" type="button" data-action="${action}" ${attributes}>${label}</button>`;
+const iconButton = (name, action, label, attributes = "", className = "") =>
+  `<button class="btn-icon ${className}" type="button" data-action="${action}" aria-label="${label}" title="${label}" ${attributes}>${icon(ICONS[name])}</button>`;
+
 const probifyLogo = () =>
   `<svg class="probify-emblem" viewBox="0 0 160 160" role="img" aria-label="Emblem Probify"><defs><linearGradient id="menu-gold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F5D061"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs><circle cx="80" cy="80" r="67" fill="#131A2A" stroke="url(#menu-gold)" stroke-width="5"/><circle cx="80" cy="80" r="51" fill="none" stroke="#D4AF37" stroke-width="2" stroke-dasharray="3 8"/><path d="M48 94c15-26 30-39 48-39 10 0 18 3 26 9" fill="none" stroke="#F5D061" stroke-linecap="round" stroke-width="6"/><path d="M111 62l11 2-7 9" fill="none" stroke="#F5D061" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><text x="80" y="106" fill="#F8FAFC" font-family="Georgia, serif" font-size="38" font-weight="700" text-anchor="middle">P</text></svg>`;
 
@@ -116,7 +126,7 @@ const coinFrontSvgRaw = (idx = 0) => `<svg viewBox="0 0 200 200" width="100%" he
   </g>
   <!-- Lencana Penanda Angka (A) -->
   <rect x="64" y="150" width="72" height="24" rx="12" fill="#D4AF37" stroke="#FFF4B8" stroke-width="1.5"/>
-  <text x="100" y="166" text-anchor="middle" fill="#0B0F19" font-size="13" font-weight="900">ANGKA (A)</text>
+  <text x="100" y="166" text-anchor="middle" fill="#0B0F19" font-size="11" font-weight="900">ANGKA (A)</text>
 </svg>`;
 
 // ─── SVG Koin Neo-Wayang: Sisi G (Gunungan Kayon — Lencana G) ────────────────
@@ -139,16 +149,34 @@ const coinBackSvgRaw = (idx = 0) => `<svg viewBox="0 0 200 200" width="100%" hei
   </g>
   <!-- Lencana Penanda Gambar (G) -->
   <rect x="60" y="150" width="80" height="24" rx="12" fill="#FFE680" stroke="#5C3F05" stroke-width="1.5"/>
-  <text x="100" y="166" text-anchor="middle" fill="#0B0F19" font-size="13" font-weight="900">GAMBAR (G)</text>
+  <text x="100" y="166" text-anchor="middle" fill="#0B0F19" font-size="11" font-weight="900">GAMBAR (G)</text>
 </svg>`;
 
 const coinSideSvg = (side, idx = 0) => side === "front" ? coinFrontSvgRaw(idx) : coinBackSvgRaw(idx);
 
+// ─── Istilah tiap level ───────────────────────────────────────────────────────
+const LEVEL_TEXT = {
+  1: { arena: 'Gerbang Koin', book: 'Koin', object: 'koin', toss: 'Lempar Koin', toss_verb: 'melempar koin', trial: 'lemparan', ready: 'Siap dilempar', moving: 'Koin sedang dilempar…',
+    hint: 'Koin punya dua sisi: S = {A, G}, n(S) = 2. Jika E adalah muncul Angka, n(E) = 1. Maka P(E) = n(E)/n(S) = 1/2.' },
+  2: { arena: 'Arena Dadu', book: 'Dadu', object: 'dadu', toss: 'Lempar Dadu', toss_verb: 'melempar dadu', trial: 'lemparan', ready: 'Siap dilempar', moving: 'Dadu sedang dilempar…',
+    hint: 'Satu paket berisi dua lemparan: S = {(1,1), …, (6,6)}, n(S) = 6 × 6 = 36. Jika E satu pasangan tertentu, n(E) = 1, maka P(E) = 1/36.' },
+  3: { arena: 'Arena Spinner', book: 'Spinner', object: 'spinner', toss: 'Putar Spinner', toss_verb: 'memutar spinner', trial: 'putaran', ready: 'Siap diputar', moving: 'Wayang sedang diputar…',
+    hint: 'Spinner punya dua belas sektor sama besar: S = {W1, …, W12}, n(S) = 12. Jika E adalah satu wayang, n(E) = 1. Maka P(E) = 1/12.' }
+};
+const textFor = (session) => LEVEL_TEXT[session.activeLevel] ?? LEVEL_TEXT[1];
+const isDice = (session) => session.activeLevel === 2;
+const isSpinner = (session) => session.activeLevel === 3;
+
+const outcomeName = (value, session) => isSpinner(session) ? SPINNER_WAYANG[value].name
+  : isDice(session) ? `Mata ${value}`
+  : value === 'A' ? 'Angka (A)' : 'Gambar (G)';
+const outcomeChip = (value, session) => `<span class="outcome-chip">${isSpinner(session) ? wayangImage(value, 'outcome-thumb') : value}</span>`;
+
 // ─── Render Functions ─────────────────────────────────────────────────────────
 const screenHeader = (id, label, title, trailing = "") => `
-  <header class="redesign-header">
-    ${backButton()}
-    <div><p class="redesign-kicker">${label}</p><h1 id="${id}" tabindex="-1">${title}</h1></div>
+  <header class="app-header">
+    ${iconButton('back', 'go-back', 'Kembali')}
+    <div class="app-header-titles"><p class="redesign-kicker">${label}</p><h1 id="${id}" tabindex="-1">${title}</h1></div>
     ${trailing}
   </header>`;
 
@@ -161,117 +189,113 @@ const renderMainMenu = () => `
     <div class="redesign-hero">
       <div class="redesign-intro">
         <p class="redesign-kicker">Probability + Simplify</p>
-        <h1 id="main-menu-title" tabindex="-1">Panggung<br><em>Peluang</em></h1>
-        <p>Dari satu lemparan koin, kenali ruang sampel dan cara menghitung peluang.</p>
-        <div class="redesign-home-actions">
-          ${button("Mulai Bermain", "go-level-select", "button-primary")}
-        </div>
+        <h1 id="main-menu-title" tabindex="-1">Panggung <em>Peluang</em></h1>
+        <p>Lempar koin, dadu, dan putar spinner wayang untuk memahami ruang sampel dan peluang.</p>
       </div>
       <div class="redesign-exhibit" aria-hidden="true">
         ${gununganBackdrop("home")}
         <div class="redesign-orbit"></div>
         <div class="redesign-medal redesign-medal-g">${coinSideSvg("back", "home")}</div>
         <div class="redesign-medal redesign-medal-a">${coinSideSvg("front", "home")}</div>
-        <span class="redesign-sample">A · G</span>
       </div>
+      <div class="redesign-home-actions">${button("Mulai Bermain", "go-level-select", "button-primary")}</div>
     </div>
-    <div class="redesign-footer"><span>${CAMPUS_NAME}</span>${button("Kredit", "go-credits", "redesign-quiet")}</div>
+    <div class="redesign-footer"><span>${CAMPUS_NAME}</span>${button("Kredit", "go-credits", "button-quiet")}</div>
   </div>`;
 
+const modeCard = (action, title, description, primary = false) => `
+  <button class="choice-card ${primary ? 'is-primary' : ''}" type="button" data-action="${action}">
+    <span class="choice-text"><strong>${title}</strong><span>${description}</span></span>${icon(ICONS.next)}
+  </button>`;
+
 const renderModeSelect = (state) => {
-  const { activeLevel, customCount } = state.session;
-  const packageCount = Math.min(state.session.packageCount, maxPackagesFor(activeLevel));
-  const spinner = activeLevel === 3;
-  const dice = activeLevel === 2;
-  return `<div class="redesign-flow learning-flow">
-    ${screenHeader('mode-select-title', `Level ${activeLevel || 1}`, 'Pilih Mode')}
-    <p class="learning-intro">${spinner ? 'Pilih jumlah kejadian dan mode bermain, lalu putar dua belas wayang.' : dice ? 'Pilih jumlah kejadian dan mode bermain, lalu lempar dadu enam sisi.' : 'Buka buku berilustrasi sebelum mulai bermain.'}</p>
-    ${button(spinner ? 'Buku Teori Spinner' : dice ? 'Buku Teori Dadu' : 'Buku Teori Koin', 'go-formula-book', 'button-secondary')}
-    ${(() => { const limit = maxPackagesFor(activeLevel); return `<fieldset class="redesign-difficulty learning-count"><legend>Jumlah kejadian <span>satu paket = ${spinner ? 'dua putaran' : 'dua lemparan'}</span></legend>
-      <div class="learning-count-presets">${Array.from({ length: Math.min(3, limit) }, (_, i) => i + 1).map((n) => `<button class="button button-secondary" type="button" data-action="set-count-${n}" aria-pressed="${!customCount && packageCount === n}">${n} kejadian</button>`).join('')}</div>
-      <label for="custom-count">Kejadian n (1–${limit})</label>
-      <div><input id="custom-count" data-count-input type="number" min="1" max="${limit}" step="1" placeholder="n" value="${customCount ? packageCount : ''}">
-      ${button('Pakai n', 'set-count-custom', 'button-secondary')}</div><p data-count-error role="status"></p>
-    </fieldset>`; })()}
-    <div class="learning-mode-grid">
-      ${button('Belajar Mandiri', 'select-mode-solo', 'button-primary')}
-      ${button('Uji Pemahaman', 'select-mode-quiz')}
-      <div class="learning-friends"><h2>Belajar dengan Teman</h2><div class="learning-friend-actions">${button('Belajar Bergantian', 'select-mode-friends')}${button('Kompetisi Teman', 'select-mode-contest')}</div></div>
+  const { session } = state;
+  const text = textFor(session);
+  const limit = maxPackagesFor(session.activeLevel);
+  const count = Math.min(session.packageCount, limit);
+  return `<div class="screen-flow">
+    ${screenHeader('mode-select-title', `Level ${session.activeLevel || 1} · ${text.arena}`, 'Pilih Mode')}
+    ${button(`${icon(ICONS.book)} Buku Teori ${text.book}`, 'go-formula-book')}
+    <h2 class="section-title">Belajar</h2>
+    <div class="count-stepper" role="group" aria-labelledby="count-label">
+      <div><strong id="count-label">Jumlah paket</strong><span>1 paket = dua ${text.trial} · maksimum ${limit}</span></div>
+      <div class="stepper-controls">
+        <button class="btn-icon" type="button" data-action="count-dec" aria-label="Kurangi jumlah paket" ${count <= 1 ? 'aria-disabled="true"' : ''}>−</button>
+        <output aria-live="polite" data-package-count>${count}</output>
+        <button class="btn-icon" type="button" data-action="count-inc" aria-label="Tambah jumlah paket" ${count >= limit ? 'aria-disabled="true"' : ''}>+</button>
+      </div>
+    </div>
+    <div class="choice-grid">
+      ${modeCard('select-mode-solo', 'Belajar Mandiri', 'Bergantian dengan Komputer, lalu pembuktian Polya.', true)}
+      ${modeCard('select-mode-friends', 'Belajar Bergantian', 'Dua pemain bergantian di satu perangkat.')}
+    </div>
+    <h2 class="section-title">Tantangan</h2>
+    <div class="choice-grid">
+      ${modeCard('select-mode-contest', 'Kompetisi Teman', 'Siapa yang hasilnya sama dengan target?')}
+      ${modeCard('select-mode-quiz', 'Uji Pemahaman', 'Tiga soal, dari mudah sampai sukar.')}
     </div>
   </div>`;
 };
 
-const dieLevelSvg = () => `<svg viewBox="0 0 100 100" role="img" aria-label="Ilustrasi dadu dengan lima mata"><rect x="10" y="10" width="80" height="80" rx="16" fill="#131A2A" stroke="#D4AF37" stroke-width="4"/><g fill="#F5D061"><circle cx="31" cy="31" r="7"/><circle cx="69" cy="31" r="7"/><circle cx="50" cy="50" r="7"/><circle cx="31" cy="69" r="7"/><circle cx="69" cy="69" r="7"/></g></svg>`;
+const dieLevelSvg = () => `<svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="16" fill="#131A2A" stroke="#D4AF37" stroke-width="4"/><g fill="#F5D061"><circle cx="31" cy="31" r="7"/><circle cx="69" cy="31" r="7"/><circle cx="50" cy="50" r="7"/><circle cx="31" cy="69" r="7"/><circle cx="69" cy="69" r="7"/></g></svg>`;
 
 const spinnerLevelSvg = () => {
   const wedge = (index) => {
-    const start = ((index * 30 - 90) * Math.PI) / 180;
-    const end = (((index + 1) * 30 - 90) * Math.PI) / 180;
-    const x0 = 50 + 40 * Math.cos(start);
-    const y0 = 50 + 40 * Math.sin(start);
-    const x1 = 50 + 40 * Math.cos(end);
-    const y1 = 50 + 40 * Math.sin(end);
-    return `<path d="M50 50 L${x0.toFixed(1)} ${y0.toFixed(1)} A40 40 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${index % 2 ? '#2B3346' : '#F5D061'}"/>`;
+    const point = (turn) => { const angle = ((turn * 30 - 90) * Math.PI) / 180; return `${(50 + 40 * Math.cos(angle)).toFixed(1)} ${(50 + 40 * Math.sin(angle)).toFixed(1)}`; };
+    return `<path d="M50 50 L${point(index)} A40 40 0 0 1 ${point(index + 1)} Z" fill="${index % 2 ? '#2B3346' : '#F5D061'}"/>`;
   };
-  return `<svg viewBox="0 0 100 100" role="img" aria-label="Ilustrasi spinner dua belas sektor">${Array.from({ length: 12 }, (_, index) => wedge(index)).join('')}<circle cx="50" cy="50" r="9" fill="#131A2A" stroke="#F5D061" stroke-width="3"/><path d="M50 4 L44 16 L56 16 Z" fill="#F5D061"/></svg>`;
+  return `<svg viewBox="0 0 100 100">${Array.from({ length: 12 }, (_, index) => wedge(index)).join('')}<circle cx="50" cy="50" r="9" fill="#131A2A" stroke="#F5D061" stroke-width="3"/></svg>`;
 };
 
-const renderLevelSelect = (state) => `
-  <div class="redesign-flow redesign-levels">
+const levelCard = (level, art, description) => `
+  <button class="choice-card level-card" type="button" data-action="select-level-${level}">
+    <span class="level-art" aria-hidden="true">${art}</span>
+    <span class="choice-text"><span class="redesign-kicker">Level ${level}</span><strong>${LEVEL_TEXT[level].arena}</strong><span>${description}</span></span>
+    ${icon(ICONS.next)}
+  </button>`;
+
+const renderLevelSelect = () => `
+  <div class="screen-flow">
     ${screenHeader("level-select-title", "Langkah 1 dari 2", "Pilih Level",
       '<button class="btn-icon" type="button" data-action="show-level-info" aria-label="Buka petunjuk level" aria-haspopup="dialog">?</button>')}
-    <div class="redesign-level-grid redesign-level-stack">
-      <article class="redesign-level-card">
-        <div class="redesign-level-art" aria-hidden="true">${coinSideSvg("front", "level")}</div>
-        <div>
-          <p class="redesign-kicker">Level 1 · Permainan terbuka</p>
-          <h2>Gerbang Koin</h2>
-          <p>Kenali sisi Angka dan Gambar lewat percobaan lempar koin.</p>
-          ${button("Masuk Level Koin", "select-level-1", "button-secondary")}
-        </div>
-      </article>
-      <article class="redesign-level-card">
-        <div class="redesign-level-art" aria-hidden="true">${dieLevelSvg()}</div>
-        <div>
-          <p class="redesign-kicker">Level 2 · Permainan terbuka</p>
-          <h2>Arena Dadu</h2>
-          <p>Dua lemparan dadu berpasangan dengan 36 kemungkinan hasil.</p>
-          ${button("Masuk Room Dadu", "select-level-2", "button-secondary")}
-        </div>
-      </article>
-      <article class="redesign-level-card">
-        <div class="redesign-level-art" aria-hidden="true">${spinnerLevelSvg()}</div>
-        <div>
-          <p class="redesign-kicker">Level 3 · Permainan terbuka</p>
-          <h2>Arena Spinner</h2>
-          <p>Tebak wayang lalu putar; peluang satu dari dua belas.</p>
-          ${button("Masuk Room Spinner", "select-level-3", "button-secondary")}
-        </div>
-      </article>
+    <div class="level-list">
+      ${levelCard(1, coinSideSvg("front", "level"), 'Kenali sisi Angka dan Gambar lewat lemparan koin.')}
+      ${levelCard(2, dieLevelSvg(), 'Dua lemparan dadu berurutan, 36 kemungkinan hasil.')}
+      ${levelCard(3, spinnerLevelSvg(), 'Putar dua belas wayang; peluang tiap wayang 1/12.')}
     </div>
   </div>`;
 
+const BOOK_PAGES = {
+  1: () => `
+    <article><h2>Dua sisi koin</h2><div class="book-coins" role="img" aria-label="Ilustrasi sisi Angka A dan sisi Gambar G">${coinSideSvg('front', 'book')} ${coinSideSvg('back', 'book')}</div><p>A berarti Angka dan G berarti Gambar. Satu lemparan: S = {A, G}, n(S) = 2.</p></article>
+    <article><h2>Pohon kemungkinan dua lemparan</h2><svg class="book-tree" viewBox="0 0 340 170" role="img" aria-label="Dari lemparan pertama A atau G bercabang lagi menjadi AA, AG, GA, GG"><path d="M26 84L135 40M26 84L135 130M155 40L290 18M155 40L290 64M155 130L290 108M155 130L290 152" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor" font-size="20"><text x="8" y="91">S</text><text x="138" y="34">A</text><text x="138" y="152">G</text><text x="298" y="25">AA</text><text x="298" y="70">AG</text><text x="298" y="115">GA</text><text x="298" y="160">GG</text></g></svg><p>Urutan penting: AG tidak sama dengan GA. S = {AA, AG, GA, GG}, n(S) = 4.</p></article>
+    <article><h2>Rumus peluang kejadian</h2><p class="formula">P(E) = n(E) / n(S)</p><p>n(E) banyaknya hasil yang cocok; n(S) banyaknya seluruh hasil mungkin. Misal E = tepat AG, n(E) = 1 dari n(S) = 4, maka P(E) = 1/4.</p></article>`,
+  2: () => `
+    <article><h2>Enam sisi dadu</h2><div class="book-die" role="img" aria-label="Ilustrasi enam permukaan dadu bernomor satu sampai enam">${[1, 2, 3, 4, 5, 6].map((v) => `<span>${v}</span>`).join('')}</div><p>Satu dadu punya 6 sisi: S = {1, 2, 3, 4, 5, 6}, n(S) = 6.</p></article>
+    <article><h2>Pasangan dua lemparan</h2><p class="formula">P(E) = n(E) / n(S) = 1/36</p><p>Dua lemparan berurutan membentuk S = {(1,1), (1,2), …, (6,6)}; n(S) = 6 × 6 = 36. Untuk pasangan tertentu seperti (4,6), hanya satu hasil yang memenuhi.</p></article>`,
+  3: () => `
+    <article><h2>Spinner dengan 12 sektor</h2><div class="book-spinner">${SPINNER_WAYANG.map((wayang, i) => `<figure class="book-wayang-card"><span class="book-wayang-frame">${wayangImage(i)}</span><figcaption><b>${wayang.label}</b> ${wayang.name}</figcaption></figure>`).join('')}</div><p>Kedua belas sektor sama besar. Ruang sampel S = {W1, W2, …, W12}; n(S) = 12.</p></article>
+    <article><h2>Peluang satu sektor</h2><p class="formula">P(E) = n(E) / n(S) = 1/12</p><p>Jika E adalah satu tokoh wayang tertentu, hanya satu sektor yang memenuhi dari dua belas kemungkinan.</p></article>`
+};
+
+const renderBookFooter = ({ app, session }) => {
+  const remaining = Math.ceil(((session.bookCountdownUntil ?? 0) - Date.now()) / 1000);
+  if (remaining > 0) return `<button class="button button-primary" type="button" data-action="leave-book" aria-disabled="true">Baca dulu… <span class="book-countdown-number" role="status" aria-label="Buku wajib dibaca, lanjut dalam ${remaining} detik">${remaining}</span></button>`;
+  const label = app.bookReturn === SCREEN.COIN_GATE ? 'Kembali ke permainan' : app.bookIntro ? 'Lanjut Pilih Mode' : 'Kembali ke Pilih Mode';
+  return button(label, 'leave-book', 'button-primary');
+};
+
 const renderFormulaBook = (state) => {
-  const dice = state.session.activeLevel === 2;
-  const spinner = state.session.activeLevel === 3;
-  return `<div class="redesign-flow redesign-book learning-book">
-    ${screenHeader('formula-book-title', spinner ? 'Buku Level 3' : dice ? 'Buku Level 2' : 'Buku Level 1', spinner ? 'Teori Peluang Spinner' : dice ? 'Teori Peluang Dadu' : 'Teori Peluang Koin')}
-    <div class="redesign-lesson">
-      ${spinner ? `<article><h2>Spinner dengan 12 sektor</h2><div class="book-spinner" role="img" aria-label="Spinner berisi 12 tokoh wayang pada sektor sama besar">${SPINNER_WAYANG.map((wayang, i) => `<figure class="book-wayang-card" style="--sector:${i}"><span class="book-wayang-frame">${wayangImage(i, wayang.name)}</span><figcaption>${wayang.name}</figcaption></figure>`).join('')}</div><p>Spinner memiliki dua belas sektor tokoh wayang sama besar. Ruang sampel S = {W1, W2, …, W12}; n(S) = 12.</p></article>
-        <article><h2>Peluang satu sektor</h2><p class="formula">P(E) = n(E) / n(S) = 1/12</p><p>Jika E adalah satu tokoh wayang tertentu, hanya satu sektor yang memenuhi dari dua belas kemungkinan.</p></article>` : dice ? `<article><h2>Enam sisi &amp; pasangan dadu</h2><div class="book-die" role="img" aria-label="Ilustrasi enam permukaan dadu bernomor satu sampai enam">${[1, 2, 3, 4, 5, 6].map((v) => `<span>${v}</span>`).join('')}</div><p>Satu dadu punya 6 sisi. Dua lemparan berpasangan membentuk S = {11, 12, …, 66}; n(S) = 36.</p></article>
-        <article><h2>Peluang kejadian dadu</h2><p class="formula">P(E) = n(E) / n(S) = 1/36</p><p>Untuk pasangan tertentu seperti (4,6), hanya satu hasil yang memenuhi dari 36 kemungkinan.</p></article>` : `
-        <article><h2>Dua sisi koin</h2><div class="book-coins" role="img" aria-label="Ilustrasi sisi Angka A dan sisi Gambar G">${coinSideSvg('front', 'book')} ${coinSideSvg('back', 'book')}</div><p>A berarti Angka dan G berarti Gambar. Satu lemparan: S = {A, G}, n(S) = 2.</p></article>
-        <article><h2>Pohon kemungkinan dua lemparan</h2><svg class="book-tree" viewBox="0 0 420 170" role="img" aria-label="Dari lemparan pertama A atau G bercabang lagi menjadi AA, AG, GA, GG"><path d="M18 84L135 40M18 84L135 130M155 40L290 18M155 40L290 64M155 130L290 108M155 130L290 152" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor" font-size="20"><text x="8" y="75">S</text><text x="135" y="35">A</text><text x="135" y="125">G</text><text x="298" y="25">AA</text><text x="298" y="70">AG</text><text x="298" y="115">GA</text><text x="298" y="160">GG</text></g></svg><p>Urutan penting: AG tidak sama dengan GA. Keempatnya tetap mungkin terjadi.</p></article>
-        <article><h2>Rumus peluang kejadian</h2><p class="formula">P(E) = n(E) / n(S)</p><p>n(E) banyaknya hasil yang cocok; n(S) banyaknya seluruh hasil mungkin. Misal E = tepat AG, n(E) = 1 dari n(S) = 4, maka P(E) = 1/4.</p></article>`}
-    </div>
-    <div class="book-footer-actions">
-      ${state.session.bookCountdownUntil && Date.now() < state.session.bookCountdownUntil ? `<div class="book-countdown-number" role="status" aria-label="Buku wajib dibaca, lanjut dalam ${Math.max(1, Math.ceil((state.session.bookCountdownUntil - Date.now()) / 1000))} detik">${Math.max(1, Math.ceil((state.session.bookCountdownUntil - Date.now()) / 1000))}</div><button class="button button-primary" type="button" disabled>Menunggu…</button>` : state.app.bookReturn === SCREEN.MODE_SELECT ? button('Pilih Mode', 'start-game', 'button-primary') : state.app.bookReturn === SCREEN.COIN_GATE ? button('Kembali ke permainan', 'go-back', 'button-primary') : button('Kembali pilih mode', 'go-back', 'button-secondary')}
-    </div>
+  const level = state.session.activeLevel || 1;
+  return `<div class="screen-flow learning-book">
+    ${screenHeader('formula-book-title', `Buku Level ${level}`, `Teori Peluang ${LEVEL_TEXT[level].book}`)}
+    <div class="redesign-lesson" tabindex="0" role="region" aria-label="Isi buku" data-book-level="${level}">${BOOK_PAGES[level]()}</div>
+    <div class="book-footer-actions">${renderBookFooter(state)}</div>
   </div>`;
 };
 
 const renderCredits = () => `
-  <div class="redesign-flow">
+  <div class="screen-flow">
     ${screenHeader("credits-title", "Tentang Probify", "Kredit Game")}
     <dl class="redesign-credits">
       <div class="redesign-credit-owner"><dt>Founder</dt><dd class="redesign-credit-name">Alfina Pristya Rahmawati</dd><dd class="redesign-credit-nim">2302110027</dd><dd class="redesign-credit-study">Pendidikan Matematika</dd></div>
@@ -279,209 +303,214 @@ const renderCredits = () => `
     </dl>
     <p class="redesign-credit-campus">${CAMPUS_NAME}</p>
     <p class="redesign-credit-author">Dikembangkan oleh ${AUTHOR_TEXT}</p>
+    <a class="button button-quiet" href="./privacy.html">Kebijakan Privasi</a>
   </div>`;
 
-const audioIcon = (isMuted) => isMuted
-    ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
-    : `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
+// ─── Arena: satu kerangka untuk koin, dadu, dan spinner ───────────────────────
+const muteButton = (isMuted) => iconButton(isMuted ? 'muted' : 'sound', 'toggle-mute', isMuted ? 'Aktifkan suara' : 'Bisukan suara', `aria-pressed="${isMuted}"`, 'redesign-audio');
 
-const formatOutcome = (value, session) => session.activeLevel === 3 ? SPINNER_WAYANG[value].label : value;
+const opponentName = (session) => session.mode === GAME_MODE.LEARNING_SOLO ? 'Komputer' : 'Pemain B';
+const quizTitle = (level) => level ? level[0].toUpperCase() + level.slice(1) : 'Mudah';
 
-const renderLearningPanel = (state) => {
-  const session = state.session;
-  const fmt = (value) => formatOutcome(value, session);
-  if (session.mode !== 'quiz' && session.friendMode !== 'contest' && (session.phase === 'learning' || session.phase === 'polya')) {
-    const { results } = session;
-    return `<div class="learning-history-float" aria-label="Riwayat hasil lemparan">
-      <aside class="learning-panel learning-history-card"><h2>Pemain A</h2><p>${results.filter((_, i) => i % 2 === 0).map(fmt).join(' · ') || '—'}</p></aside>
-      <aside class="learning-panel learning-history-card"><h2>${session.mode === GAME_MODE.LEARNING_SOLO ? 'Komputer' : 'Pemain B'}</h2><p>${results.filter((_, i) => i % 2 === 1).map(fmt).join(' · ') || '—'}</p></aside>
+const arenaMode = (session) => session.friendMode === 'contest' ? 'Kompetisi Teman'
+  : session.mode === GAME_MODE.QUIZ ? 'Uji Pemahaman'
+  : session.mode === GAME_MODE.LEARNING_FRIENDS ? 'Belajar Bergantian' : 'Belajar Mandiri';
+
+const arenaProgress = (session) => {
+  if (session.mode === GAME_MODE.QUIZ) return `Tingkat ${quizTitle(session.quizLevel)}`;
+  if (session.friendMode === 'contest') return `Ronde ${session.contest.history.length + (session.contest.winner ? 0 : 1)}`;
+  if (session.phase === 'polya') return `${session.packageCount} paket selesai`;
+  return `Paket ${Math.floor(session.results.length / 2) + 1} dari ${session.packageCount}`;
+};
+
+const scoreCard = (name, chips, active, won = false) => `
+  <div class="score-card ${active ? 'is-active' : ''} ${won ? 'is-winner' : ''}"><h2>${name}</h2><p>${chips || '—'}</p></div>`;
+
+const renderScoreboard = (session) => {
+  if (session.mode === GAME_MODE.QUIZ) return '';
+  const chip = (value) => value === null ? '' : outcomeChip(value, session);
+  if (session.friendMode === 'contest') {
+    const { target, a, b, winner } = session.contest;
+    return `<div class="scoreboard is-contest" role="group" aria-label="Papan kompetisi">
+      ${scoreCard('Pemain A', chip(a), session.phase === 'contest-a', winner === 'A')}
+      <div class="score-target"><h2>Target</h2><p>${target === null ? '?' : isSpinner(session) ? `${chip(target)} ${outcomeName(target, session)}` : outcomeName(target, session)}</p></div>
+      ${scoreCard('Pemain B', chip(b), session.phase === 'contest-b', winner === 'B')}
     </div>`;
   }
-  if (session.phase === 'guess' || session.phase === 'quiz-ready' || session.phase === 'question') return `<section class="learning-panel" aria-live="polite">
-    <h2>Uji Pemahaman · ${session.quizLevel || 'Mudah'}</h2>
-    ${session.phase === 'guess' ? `<p>Duga hasil sebelum ${spinnerLevel(session) ? 'memutar' : diceLevel(session) ? 'lempar dadu' : 'melempar'}. Dugaan tidak dinilai.</p>` : `<p>Dugaan: ${spinnerLevel(session) ? (session.guess === null ? '—' : SPINNER_WAYANG[session.guess].name) : isNumberLevel(session) ? (session.guess === 'A' ? 'Ganjil' : 'Genap') : (session.guess === 'A' ? 'Angka' : 'Gambar')}. ${session.phase === 'question' ? 'Jawab pertanyaan pada pop-up.' : ` ${spinnerLevel(session) ? 'Putar spinner' : diceLevel(state.session) ? 'Lempar dadu' : 'Lempar koin'} untuk melihat hasil.`}${guessActualNote(session)}</p>`}
-  </section>`;
-  if (session.friendMode === 'contest') {
-    const { target, a, b, tieCount, winner, history } = session.contest;
-    return `<div class="learning-history-float" aria-label="Hasil kompetisi">
-      <aside class="learning-panel learning-history-card"><h2>Pemain A</h2><p>${a === null ? '—' : fmt(a)}</p></aside>
-      <aside class="learning-panel learning-history-card"><h2>Pemain B</h2><p>${b === null ? '—' : fmt(b)}</p></aside>
-    </div>
-    <section class="learning-panel contest-status-panel" aria-live="polite"><h2>Kompetisi Teman</h2>
-      <p>Target sistem: <strong>${target === null ? 'sedang diundi…' : fmt(target)}</strong> · Seri berturut-turut: ${tieCount} / 2</p>
-      ${history.length ? `<p>Riwayat: ${history.map((round, i) => `${i + 1}. ${fmt(round.a)}-${fmt(round.b)} (${round.result === 'tie' ? 'seri' : `Pemain ${round.result} menang`})`).join(' · ')}</p>` : ''}
-      ${winner ? `<p class="learning-winner">Pemain ${winner} menang · Pemain ${winner === 'A' ? 'B' : 'A'} kalah.</p>${button('Coba Lagi', 'contest-replay', 'button-primary')}` : ''}
-    </section>`;
+  const side = (parity) => session.results.filter((_, i) => i % 2 === parity).map((value) => outcomeChip(value, session)).join('');
+  const playing = session.phase === 'learning';
+  return `<div class="scoreboard" role="group" aria-label="Riwayat hasil ${textFor(session).trial}">
+    ${scoreCard('Pemain A', side(0), playing && session.turn === 'A')}
+    ${scoreCard(opponentName(session), side(1), playing && session.turn === 'B')}
+  </div>`;
+};
+
+const guessName = (session) => isDice(session) ? (session.guess === 'A' ? 'Ganjil' : 'Genap') : isSpinner(session) ? SPINNER_WAYANG[session.guess].name : session.guess === 'A' ? 'Angka' : 'Gambar';
+// Dugaan tidak mengubah skor; teks ini hanya membandingkan dugaan dengan hasil.
+const guessMatches = (session, result) => isDice(session) ? (session.guess === 'A') === (result % 2 === 1) : session.guess === result;
+
+const arenaMessage = (session) => {
+  const text = textFor(session);
+  const { target, tieCount, winner, history } = session.contest;
+  switch (session.phase) {
+    case 'learning': return session.turn === 'A' ? 'Giliran Pemain A.' : `Giliran ${opponentName(session)}.`;
+    case 'polya': return `Semua ${text.trial} selesai. Pelajari pembuktiannya.`;
+    case 'target': return history.length ? 'Dua kali seri. Komputer mengundi target baru…' : 'Komputer sedang mengundi target…';
+    case 'contest-a': return `${tieCount ? `Seri ${tieCount} dari 2. ` : ''}Giliran Pemain A: dapatkan ${outcomeName(target, session)}!`;
+    case 'contest-b': return `Giliran Pemain B: dapatkan ${outcomeName(target, session)}!`;
+    case 'winner': return `Pemain ${winner} menang!`;
+    case 'guess': return `Duga hasilnya sebelum ${text.toss_verb}. Dugaan tidak dinilai.`;
+    case 'quiz-ready': return `Dugaanmu: ${guessName(session)}. Sekarang ${text.toss.toLowerCase()}.`;
+    case 'question': return `Dugaan ${guessName(session)} ${guessMatches(session, session.results[0]) ? 'sesuai' : 'tidak sesuai'} (tidak dinilai).`;
+    default: return '';
   }
-  const { results } = session;
-  return `<section class="learning-panel" aria-live="polite"><h2>${session.phase === 'polya' ? 'Pembuktian empat langkah Polya' : `Kejadian ${Math.floor(results.length / 2) + 1} dari ${session.packageCount}`}</h2>
-    ${session.phase === 'learning' ? `<p>Giliran ${session.turn === 'A' ? 'Pemain A' : session.mode === GAME_MODE.LEARNING_SOLO ? 'Komputer' : 'Pemain B'}. Setiap paket terdiri dari dua ${spinnerLevel(session) ? 'putaran' : 'lemparan'}.</p>` : `<p>Semua ${spinnerLevel(session) ? 'putaran' : 'lemparan'} selesai. Pelajari hasil setiap paket berikut.</p>`}
-    <div class="learning-scoreboard"><div><strong>Pemain A</strong><p>${results.filter((_, i) => i % 2 === 0).map(fmt).join(' · ') || '—'}</p></div><div><strong>${session.mode === GAME_MODE.LEARNING_SOLO ? 'Komputer' : 'Pemain B'}</strong><p>${results.filter((_, i) => i % 2 === 1).map(fmt).join(' · ') || '—'}</p></div></div>
-  </section>`;
 };
 
-const diceArena = (state) => {
-  const value = state.session.dieResult || 1;
-  const rolling = state.session.dieRolling;
-  return `<div class="dice-arena-wrap"><div class="dice-cube-scene ${rolling ? 'is-rolling' : ''} show-${value}" data-dice-scene role="img" aria-label="${rolling ? `Dadu sedang dilempar untuk hasil ${value}` : state.session.dieResult ? `Dadu menunjukkan ${value}` : 'Dadu siap dilempar'}">
-    <div class="dice-cube"><span class="dice-cube-face dice-face-front">1</span><span class="dice-cube-face dice-face-back">6</span><span class="dice-cube-face dice-face-right">3</span><span class="dice-cube-face dice-face-left">4</span><span class="dice-cube-face dice-face-top">2</span><span class="dice-cube-face dice-face-bottom">5</span></div>
-  </div></div>`;
+const spinnerGuessSelect = (session) => `<select class="spinner-guess-select" data-guess-select aria-label="Pilih wayang tebakan">
+    <option value="" selected disabled>Pilih wayang dugaanmu…</option>
+    ${SPINNER_WAYANG.map((wayang, index) => `<option value="${index}" ${session.guess === index ? 'selected' : ''}>${wayang.name}</option>`).join('')}
+  </select>`;
+
+const arenaControls = (session) => {
+  const waitForSystem = session.phase === 'target' || (session.phase === 'learning' && session.mode === GAME_MODE.LEARNING_SOLO && session.turn === 'B');
+  switch (session.phase) {
+    case 'polya': return button('Lihat Pembuktian', 'reopen-polya', 'button-primary');
+    case 'winner': return button('Coba Lagi', 'contest-replay', 'button-primary');
+    case 'question': return button('Buka Pertanyaan', 'open-quiz-question', 'button-primary');
+    case 'guess': return isSpinner(session) ? spinnerGuessSelect(session)
+      : button(isDice(session) ? 'Duga Ganjil' : 'Duga Angka', 'guess-A', 'button-primary') + button(isDice(session) ? 'Duga Genap' : 'Duga Gambar', 'guess-G', 'button-primary');
+    default: return button(waitForSystem ? 'Giliran Komputer…' : textFor(session).toss, 'toss-coin', 'button-primary', session.tossing || waitForSystem ? 'aria-disabled="true"' : '');
+  }
 };
 
-const spinnerWheel = (state, spinning) => {
-  const result = state.session.spinnerResult;
-  return `<div class="spinner-arena"><div class="spinner-disc ${spinning ? 'is-spinning' : ''} ${result !== null && !spinning ? 'is-landed' : ''}" data-spinner-disc style="--needle-final:${result !== null ? result * 30 : 0}deg">
-    <div class="spinner-wheel" data-spinner-wheel role="img" aria-label="${result !== null ? `Spinner berhenti di ${SPINNER_WAYANG[result].name}` : 'Spinner siap diputar'}"></div>
+const diceStage = (session, value) => {
+  const rolling = session.tossing;
+  const label = rolling ? 'Dadu sedang dilempar' : value === null ? 'Dadu siap dilempar' : `Dadu menunjukkan ${value}`;
+  return `<div class="dice-cube-scene show-${value ?? 1} ${rolling ? 'is-rolling' : ''} ${value !== null && !rolling ? 'is-landed' : ''}" data-dice-scene role="img" aria-label="${label}"><div class="dice-tilt"><div class="dice-cube">
+    ${[['front', 1], ['back', 6], ['right', 3], ['left', 4], ['top', 2], ['bottom', 5]].map(([side, number]) => `<span class="dice-cube-face dice-face-${side}" data-face="${number}">${number}</span>`).join('')}
+  </div></div></div>`;
+};
+
+const spinnerStage = (session, value) => {
+  const spinning = session.tossing;
+  const landed = value !== null && !spinning;
+  return `<div class="spinner-disc ${spinning ? 'is-spinning' : ''}" style="--needle-final:${(value ?? 0) * 30}deg">
+    <div class="spinner-wheel" data-spinner-wheel role="img" aria-label="${landed ? `Spinner berhenti di ${SPINNER_WAYANG[value].name}` : spinning ? 'Spinner sedang berputar' : 'Spinner siap diputar'}"></div>
     <div class="spinner-labels" aria-hidden="true">${SPINNER_WAYANG.map((wayang, index) => {
       const angle = (index * 30 * Math.PI) / 180;
-      const x = 50 + 35 * Math.sin(angle);
-      const y = 50 - 35 * Math.cos(angle);
-      const landed = result !== null && !spinning && index === result;
-      return `<span class="spinner-sector ${landed ? 'is-target' : ''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" data-sector="${index}" title="${wayang.name}">${wayangImage(index, wayang.name)}</span>`;
+      return `<span class="spinner-sector ${landed && index === value ? 'is-target' : ''}" style="left:${(50 + 36 * Math.sin(angle)).toFixed(1)}%;top:${(50 - 36 * Math.cos(angle)).toFixed(1)}%" title="${wayang.name}">${wayangImage(index)}</span>`;
     }).join('')}</div>
     <span class="spinner-needle" aria-hidden="true"></span>
     <span class="spinner-hub" aria-hidden="true"></span>
-  </div></div>`;
+  </div>`;
 };
 
-const canTossCoin = (session) => ['learning', 'contest-a', 'contest-b', 'quiz-ready'].includes(session.phase)
-  && !(session.phase === 'learning' && session.mode === GAME_MODE.LEARNING_SOLO && session.turn === 'B');
-const spinnerLevel = (session) => session.activeLevel === 3;
-const isNumberLevel = (session) => session.activeLevel === 2 || session.activeLevel === 3;
-const spinnerGuessSelect = (session) => `<select class="spinner-guess-select" data-guess-select ${session.phase === 'guess' ? '' : 'disabled'} aria-label="Pilih wayang tebakan">
-    <option value="" ${session.guess === null ? 'selected' : ''} disabled>Pilih wayang…</option>
-    ${SPINNER_WAYANG.map((wayang, index) => `<option value="${index}" ${session.guess === index ? 'selected' : ''}>${wayang.name}</option>`).join('')}
-  </select>`;
-// Dugaan tidak mengubah skor; teks ini hanya membandingkan dugaan dengan hasil lemparan.
-const guessActualNote = (session) => {
-  if (session.mode !== GAME_MODE.QUIZ || session.guess === null || session.guess === undefined || session.phase !== 'question') return '';
-  const result = session.results?.[0];
-  if (result === null || result === undefined) return '';
-  let guessText, actualText, matches;
-  if (spinnerLevel(session)) {
-    guessText = SPINNER_WAYANG[session.guess]?.name ?? '—';
-    actualText = SPINNER_WAYANG[result]?.name ?? '—';
-    matches = session.guess === result;
-  } else if (diceLevel(session)) {
-    guessText = session.guess === 'A' ? 'Ganjil' : 'Genap';
-    actualText = `mata ${result} (${result % 2 ? 'ganjil' : 'genap'})`;
-    matches = (session.guess === 'A') === (result % 2 === 1);
-  } else {
-    guessText = session.guess === 'A' ? 'Angka' : 'Gambar';
-    actualText = result === 'A' ? 'Angka' : 'Gambar';
-    matches = session.guess === result;
-  }
-  return ` Hasil: ${actualText}; dugaan ${guessText} ${matches ? 'sesuai' : 'tidak sesuai'} (tidak dinilai).`;
-};
-const diceLevel = (session) => session.activeLevel === 2;
-const renderCoinGate = (state) => `<div class="coin-gate-shell ${spinnerLevel(state.session) ? 'is-spinner-level' : ''}">
-  <header class="coin-gate-header">
-    <div class="header-topline">
-      <button type="button" class="btn-icon btn-back" data-action="go-back" aria-label="Kembali" id="btn-back-coin">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 12H5M12 19l-7-7 7-7"/>
-        </svg>
-      </button>
-      <div class="header-titles">
-        <p class="eyebrow">Level ${state.session.activeLevel || 1} · ${state.session.friendMode === 'contest' ? 'Kompetisi Teman' : state.session.mode === GAME_MODE.QUIZ ? 'Uji Pemahaman' : 'Belajar Peluang'}</p>
-        <h1 class="title" id="coin-gate-title" tabindex="-1">${spinnerLevel(state.session) ? 'Arena Spinner' : diceLevel(state.session) ? 'Arena Dadu' : 'Gerbang Koin'}</h1>
-      </div>
-      <button class="btn-icon btn-hint" type="button" data-action="show-coin-hint" aria-label="Bantuan Ruang Sampel" aria-pressed="${Boolean(state.session.hintOpen)}" title="Hint">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1v.2h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/>
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <div class="learning-topbar">
-    ${state.session.phase === 'learning' ? `<span class="learning-throw-progress">Kejadian ${Math.floor(state.session.results.length / 2) + 1} dari ${state.session.packageCount}</span>` : ''}
-    ${spinnerLevel(state.session) || diceLevel(state.session) ? '' : `<button class="button button-secondary button-icon-only" type="button" data-action="inspect-coin" aria-pressed="false" aria-label="Lihat kedua sisi" title="Lihat kedua sisi">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-    </button>`}
-    <button class="button button-secondary button-icon-only" type="button" data-action="go-formula-book" aria-label="Buka buku teori" title="Buka buku teori">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-    </button>
-    ${state.session.hintOpen ? `<p class="learning-hint">${spinnerLevel(state.session) ? 'Spinner punya dua belas sektor sama besar: S = {W1, …, W12}, n(S) = 12. Jika E adalah satu wayang, n(E) = 1. Maka P(E) = 1/12.' : diceLevel(state.session) ? 'Dadu dimainkan dua lemparan berpasangan: S = {(1,1), …, (6,6)}, n(S) = 6 × 6 = 36. Jika E satu pasangan tertentu, n(E) = 1, maka P(E) = 1/36.' : 'Koin punya dua sisi: S = {A, G}, n(S) = 2. Jika E adalah muncul Angka, n(E) = 1. Maka P(E) = n(E)/n(S) = 1/2.'}</p>` : ''}
-  </div>
-
-  <div class="coin-arena kelir-stage ${spinnerLevel(state.session) ? 'spinner-arena-stage' : diceLevel(state.session) ? 'dice-arena-stage' : ''}" data-coin-arena>
-    ${spinnerLevel(state.session) ? '' : gununganBackdrop()}
-    <canvas class="fx-canvas" aria-hidden="true"></canvas>
-    <div class="apex-flash"></div>
+const coinStage = (value) => `<div class="coin-scene">
+    ${gununganBackdrop()}
+    <div class="pedestal"></div>
     <div class="shockwave-ring"></div>
-    <p class="coin-result-badge" data-coin-result aria-live="polite">${state.session.spinnerSpinning ? 'Wayang sedang diputar…' : state.session.dieRolling ? 'Dadu sedang dilempar…' : state.session.results.at(-1) !== undefined && state.session.results.at(-1) !== null ? (spinnerLevel(state.session) ? `<span class="result-wayang-badge">${wayangImage(state.session.results.at(-1), SPINNER_WAYANG[state.session.results.at(-1)].name, 'result-wayang-thumb')}<span>Hasil: ${SPINNER_WAYANG[state.session.results.at(-1)].name}</span></span>` : `Hasil: ${diceLevel(state.session) ? `mata ${state.session.results.at(-1)}` : state.session.results.at(-1) === 'A' ? 'Angka (A)' : 'Gambar (G)'}`) : spinnerLevel(state.session) ? 'Siap diputar' : 'Siap dilempar'}</p>
-    <p class="learning-throw-label" aria-hidden="true">${spinnerLevel(state.session) ? 'Ini percobaan peluang kejadian' : 'Ini percobaan peluang kejadian'}</p>
-
-    ${spinnerLevel(state.session) ? spinnerWheel(state, state.session.spinnerSpinning) : diceLevel(state.session) ? diceArena(state) : `<div class="pedestal"></div>
     <div class="coin-shadow"></div>
-
+    ${handIllustration()}
     <div class="coin-row" data-coin-row>
-      <div class="coin-stage">
+      <div class="coin-stage" style="--coin-face-angle:${value === 'G' ? 180 : 0}deg" role="img" aria-label="${value === null ? 'Koin siap dilempar' : `Koin menunjukkan ${value === 'A' ? 'Angka' : 'Gambar'}`}">
         <div class="coin-3d coin-body" data-coin>
-          <div class="coin-layer layer-1"></div>
-          <div class="coin-layer layer-2"></div>
-          <div class="coin-layer layer-3"></div>
-          <div class="coin-layer layer-4"></div>
-          <div class="coin-layer layer-5"></div>
-          <div class="coin-face coin-front face-a">${coinSideSvg("front")}<span class="coin-glare"></span></div>
-          <div class="coin-face coin-back face-g">${coinSideSvg("back")}<span class="coin-glare"></span></div>
-          <div class="coin-edge"></div>
+          ${[1, 2, 3, 4, 5].map((n) => `<div class="coin-layer layer-${n}"></div>`).join('')}
+          <div class="coin-face coin-front">${coinSideSvg("front")}<span class="coin-glare"></span></div>
+          <div class="coin-face coin-back">${coinSideSvg("back")}<span class="coin-glare"></span></div>
         </div>
       </div>
     </div>
-
-    ${handIllustration()}
-    <div class="arena-floor"></div>`}
-
-    <div class="arena-controls-float ${canTossCoin(state.session) || state.session.phase === 'polya' || (state.session.mode === 'quiz' && (state.session.phase === 'guess' || state.session.phase === 'quiz-ready' || state.session.phase === 'question')) ? '' : 'is-audio-only'} ${!spinnerLevel(state.session) && state.session.mode === 'quiz' && state.session.phase === 'guess' ? 'has-guess' : ''}">
-      ${canTossCoin(state.session) ? button(spinnerLevel(state.session) ? 'Putar Spinner' : diceLevel(state.session) ? 'Lempar Dadu' : 'Lempar Koin', 'toss-coin', 'button-primary') : state.session.phase === 'polya' ? button('Pembuktian', 'reopen-polya', 'button-primary') : state.session.mode === 'quiz' && state.session.phase === 'guess' ? (spinnerLevel(state.session) ? spinnerGuessSelect(state.session) : isNumberLevel(state.session) ? `${button('Duga Ganjil', 'guess-A', 'button-primary')}${button('Duga Genap', 'guess-G', 'button-primary')}` : `${button('Duga A', 'guess-A', 'button-primary')}${button('Duga G', 'guess-G', 'button-primary')}`) : state.session.mode === 'quiz' && state.session.phase === 'question' ? button('Pertanyaan', 'open-quiz-question', 'button-primary') : ''}
-      <button class="button button-secondary redesign-audio" type="button" data-action="toggle-mute" aria-label="${state.app.isMuted ? 'Aktifkan suara' : 'Bisukan suara'}" aria-pressed="${state.app.isMuted}">${audioIcon(state.app.isMuted)}</button>
-    </div>
-  </div>
-  ${renderLearningPanel(state)}
-  ${state.session.turnNotice ? `<div class="turn-notice-modal" role="status" aria-live="polite">${state.session.turn === 'A' ? 'Giliran Pemain A' : state.session.mode === GAME_MODE.LEARNING_SOLO ? 'Giliran Komputer' : 'Giliran Pemain B'}</div>` : ''}
-    ${state.session.polyaOpen ? `<div class="polya-modal-backdrop" data-action="close-polya">
-      <div class="polya-modal" role="dialog" aria-modal="true" aria-labelledby="polya-modal-title">
-        <button class="polya-modal-close" type="button" data-action="close-polya" aria-label="Tutup pembuktian">&times;</button>
-        <h2 id="polya-modal-title">Pembuktian empat langkah Polya</h2>
-        <p>Semua ${spinnerLevel(state.session) ? 'putaran' : 'lemparan'} selesai. Pelajari hasil setiap paket berikut.</p>
-        ${state.session.explanations?.length ? state.session.explanations.map((item, i) => `<article class="polya-card"><h3>Kejadian ${i + 1} · ${item.outcome}</h3>
-          <ol><li><strong>Memahami masalah:</strong> E adalah tepat urutan ${item.outcome} yang baru muncul.</li>
-          <li><strong>Menyusun rencana:</strong> S = {${item.nS === 144 ? 'W1W1, …, W12W12' : item.nS === 36 ? '11, 12, …, 66' : item.nS === 4 ? 'AA, AG, GA, GG' : 'seluruh hasil mungkin'}}; cocok: {${item.matchingSamples.join(', ')}}.</li>
-          <li><strong>Melaksanakan rencana:</strong> n(E) = ${item.nE}, n(S) = ${item.nS}; P(E) = n(E)/n(S) = ${item.fraction} = ${item.percentage}%.</li>
-          <li><strong>Memeriksa kembali:</strong> ${item.nS === 144 ? 'dua belas sektor dikali dua belas menghasilkan 144 pasangan sama mungkin; satu di antaranya adalah E, sehingga P(E) = 1/144.' : `${item.outcome} adalah satu titik sampel dari ${item.nS}; hasil lain tetap mungkin, tetapi bukan E.`}</li></ol></article>`).join('') : ''}
-      </div>
-    </div>` : ''}
   </div>`;
 
+const resultBadge = (session, value) => {
+  if (session.tossing) return textFor(session).moving;
+  if (value === null) return textFor(session).ready;
+  const isTarget = session.friendMode === 'contest' && session.phase === 'contest-a' && session.contest.tieCount === 0;
+  return `${isTarget ? 'Target' : 'Hasil'}: ${outcomeName(value, session)}`;
+};
 
+const formatPercentage = (value) => String(value).replace('.', ',');
+const polyaCard = (item, index, session) => {
+  const space = { 4: 'AA, AG, GA, GG', 36: '(1,1), (1,2), …, (6,6)', 144: '(W1,W1), (W1,W2), …, (W12,W12)' }[item.nS];
+  const factors = { 4: '2 × 2', 36: '6 × 6', 144: '12 × 12' }[item.nS];
+  return `<article class="polya-card"><h3>Paket ${index + 1} · ${item.outcome}</h3>
+    <ol><li><strong>Memahami masalah:</strong> E adalah tepat urutan ${item.outcome} yang baru muncul.</li>
+    <li><strong>Menyusun rencana:</strong> S = {${space}}; hasil yang cocok: {${item.matchingSamples.join(', ')}}.</li>
+    <li><strong>Melaksanakan rencana:</strong> n(E) = ${item.nE}, n(S) = ${item.nS}; P(E) = n(E)/n(S) = ${item.fraction} ${Number.isInteger(item.percentage) ? '=' : '≈'} ${formatPercentage(item.percentage)}%.</li>
+    <li><strong>Memeriksa kembali:</strong> dua ${textFor(session).trial} menghasilkan ${factors} = ${item.nS} hasil yang sama mungkin, dan hanya satu yang termasuk E.</li></ol></article>`;
+};
+
+const renderPolyaModal = (session) => `<div class="polya-modal-backdrop" data-action="close-polya" data-action-self>
+    <div class="polya-modal" role="dialog" aria-modal="true" aria-labelledby="polya-modal-title">
+      <div class="polya-modal-header"><h2 id="polya-modal-title">Pembuktian empat langkah Polya</h2>
+        <button class="btn-icon polya-modal-close" type="button" data-action="close-polya" aria-label="Tutup pembuktian">&times;</button></div>
+      ${(session.explanations ?? []).map((item, i) => polyaCard(item, i, session)).join('')}
+    </div>
+  </div>`;
+
+const renderCoinGate = ({ session, app }) => {
+  const text = textFor(session);
+  const value = session.tossing ? session.tossResult ?? null : lastOutcome(session);
+  const kind = isSpinner(session) ? 'spinner' : isDice(session) ? 'dice' : 'coin';
+  return `<div class="arena-layout" ${session.polyaOpen ? 'inert' : ''}>
+    ${screenHeader('coin-gate-title', `Level ${session.activeLevel || 1} · ${arenaMode(session)}`, text.arena)}
+    <div class="arena-tools">
+      <span class="arena-progress">${arenaProgress(session)}</span>
+      ${kind === 'coin' ? iconButton('eye', 'inspect-coin', 'Lihat kedua sisi', 'aria-pressed="false"') : ''}
+      ${iconButton('bulb', 'show-coin-hint', 'Bantuan ruang sampel', `aria-pressed="${Boolean(session.hintOpen)}"`)}
+      ${iconButton('book', 'go-formula-book', 'Buka buku teori')}
+      ${muteButton(app.isMuted)}
+    </div>
+    ${renderScoreboard(session)}
+    <div class="coin-arena is-${kind} ${session.tossing && kind !== 'coin' ? 'is-tossing' : ''}" data-coin-arena>
+      <canvas class="fx-canvas" aria-hidden="true"></canvas>
+      <div class="apex-flash"></div>
+      <p class="coin-result-badge" data-coin-result aria-live="polite">${resultBadge(session, value)}</p>
+      <div class="arena-stage">${kind === 'spinner' ? spinnerStage(session, value) : kind === 'dice' ? diceStage(session, value) : coinStage(lastOutcome(session))}</div>
+      ${session.hintOpen ? `<p class="learning-hint" role="note">${text.hint}</p>` : ''}
+    </div>
+    <p class="arena-message ${session.phase === 'winner' ? 'is-winner' : ''}" role="status">${arenaMessage(session)}</p>
+    <div class="arena-controls">${arenaControls(session)}</div>
+  </div>
+  ${session.polyaOpen ? renderPolyaModal(session) : ''}`;
+};
+
+const VIEWS = {
+  [SCREEN.MAIN_MENU]: renderMainMenu,
+  [SCREEN.MODE_SELECT]: renderModeSelect,
+  [SCREEN.LEVEL_SELECT]: renderLevelSelect,
+  [SCREEN.FORMULA_BOOK]: renderFormulaBook,
+  [SCREEN.CREDITS]: renderCredits,
+  [SCREEN.COIN_GATE]: renderCoinGate
+};
 const renderedMarkup = new WeakMap();
 
+// Hanya layar aktif yang digambar; layar lain digambar saat dibuka.
 export const renderAll = (state) => {
-  const views = {
-    [SCREEN.MAIN_MENU]: renderMainMenu(),
-    [SCREEN.MODE_SELECT]: renderModeSelect(state),
-    [SCREEN.LEVEL_SELECT]: renderLevelSelect(state),
-    [SCREEN.FORMULA_BOOK]: renderFormulaBook(state),
-    [SCREEN.CREDITS]: renderCredits(),
-    [SCREEN.COIN_GATE]: renderCoinGate(state)
-  };
-  Object.entries(views).forEach(([screen, html]) => {
-    const target = document.querySelector(`[data-screen="${screen}"] [data-render]`);
-    if (!target || renderedMarkup.get(target) === html) return;
-    const mute = target.querySelector(".redesign-audio");
-    if (screen === SCREEN.COIN_GATE && mute && target.querySelector('[data-coin-arena]')?.classList.contains('is-tossing')) {
-      mute.setAttribute("aria-pressed", state.app.isMuted);
-      mute.innerHTML = audioIcon(state.app.isMuted);
-      return;
-    } else {
-      const action = target.contains(document.activeElement) && document.activeElement.dataset.action;
-      target.innerHTML = html;
-      if (action) target.querySelector(`[data-action="${action}"]`)?.focus({ preventScroll: true });
-    }
-    renderedMarkup.set(target, html);
-  });
+  const { screen, isMuted } = state.app;
+  const target = VIEWS[screen] && document.querySelector(`[data-screen="${screen}"] [data-render]`);
+  if (!target) return;
+  const html = VIEWS[screen](state);
+  if (renderedMarkup.get(target) === html) return;
+
+  // Selama animasi berjalan, arena tidak digambar ulang; hanya tombol suara yang diperbarui.
+  const mute = target.querySelector('.redesign-audio');
+  if (screen === SCREEN.COIN_GATE && state.session.tossing && mute && target.querySelector('[data-coin-arena]')?.classList.contains('is-tossing')) {
+    mute.setAttribute('aria-pressed', String(isMuted));
+    mute.setAttribute('aria-label', isMuted ? 'Aktifkan suara' : 'Bisukan suara');
+    mute.innerHTML = icon(isMuted ? ICONS.muted : ICONS.sound);
+    return;
+  }
+
+  // Hitung mundur hanya mengganti kaki buku agar posisi baca tidak kembali ke atas.
+  if (screen === SCREEN.FORMULA_BOOK && target.querySelector(`[data-book-level="${state.session.activeLevel || 1}"]`)) {
+    target.querySelector('.book-footer-actions').innerHTML = renderBookFooter(state);
+  } else {
+    const action = target.contains(document.activeElement) && document.activeElement.dataset.action;
+    target.innerHTML = html;
+    if (action) target.querySelector(`button[data-action="${action}"]`)?.focus({ preventScroll: true });
+  }
+  renderedMarkup.set(target, html);
 };
 
 export const initRenderers = () => { renderAll(getState()); return subscribe(renderAll); };

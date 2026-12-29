@@ -27,7 +27,7 @@ Probify adalah game edukasi teori peluang untuk siswa SMA. Pemain melempar koin,
 
 TIGA ARENA
 • Gerbang Koin — Angka dan Gambar
-• Arena Dadu — dua dadu dilempar berpasangan
+• Arena Dadu — dua lemparan dadu berurutan
 • Arena Spinner — 12 tokoh wayang
 
 EMPAT MODE
@@ -54,7 +54,7 @@ Probify is a probability game for high school students. Flip coins, roll dice, a
 
 THREE ARENAS
 • Coin Gate — Heads and Tails
-• Dice Arena — two dice rolled together
+• Dice Arena — two dice rolls in a row
 • Spinner Arena — 12 wayang characters
 
 FOUR MODES
@@ -102,8 +102,10 @@ Aplikasi tidak memuat iklan dan tidak memiliki SDK iklan. Deklarasi iklan: **Tid
 
 ## Grup sasaran dan audiens
 
-Sasaran utama: 13–15 dan 16–18 tahun (siswa SMA). Aplikasi menarik juga untuk anak di bawah 13 tahun sebagai media belajar; tandai bahwa aplikasi sesuai untuk mereka.
+Sasaran utama: 13–15 dan 16–18 tahun (siswa SMA). Jangan centang kelompok usia di bawah 13 tahun: pilihan itu mengikutsertakan aplikasi ke kebijakan Keluarga (Families) yang syaratnya lebih ketat.
 
 ## Berita rilis (opsional)
+
+**v1.0.2:** Tampilan lebih rapi di semua ukuran layar, tombol kembali Android berfungsi, koin selalu menunjukkan sisi hasil, dan jawaban kuis boleh dibulatkan.
 
 **v1.0 (awal):** Rilis pertama Probify di Google Play — tiga arena, empat mode, buku teori, dan pembahasan Polya.

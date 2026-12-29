@@ -1,8 +1,6 @@
-import { MAX_PACKAGES, GAME_MODE } from './constants.js?v=nw6';
-import { evaluateContest, isCorrectProbability, isTossOutcome, isOutcomeFor, DICE_QUIZ_QUESTIONS } from './mathEngine.js?v=nw6';
-import { SPINNER_QUIZ_QUESTIONS } from './spinner.js?v=nw6';
-
-const coin = (value) => value === 'A' || value === 'G';
+import { MAX_PACKAGES, GAME_MODE } from './constants.js?v=r102';
+import { evaluateContest, isCorrectProbability, isOutcomeFor, DICE_QUIZ_QUESTIONS } from './mathEngine.js?v=r102';
+import { SPINNER_QUIZ_QUESTIONS } from './spinner.js?v=r102';
 
 export function startLearning(packageCount, mode, maxPackages = MAX_PACKAGES) {
   const limit = Number.isInteger(maxPackages) && maxPackages > 0 ? Math.min(maxPackages, MAX_PACKAGES) : MAX_PACKAGES;
@@ -37,12 +35,24 @@ export function advanceContest(session, outcome) {
 }
 
 export const QUIZ_QUESTIONS = Object.freeze({
-  mudah: { question: 'Berapa peluang muncul Gambar dalam satu lemparan?', numerator: 1, denominator: 2, answer: '1/2', reason: 'S={A,G}; satu hasil adalah Gambar.' },
-  normal: { question: 'Berapa peluang muncul Angka atau Gambar?', numerator: 1, denominator: 1, answer: '1', reason: 'Kedua hasil yang mungkin memenuhi kejadian ini.' },
-  sukar: { question: 'Berapa peluang muncul Angka dan Gambar sekaligus dalam satu lemparan?', numerator: 0, denominator: 1, answer: '0', reason: 'Satu lemparan hanya menghasilkan satu sisi.' }
+  mudah: { question: 'Berapa peluang muncul Gambar dalam satu lemparan?', numerator: 1, denominator: 2, answer: '1/2', hint: 'Ada berapa sisi koin, dan berapa sisi yang bergambar?', reason: 'S={A,G}; satu hasil adalah Gambar.' },
+  normal: { question: 'Berapa peluang muncul Angka atau Gambar?', numerator: 1, denominator: 1, answer: '1', hint: 'Adakah hasil lemparan koin selain Angka atau Gambar?', reason: 'Kedua hasil yang mungkin memenuhi kejadian ini.' },
+  sukar: { question: 'Berapa peluang muncul Angka dan Gambar sekaligus dalam satu lemparan?', numerator: 0, denominator: 1, answer: '0', hint: 'Bisakah satu koin menunjukkan dua sisi dalam satu lemparan?', reason: 'Satu lemparan hanya menghasilkan satu sisi.' }
 });
 
 export const quizQuestionsFor = (activeLevel) => activeLevel === 3 ? SPINNER_QUIZ_QUESTIONS : activeLevel === 2 ? DICE_QUIZ_QUESTIONS : QUIZ_QUESTIONS;
+
+export const firstQuizLevel = (questions, completed) => Object.keys(questions).find((level) => !completed.includes(level)) ?? Object.keys(questions)[0];
+export const nextQuizLevel = (questions, level) => { const levels = Object.keys(questions); return levels[levels.indexOf(level) + 1] ?? null; };
+
+// Hasil terakhir yang terlihat pemain; dipakai agar koin, dadu, dan spinner menampilkan hasil yang benar.
+export function lastOutcome(session) {
+  if (session.friendMode !== 'contest') return session.results.at(-1) ?? null;
+  const { target, a, b, history } = session.contest;
+  // Sesudah seri, giliran baru dimulai tanpa hasil; yang terakhir terlihat adalah lemparan Pemain B.
+  const afterTie = target === null || session.contest.tieCount > 0;
+  return b ?? a ?? (afterTie ? history.at(-1)?.b : target) ?? null;
+}
 
 export function submitQuizAnswer(progress, level, answer, questions = QUIZ_QUESTIONS) {
   if (!questions[level]) throw new TypeError('Tingkat uji tidak dikenal.');

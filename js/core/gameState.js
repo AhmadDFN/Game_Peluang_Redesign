@@ -1,15 +1,15 @@
-import { SCREEN } from "./constants.js?v=nw6";
+import { SCREEN } from "./constants.js?v=r102";
 
 const createSession = () => ({
   activeLevel: null, mode: null, friendMode: null, packageCount: 1,
-  phase: "idle", results: [], turn: "A", tossIndex: 0,
-  inspecting: false, polyaOpen: false, turnNotice: false, guess: null, quizLevel: null, quizFeedback: null, quizCorrect: 0, quizSummaryShown: false, bookCountdownUntil: null,
+  phase: "idle", results: [], turn: "A", tossIndex: 0, tossing: false,
+  polyaOpen: false, hintOpen: false, guess: null, quizLevel: null, quizFeedback: null, quizAttempts: 0, quizAsked: 0, quizCorrect: 0, quizSummaryShown: false, bookCountdownUntil: null,
   contest: { target: null, a: null, b: null, tieCount: 0, winner: null, history: [] },
-  dieResult: null, dieRolling: false, spinnerResult: null, spinnerSpinning: false
+  tossResult: null
 });
 const createInitialState = () => ({
   app: { screen: SCREEN.SPLASH_UNIPMA, splashStartedAt: Date.now(), isMuted: false },
-  session: createSession(), progress: { quizCompleted: [], bossPassed: false }
+  session: createSession(), progress: { quizByLevel: { 1: [], 2: [], 3: [] } }
 });
 
 let state = createInitialState();

@@ -1,7 +1,7 @@
 # Kebijakan Privasi Probify
 
 **Aplikasi:** Probify — Probability + Simplify (`id.web.ahmaddanyfn.probify`)
-**Berlaku sejak:** 25 Desember 2026
+**Berlaku sejak:** 29 Desember 2026
 **Pengembang:** Ahmad Dany Fathin Nawwaf A.md.
 
 ## Ringkasan
@@ -23,7 +23,7 @@ Aplikasi tidak meminta izin apa pun: tidak kamera, tidak mikrofon, tidak lokasi,
 
 ## Anak-anak
 
-Aplikasi ditujukan untuk siswa sekolah dan dapat digunakan semua umur. Karena tidak ada data yang dikumpulkan, tidak ada data anak yang diproses.
+Aplikasi ditujukan untuk siswa SMA berusia 13 tahun ke atas. Karena tidak ada data yang dikumpulkan, tidak ada data anak yang diproses.
 
 ## Perubahan
 
